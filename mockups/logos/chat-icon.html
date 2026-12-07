@@ -10,147 +10,84 @@
   :root[data-theme="dark"] { --bg:#0D1212; --card:#151C1C; --ink:#ECF2F2; --muted:#98A5A5; --line:#243030; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--ink); font-family:"Plus Jakarta Sans",system-ui,sans-serif; }
-  .wrap { max-width:1100px; margin:0 auto; padding:32px 16px 40px; }
+  .wrap { max-width:1000px; margin:0 auto; padding:32px 16px 40px; }
   h1 { margin:0; font-size:28px; font-weight:800; letter-spacing:-.02em; }
-  h2 { font-size:18px; margin:28px 0 4px; }
-  p { color:var(--muted); line-height:1.5; max-width:680px; margin:6px 0; }
-  .options { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:12px; margin-top:12px; }
-  .opt { border:2px solid var(--line); border-radius:16px; background:#fff; padding:14px 10px 10px; cursor:pointer; text-align:center; color:#141A1A; font:inherit; }
-  .opt[aria-pressed="true"] { border-color:#1FAF5A; box-shadow:0 0 0 3px rgba(31,175,90,.25); }
-  .opt canvas { width:100%; max-width:120px; height:auto; display:block; margin:0 auto 8px; }
-  .opt span { font-size:13px; }
-  .thick { display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; }
-  button.pill { font:inherit; font-size:14px; border:1px solid var(--line); background:var(--card); color:var(--ink); padding:8px 14px; border-radius:999px; cursor:pointer; }
-  button.pill[aria-pressed="true"] { background:#1FAF5A; border-color:#1FAF5A; color:#fff; }
-  .row { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin-top:12px; }
-  .stage { border:1px solid var(--line); border-radius:20px; padding:28px; display:grid; place-items:center; background:#fff; }
+  p { color:var(--muted); line-height:1.5; max-width:660px; }
+  .row { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; margin-top:16px; }
+  .stage { border:1px solid var(--line); border-radius:20px; padding:32px; display:grid; place-items:center; background:#fff; }
   .stage.dark { background:#101616; }
-  .stage.green { background:#1FAF5A; }
-  .stage canvas { width:100%; max-width:340px; height:auto; }
-  .sizes { display:flex; gap:20px; align-items:end; margin-top:16px; flex-wrap:wrap; }
+  canvas { width:100%; max-width:400px; height:auto; }
+  .tools { display:flex; gap:8px; flex-wrap:wrap; margin-top:20px; }
+  button { font:inherit; font-size:14px; border:1px solid var(--line); background:var(--card); color:var(--ink); padding:8px 14px; border-radius:999px; cursor:pointer; }
+  .sizes { display:flex; gap:20px; align-items:end; margin-top:20px; flex-wrap:wrap; }
   .sizes figure { margin:0; text-align:center; font-size:12px; color:var(--muted); }
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>Chat icon, without the text</h1>
-  <p>Redrawn in JavaScript so it stays sharp at any size. Pick the sticker outline (the line around the robot face and the chat bubble) and its thickness; the large previews and the downloads use your choice.</p>
-
-  <h2>1. Sticker outline colour</h2>
-  <div class="options" id="options"></div>
-
-  <h2>2. Outline thickness</h2>
-  <div class="thick" id="thick"></div>
-
-  <h2>3. Your choice</h2>
-  <p id="chosen"></p>
+  <p>Redrawn in JavaScript from the logo, so it stays sharp at any size. The robot face sits behind the chat bubble with only its corner covered, and neither has an outline. Downloads are transparent PNGs.</p>
   <div class="row">
-    <div class="stage"><canvas id="big1"></canvas></div>
-    <div class="stage dark"><canvas id="big2"></canvas></div>
-    <div class="stage green"><canvas id="big3"></canvas></div>
+    <div class="stage"><canvas id="c1"></canvas></div>
+    <div class="stage dark"><canvas id="c2"></canvas></div>
   </div>
-  <div class="thick">
-    <button class="pill" data-s="512">PNG 512</button>
-    <button class="pill" data-s="1024">PNG 1024</button>
-    <button class="pill" data-s="2048">PNG 2048</button>
-    <button class="pill" data-s="4096">PNG 4096</button>
-    <button class="pill" id="theme">Dark page</button>
+  <div class="tools">
+    <button data-s="512">PNG 512</button>
+    <button data-s="1024">PNG 1024</button>
+    <button data-s="2048">PNG 2048</button>
+    <button data-s="4096">PNG 4096</button>
+    <button id="theme">Dark page</button>
   </div>
   <div class="sizes" id="sizes"></div>
 </div>
 <script>
 const GREEN_A = "#1FAF5A", GREEN_B = "#5BE38A", BLACK = "#0B0B0B";
-const OUTLINES = [
-  { name: "No outline",   color: null },
-  { name: "White",        color: "#FFFFFF" },
-  { name: "Light grey",   color: "#D9DEDE" },
-  { name: "Mint",         color: "#BDF5D0" },
-  { name: "Green",        color: "#1FAF5A" },
-  { name: "Dark green",   color: "#0E5C37" },
-  { name: "Slate",        color: "#3A4645" },
-  { name: "Black",        color: "#0B0B0B" },
-  { name: "Gold",         color: "#F4B63F" },
-];
-const THICK = [ { name: "Thin", w: 2 }, { name: "Medium", w: 3.2 }, { name: "Thick", w: 4.6 } ];
-let outline = OUTLINES[0], thick = THICK[1];
 
-// Shapes, in a 100 x 100 box (with a little margin so the outline never clips).
-const face = c => { c.beginPath(); c.roundRect(6, 8, 44, 38, 10); };
-const BX = 27, BY = 45, BW = 67, BH = 38, BR = 11;
-function bubble(c) {
-  const x = BX, y = BY, w = BW, h = BH, r = BR;
+// Measured from the logo image and drawn in a 100 x 100 box.
+function drawIcon(c, onDark) {
+  c.lineJoin = "round"; c.lineCap = "round";
+  // Robot face, behind. No outline.
+  c.beginPath(); c.roundRect(3.5, 4, 57, 50, 11); c.fillStyle = BLACK; c.fill();
+  for (const x of [18, 41]) {
+    c.beginPath(); c.arc(x, 26, 7.4, 0, Math.PI * 2); c.fillStyle = "#FFFFFF"; c.fill();
+    c.beginPath(); c.arc(x, 26, 4.4, 0, Math.PI * 2); c.fillStyle = GREEN_A; c.fill();
+  }
+  // Curved arrow from the top of the bubble back to the face.
+  c.strokeStyle = onDark ? "#FFFFFF" : BLACK; c.lineWidth = 2.6;
+  c.beginPath(); c.moveTo(88, 31); c.quadraticCurveTo(84, 14, 66, 13); c.stroke();
+  c.beginPath(); c.moveTo(70.5, 8.2); c.lineTo(65, 13); c.lineTo(70.8, 17.6); c.stroke();
+  // Chat bubble, in front: covers only the face's bottom-right corner. No outline.
+  const x = 29, y = 34, w = 61, h = 48, r = 12;
   c.beginPath();
   c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r);
   c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-  c.lineTo(x + 22, y + h); c.lineTo(x + 6, y + h + 12); c.lineTo(x + 8, y + h);
+  c.lineTo(x + 22, y + h); c.lineTo(x + 8, y + h + 15); c.lineTo(x + 9, y + h);
   c.lineTo(x + r, y + h); c.quadraticCurveTo(x, y + h, x, y + h - r);
   c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y); c.closePath();
-}
-
-function drawIcon(c, line, ow, arrowColor) {
-  c.lineJoin = "round"; c.lineCap = "round";
-  // Robot face: outline first, then the black square and the eyes.
-  if (line) { face(c); c.strokeStyle = line; c.lineWidth = ow * 2; c.stroke(); }
-  face(c); c.fillStyle = BLACK; c.fill();
-  for (const x of [18, 38]) {
-    c.beginPath(); c.arc(x, 26, 7.2, 0, Math.PI * 2); c.fillStyle = "#FFFFFF"; c.fill();
-    c.beginPath(); c.arc(x, 26, 4.2, 0, Math.PI * 2); c.fillStyle = GREEN_A; c.fill();
-  }
-  // Arrow: it stops short of the bubble, so nothing cuts into the outline.
-  c.strokeStyle = arrowColor; c.lineWidth = 2.6;
-  c.beginPath(); c.moveTo(80, 36); c.quadraticCurveTo(78, 23, 60, 21); c.stroke();
-  c.beginPath(); c.moveTo(65, 15.8); c.lineTo(59, 21); c.lineTo(65.4, 25.6); c.stroke();
-  // Bubble: one even outline all the way round (over the face too), then the green fill.
-  if (line) { bubble(c); c.strokeStyle = line; c.lineWidth = ow * 2; c.stroke(); }
-  const g = c.createLinearGradient(BX, BY + BH, BX + BW, BY); g.addColorStop(0, GREEN_A); g.addColorStop(1, GREEN_B);
-  bubble(c); c.fillStyle = g; c.fill();
+  const g = c.createLinearGradient(x, y + h, x + w, y); g.addColorStop(0, GREEN_A); g.addColorStop(1, GREEN_B);
+  c.fillStyle = g; c.fill();
   c.fillStyle = BLACK;
-  for (const dx of [45, 60, 75]) { c.beginPath(); c.arc(dx, BY + 19, 4.1, 0, Math.PI * 2); c.fill(); }
+  for (const dx of [47.5, 59.5, 71.5]) { c.beginPath(); c.arc(dx, y + 25, 4.2, 0, Math.PI * 2); c.fill(); }
 }
 
-function paint(cv, px, bg, ol = outline, tk = thick) {
+function paint(cv, px, onDark) {
   cv.width = cv.height = px; const c = cv.getContext("2d");
-  c.setTransform(px / 100, 0, 0, px / 100, 0, 0); c.clearRect(0, 0, 100, 100);
-  const darkBg = bg === "dark" || bg === "green";
-  drawIcon(c, ol.color, tk.w, darkBg ? "#FFFFFF" : BLACK);
+  c.setTransform(px / 100, 0, 0, px / 100, 0, 0); c.clearRect(0, 0, 100, 100); drawIcon(c, onDark);
 }
 const dpr = Math.max(2, devicePixelRatio || 1);
+paint(document.getElementById("c1"), 400 * dpr, false);
+paint(document.getElementById("c2"), 400 * dpr, true);
 
-const opts = document.getElementById("options");
-OUTLINES.forEach(o => {
-  const b = document.createElement("button"); b.className = "opt"; b.setAttribute("aria-pressed", o === outline);
-  const cv = document.createElement("canvas"); paint(cv, 120 * dpr, "white", o);
-  b.append(cv, Object.assign(document.createElement("span"), { textContent: o.name }));
-  b.onclick = () => { outline = o; opts.querySelectorAll(".opt").forEach(x => x.setAttribute("aria-pressed", x === b)); update(); };
-  opts.append(b);
-});
-const th = document.getElementById("thick");
-THICK.forEach(t => {
-  const b = document.createElement("button"); b.className = "pill"; b.textContent = t.name; b.setAttribute("aria-pressed", t === thick);
-  b.onclick = () => { thick = t; th.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); update(); };
-  th.append(b);
-});
-
-function update() {
-  document.getElementById("chosen").textContent = outline.color ? `${outline.name} outline (${outline.color}), ${thick.name.toLowerCase()}.` : "No outline: the plain icon.";
-  paint(document.getElementById("big1"), 340 * dpr, "white");
-  paint(document.getElementById("big2"), 340 * dpr, "dark");
-  paint(document.getElementById("big3"), 340 * dpr, "green");
-  opts.querySelectorAll("canvas").forEach((cv, i) => paint(cv, 120 * dpr, "white", OUTLINES[i]));
-  const sizes = document.getElementById("sizes"); sizes.innerHTML = "";
-  for (const s of [128, 64, 32]) {
-    const f = document.createElement("figure"), cv = document.createElement("canvas");
-    paint(cv, s * dpr, "white"); cv.style.width = cv.style.height = s + "px";
-    f.append(cv, Object.assign(document.createElement("figcaption"), { textContent: s + " px" })); sizes.append(f);
-  }
+const sizes = document.getElementById("sizes");
+for (const s of [128, 64, 32]) {
+  const f = document.createElement("figure"), cv = document.createElement("canvas");
+  paint(cv, s * dpr, false); cv.style.width = cv.style.height = s + "px";
+  f.append(cv, Object.assign(document.createElement("figcaption"), { textContent: s + " px" })); sizes.append(f);
 }
-update();
 
 document.querySelectorAll("[data-s]").forEach(b => b.onclick = () => {
-  const cv = document.createElement("canvas"); paint(cv, +b.dataset.s, "white");
-  const a = document.createElement("a");
-  a.download = `agentcraftr-chat-icon-${outline.name.toLowerCase().replace(/\s+/g, "-")}-${thick.name.toLowerCase()}-${b.dataset.s}.png`;
-  a.href = cv.toDataURL("image/png"); a.click();
+  const cv = document.createElement("canvas"); paint(cv, +b.dataset.s, false);
+  const a = document.createElement("a"); a.download = `agentcraftr-chat-icon-${b.dataset.s}.png`; a.href = cv.toDataURL("image/png"); a.click();
 });
 
 const root = document.documentElement, themeBtn = document.getElementById("theme");
