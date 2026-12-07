@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentCraftr logo concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;800&family=Sora:wght@700;800&family=Poppins:wght@600;800&family=Outfit:wght@500;800&family=Space+Grotesk:wght@500;700&family=Manrope:wght@600;800&family=DM+Serif+Display&family=Noto+Nastaliq+Urdu:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#F6F8F7; --card:#FFFFFF; --ink:#10201E; --muted:#5B6B69; --line:#E2E8E6; --teal:#14998E; }
+  :root[data-theme="dark"] { --bg:#0B1413; --card:#12201E; --ink:#EAF3F1; --muted:#93A8A4; --line:#1F3330; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Plus Jakarta Sans",system-ui,sans-serif; }
+  header, main, footer { max-width:1200px; margin:0 auto; padding-left:16px; padding-right:16px; }
+  header { padding-top:32px; display:flex; gap:16px; align-items:end; justify-content:space-between; flex-wrap:wrap; }
+  h1 { margin:0; font-size:28px; font-weight:800; letter-spacing:-.02em; }
+  header p { margin:6px 0 0; color:var(--muted); max-width:660px; line-height:1.5; }
+  button { font:inherit; font-size:14px; border:1px solid var(--line); background:var(--card); color:var(--ink); padding:8px 14px; border-radius:999px; cursor:pointer; }
+  main { padding-top:16px; padding-bottom:16px; display:grid; grid-template-columns:repeat(auto-fill,minmax(360px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:20px; overflow:hidden; display:flex; flex-direction:column; }
+  .stage { padding:28px 20px; display:grid; place-items:center; min-height:190px; }
+  .stage.inverse { background:#0F1E1C; }
+  canvas { width:100%; max-width:340px; height:auto; display:block; }
+  .meta { padding:14px 18px 18px; border-top:1px solid var(--line); display:flex; flex-direction:column; gap:10px; }
+  .row { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+  h2 { margin:0; font-size:17px; }
+  .font { font-size:12px; color:var(--muted); border:1px solid var(--line); padding:2px 8px; border-radius:999px; }
+  .meta p { margin:0; color:var(--muted); font-size:14px; line-height:1.5; }
+  .swatches { display:flex; gap:6px; }
+  .sw { width:26px; height:26px; padding:0; border-radius:50%; border:2px solid var(--card); outline:1px solid var(--line); }
+  .sw[aria-pressed="true"] { outline:2px solid var(--ink); }
+  .dl { display:flex; gap:6px; }
+  .dl button { font-size:13px; padding:6px 12px; }
+  footer { padding-bottom:40px; color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>AgentCraftr logo concepts</h1>
+    <p>Eight flat logos, each with its own font. Pick a colour scheme under each one, and download it as a PNG: the full logo, or the icon on its own for the app icon and favicon. Downloads are 2400 px wide with a transparent background.</p>
+  </div>
+  <button id="theme">Dark page</button>
+</header>
+<main id="grid"></main>
+<footer>Drawn with JavaScript on canvas. File: mockups/logos/index.html.</footer>
+
+<script>
+const PALETTES = [
+  { name: "Firoza",   a: "#14998E", b: "#F4A21D", ink: "#10201E" },
+  { name: "Neela",    a: "#4F46E5", b: "#FF8A3D", ink: "#151A33" },
+  { name: "Shaam",    a: "#A23B8F", b: "#F5B748", ink: "#24121F" },
+  { name: "Mono",     a: "#10201E", b: "#14998E", ink: "#10201E" },
+];
+
+// Every icon is drawn in a 100 x 100 box.
+function rr(c, x, y, w, h, r) { c.beginPath(); c.roundRect(x, y, w, h, r); }
+function bubble(c, x, y, w, h, r, tailX) {
+  c.beginPath();
+  c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r);
+  c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  c.lineTo(tailX + 14, y + h); c.lineTo(tailX - 4, y + h + 16); c.lineTo(tailX, y + h);
+  c.lineTo(x + r, y + h); c.quadraticCurveTo(x, y + h, x, y + h - r);
+  c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y); c.closePath();
+}
+function spark(c, cx, cy, R, r) {
+  c.beginPath();
+  for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 - Math.PI / 2, d = i % 2 ? r : R; c[i ? "lineTo" : "moveTo"](cx + Math.cos(a) * d, cy + Math.sin(a) * d); }
+  c.closePath();
+}
+
+const CONCEPTS = [
+  { name: "Chat Spark", font: "Plus Jakarta Sans 800", note: "A chat bubble with a spark inside: the WhatsApp chat and the AI that answers it. My first pick.",
+    word: { family: "Plus Jakarta Sans", weight: 800, split: true },
+    icon(c, p) { bubble(c, 4, 8, 92, 72, 24, 26); c.fillStyle = p.a; c.fill(); spark(c, 50, 44, 24, 7); c.fillStyle = p.b; c.fill(); spark(c, 74, 24, 8, 2.5); c.fillStyle = "#fff"; c.fill(); } },
+  { name: "Crafted A", font: "Sora 800", note: "A bold A whose crossbar is a chat tail. Strong as a one-letter app icon.",
+    word: { family: "Sora", weight: 800, split: true },
+    icon(c, p) {
+      c.fillStyle = p.a; c.beginPath(); c.moveTo(6, 96); c.lineTo(38, 4); c.lineTo(62, 4); c.lineTo(94, 96); c.lineTo(72, 96); c.lineTo(50, 30); c.lineTo(28, 96); c.closePath(); c.fill();
+      c.fillStyle = p.b; c.beginPath(); c.moveTo(24, 58); c.lineTo(76, 58); c.lineTo(72, 72); c.lineTo(42, 72); c.lineTo(30, 86); c.lineTo(31, 72); c.lineTo(20, 72); c.closePath(); c.fill(); } },
+  { name: "AC Tile", font: "Poppins 800", note: "The letters AC in a rounded tile, the shape app stores and phones expect. Plain and dependable.",
+    word: { family: "Poppins", weight: 800, split: false },
+    icon(c, p) { rr(c, 0, 0, 100, 100, 26); c.fillStyle = p.a; c.fill(); c.fillStyle = "#fff"; c.font = "800 46px Poppins"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("AC", 50, 54); c.fillStyle = p.b; c.beginPath(); c.arc(80, 22, 7, 0, 7); c.fill(); } },
+  { name: "Typing", font: "Outfit 800", note: "The three dots you see while someone is typing a reply: the agent is always answering.",
+    word: { family: "Outfit", weight: 800, split: true, lower: true },
+    icon(c, p) { bubble(c, 4, 12, 92, 66, 33, 70); c.fillStyle = p.a; c.fill(); [30, 50, 70].forEach((x, i) => { c.beginPath(); c.arc(x, 45, 8, 0, 7); c.fillStyle = i === 2 ? p.b : "#fff"; c.fill(); }); } },
+  { name: "Code Spark", font: "Space Grotesk 700", note: "Brackets around a spark: something built, with intelligence inside. Leans technical.",
+    word: { family: "Space Grotesk", weight: 700, split: true },
+    icon(c, p) { c.strokeStyle = p.a; c.lineWidth = 12; c.lineCap = "round"; c.lineJoin = "round";
+      c.beginPath(); c.moveTo(28, 14); c.lineTo(8, 50); c.lineTo(28, 86); c.stroke(); c.beginPath(); c.moveTo(72, 14); c.lineTo(92, 50); c.lineTo(72, 86); c.stroke();
+      spark(c, 50, 50, 22, 6.5); c.fillStyle = p.b; c.fill(); } },
+  { name: "Orbit", font: "Manrope 800", note: "A core with one orbit and a moving dot: an agent that is always on, always connected.",
+    word: { family: "Manrope", weight: 800, split: true },
+    icon(c, p) { c.beginPath(); c.arc(50, 50, 22, 0, 7); c.fillStyle = p.a; c.fill(); c.save(); c.translate(50, 50); c.rotate(-0.5);
+      c.beginPath(); c.ellipse(0, 0, 46, 20, 0, 0, 7); c.strokeStyle = p.a; c.lineWidth = 5; c.stroke(); c.restore();
+      c.beginPath(); c.arc(88, 30, 8, 0, 7); c.fillStyle = p.b; c.fill(); } },
+  { name: "Seal", font: "DM Serif Display", note: "A round seal with a serif wordmark: feels established and trustworthy. Good for printed material and invoices.",
+    word: { family: "DM Serif Display", weight: 400, split: false },
+    icon(c, p) { c.beginPath(); c.arc(50, 50, 48, 0, 7); c.fillStyle = p.a; c.fill(); c.beginPath(); c.arc(50, 50, 40, 0, 7); c.strokeStyle = "rgba(255,255,255,.55)"; c.lineWidth = 2; c.stroke();
+      c.fillStyle = "#fff"; c.font = "52px 'DM Serif Display'"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("A", 46, 54); spark(c, 70, 34, 10, 3); c.fillStyle = p.b; c.fill(); } },
+  { name: "Urdu pair", font: "Plus Jakarta Sans + Noto Nastaliq Urdu", note: "The English name with ایجنٹ کرافٹر in Nastaliq under it. Speaks directly to Pakistani shop owners.",
+    word: { family: "Plus Jakarta Sans", weight: 800, split: true, urdu: "ایجنٹ کرافٹر" },
+    icon(c, p) { rr(c, 2, 6, 96, 78, 24); c.fillStyle = p.a; c.fill(); c.beginPath(); c.moveTo(20, 80); c.lineTo(14, 98); c.lineTo(38, 80); c.fill();
+      spark(c, 50, 45, 22, 6.5); c.fillStyle = p.b; c.fill(); } },
+];
+
+// Draws the full logo (icon + wordmark). Returns the canvas size it needs at the given scale.
+function drawLogo(cv, concept, pal, scale, opts = {}) {
+  const c = cv.getContext("2d"), w = concept.word, iconOnly = opts.iconOnly, onDark = opts.onDark;
+  const H = (w.urdu ? 150 : 110) * scale, icon = 100 * scale, gap = 22 * scale, fs = 54 * scale;
+  const text1 = w.lower ? "agent" : "Agent", text2 = w.lower ? "craftr" : "Craftr";
+  c.font = `${w.weight} ${fs}px '${w.family}'`;
+  const tw = c.measureText(text1 + text2).width;
+  const W = iconOnly ? icon : icon + gap + tw + 4 * scale;
+  cv.width = Math.ceil(W); cv.height = Math.ceil(iconOnly ? icon : H);
+  c.clearRect(0, 0, cv.width, cv.height);
+  const iy = iconOnly ? 0 : (cv.height - icon) / 2 - (w.urdu ? 10 * scale : 0);
+  c.save(); c.translate(0, iy); c.scale(scale, scale); concept.icon(c, pal); c.restore();
+  if (iconOnly) return;
+  const ink = onDark ? "#FFFFFF" : pal.ink, x = icon + gap, base = w.urdu ? cv.height * 0.47 : cv.height / 2 + fs * 0.34;
+  c.font = `${w.weight} ${fs}px '${w.family}'`; c.textAlign = "left"; c.textBaseline = "alphabetic";
+  c.fillStyle = ink; c.fillText(text1, x, base);
+  c.fillStyle = w.split ? (onDark && pal.name === "Mono" ? pal.b : pal.a) : ink; c.fillText(text2, x + c.measureText(text1).width, base);
+  if (w.urdu) { c.font = `700 ${30 * scale}px 'Noto Nastaliq Urdu'`; c.fillStyle = pal.b; c.textAlign = "right"; c.direction = "rtl"; c.fillText(w.urdu, x + tw, base + 62 * scale); }
+}
+
+const grid = document.getElementById("grid");
+function download(concept, pal, iconOnly) {
+  const cv = document.createElement("canvas");
+  drawLogo(cv, concept, pal, iconOnly ? 20.48 : 6, { iconOnly });
+  const a = document.createElement("a");
+  a.download = `agentcraftr-${concept.name.toLowerCase().replace(/\s+/g, "-")}-${pal.name.toLowerCase()}${iconOnly ? "-icon" : ""}.png`;
+  a.href = cv.toDataURL("image/png"); a.click();
+}
+
+function render() {
+  grid.innerHTML = "";
+  const dpr = Math.max(2, devicePixelRatio || 1);
+  CONCEPTS.forEach(concept => {
+    let pal = PALETTES[0];
+    const card = document.createElement("article"); card.className = "card";
+    card.innerHTML = `<div class="stage"><canvas></canvas></div><div class="stage inverse"><canvas></canvas></div>
+      <div class="meta"><div class="row"><h2>${concept.name}</h2><span class="font">${concept.font}</span></div><p>${concept.note}</p>
+      <div class="row"><div class="swatches">${PALETTES.map((p, i) => `<button class="sw" title="${p.name}" aria-label="${p.name} colours" aria-pressed="${!i}" style="background:linear-gradient(135deg,${p.a} 55%,${p.b} 55%)"></button>`).join("")}</div>
+      <div class="dl"><button data-k="logo">PNG logo</button><button data-k="icon">PNG icon</button></div></div></div>`;
+    const [light, dark] = card.querySelectorAll("canvas");
+    const paint = () => { drawLogo(light, concept, pal, dpr); drawLogo(dark, concept, pal, dpr, { onDark: true }); };
+    card.querySelectorAll(".sw").forEach((b, i) => b.onclick = () => { pal = PALETTES[i]; card.querySelectorAll(".sw").forEach((x, j) => x.setAttribute("aria-pressed", i === j)); paint(); });
+    card.querySelector('[data-k="logo"]').onclick = () => download(concept, pal, false);
+    card.querySelector('[data-k="icon"]').onclick = () => download(concept, pal, true);
+    paint(); grid.appendChild(card);
+  });
+}
+
+// Wait for every font before drawing, or the canvas falls back to a system font.
+const families = ["800 20px 'Plus Jakarta Sans'", "800 20px Sora", "800 20px Poppins", "800 20px Outfit", "700 20px 'Space Grotesk'", "800 20px Manrope", "20px 'DM Serif Display'", "700 20px 'Noto Nastaliq Urdu'"];
+Promise.all(families.map(f => document.fonts.load(f, f.includes("Nastaliq") ? "ایجنٹ" : "AgentCraftr"))).catch(() => {}).finally(render);
+
+const root = document.documentElement, themeBtn = document.getElementById("theme");
+try { const t = localStorage.getItem("logo-theme"); if (t) root.dataset.theme = t; } catch {}
+const sync = () => themeBtn.textContent = root.dataset.theme === "dark" ? "Light page" : "Dark page";
+sync();
+themeBtn.onclick = () => { root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark"; try { localStorage.setItem("logo-theme", root.dataset.theme); } catch {} sync(); };
+</script>
+</body>
+</html>
