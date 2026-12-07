@@ -68,8 +68,8 @@ const GREEN_A = "#1BA552", GREEN_B = "#5FE08E", INK = "#0E1111";
 let useGap = false;
 
 // All shapes live in a 100 x 100 box, on one diagonal from top-left to bottom-right.
-const FACE = { x: 7, y: 9, w: 50, h: 42, r: 14 };
-const BUB = { x: 37, y: 42, w: 56, h: 38, r: 14 };
+const FACE = { x: 7, y: 12, w: 50, h: 38, r: 14 };   // same height as the bubble body
+const BUB = { x: 37, y: 40.5, w: 56, h: 38, r: 14 };
 
 function faceRect(c) { c.beginPath(); c.roundRect(FACE.x, FACE.y, FACE.w, FACE.h, FACE.r); }
 
@@ -98,12 +98,12 @@ function drawIcon(c, onDark) {
   // On dark backgrounds only: a very thin grey outline so the black face keeps its shape.
   if (onDark) { faceRect(c); c.strokeStyle = "#6B7778"; c.lineWidth = 0.9; c.stroke(); }
   for (const ex of [22, 42]) {
-    c.beginPath(); c.arc(ex, 28, 7.6, 0, Math.PI * 2); c.fillStyle = "#FFFFFF"; c.fill();
-    c.beginPath(); c.arc(ex + 1.3, 29.3, 4.3, 0, Math.PI * 2); c.fillStyle = GREEN_A; c.fill();
+    c.beginPath(); c.arc(ex, 29, 7.6, 0, Math.PI * 2); c.fillStyle = "#FFFFFF"; c.fill();
+    c.beginPath(); c.arc(ex + 1.3, 30.3, 4.3, 0, Math.PI * 2); c.fillStyle = GREEN_A; c.fill();
   }
 
   // Arrow: from above the bubble's top-right, arcing back to the face. The head follows the curve's direction.
-  const S = { x: 81, y: 37 }, C = { x: 82, y: 15 }, E = { x: 63.5, y: 16 };
+  const S = { x: 81, y: 35.5 }, C = { x: 82, y: 16.5 }, E = { x: 63.5, y: 18 };
   c.strokeStyle = arrowColor; c.lineWidth = 3;
   c.beginPath(); c.moveTo(S.x, S.y); c.quadraticCurveTo(C.x, C.y, E.x, E.y); c.stroke();
   const ang = Math.atan2(E.y - C.y, E.x - C.x), L = 6.2, spread = 0.62;
