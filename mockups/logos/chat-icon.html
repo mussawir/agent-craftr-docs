@@ -61,6 +61,7 @@
 <script>
 const GREEN_A = "#1FAF5A", GREEN_B = "#5BE38A", BLACK = "#0B0B0B";
 const OUTLINES = [
+  { name: "No outline",   color: null },
   { name: "White",        color: "#FFFFFF" },
   { name: "Light grey",   color: "#D9DEDE" },
   { name: "Mint",         color: "#BDF5D0" },
@@ -71,7 +72,7 @@ const OUTLINES = [
   { name: "Gold",         color: "#F4B63F" },
 ];
 const THICK = [ { name: "Thin", w: 2 }, { name: "Medium", w: 3.2 }, { name: "Thick", w: 4.6 } ];
-let outline = OUTLINES[1], thick = THICK[1];
+let outline = OUTLINES[0], thick = THICK[1];
 
 // Shapes, in a 100 x 100 box (with a little margin so the outline never clips).
 const face = c => { c.beginPath(); c.roundRect(6, 8, 44, 38, 10); };
@@ -89,7 +90,7 @@ function bubble(c) {
 function drawIcon(c, line, ow, arrowColor) {
   c.lineJoin = "round"; c.lineCap = "round";
   // Robot face: outline first, then the black square and the eyes.
-  face(c); c.strokeStyle = line; c.lineWidth = ow * 2; c.stroke();
+  if (line) { face(c); c.strokeStyle = line; c.lineWidth = ow * 2; c.stroke(); }
   face(c); c.fillStyle = BLACK; c.fill();
   for (const x of [18, 38]) {
     c.beginPath(); c.arc(x, 26, 7.2, 0, Math.PI * 2); c.fillStyle = "#FFFFFF"; c.fill();
@@ -100,7 +101,7 @@ function drawIcon(c, line, ow, arrowColor) {
   c.beginPath(); c.moveTo(80, 36); c.quadraticCurveTo(78, 23, 60, 21); c.stroke();
   c.beginPath(); c.moveTo(65, 15.8); c.lineTo(59, 21); c.lineTo(65.4, 25.6); c.stroke();
   // Bubble: one even outline all the way round (over the face too), then the green fill.
-  bubble(c); c.strokeStyle = line; c.lineWidth = ow * 2; c.stroke();
+  if (line) { bubble(c); c.strokeStyle = line; c.lineWidth = ow * 2; c.stroke(); }
   const g = c.createLinearGradient(BX, BY + BH, BX + BW, BY); g.addColorStop(0, GREEN_A); g.addColorStop(1, GREEN_B);
   bubble(c); c.fillStyle = g; c.fill();
   c.fillStyle = BLACK;
@@ -131,7 +132,7 @@ THICK.forEach(t => {
 });
 
 function update() {
-  document.getElementById("chosen").textContent = `${outline.name} outline (${outline.color}), ${thick.name.toLowerCase()}.`;
+  document.getElementById("chosen").textContent = outline.color ? `${outline.name} outline (${outline.color}), ${thick.name.toLowerCase()}.` : "No outline: the plain icon.";
   paint(document.getElementById("big1"), 340 * dpr, "white");
   paint(document.getElementById("big2"), 340 * dpr, "dark");
   paint(document.getElementById("big3"), 340 * dpr, "green");
