@@ -35,7 +35,7 @@
   <ul>
     <li><b>Balance:</b> the face and the bubble are now close in size and sit on one diagonal, so neither shape outweighs the other.</li>
     <li><b>Face:</b> softer corners; the pupils look down towards the bubble, which gives the robot some life.</li>
-    <li><b>Bubble:</b> one green shape: the tail grows straight out of the left edge, with no corner or line across it. The three dots are centred.</li>
+    <li><b>Bubble:</b> a classic chat bubble, one green shape with four round corners and a short tail from the bottom edge. The three dots are centred.</li>
     <li><b>Arrow:</b> an even arc that stops clear of both shapes, with a symmetric arrowhead that follows the curve.</li>
     <li><b>No outlines and no lines.</b> The bubble sits straight on the face. A thin see-through gap between them is available as an option.</li>
   </ul>
@@ -79,11 +79,12 @@ function bubblePath(c) {
   c.moveTo(x + r, y);
   c.lineTo(x + w - r, y); c.arcTo(x + w, y, x + w, y + r, r);
   c.lineTo(x + w, y + h - r); c.arcTo(x + w, y + h, x + w - r, y + h, r);
-  c.lineTo(x + 24, y + h);
-  // One shape: the bottom edge sweeps into the tail, and the tail flows straight
-  // back up into the left edge. There is no bottom-left corner to cut across it.
-  c.quadraticCurveTo(x + 13, y + h + 1, x + 3, y + h + 13);
-  c.quadraticCurveTo(x + 0.5, y + h + 4, x, y + h - 10);
+  // Classic chat bubble: all four corners round, and a short pointed tail that
+  // comes out of the bottom edge near the left, as part of the same shape.
+  c.lineTo(x + 30, y + h);
+  c.quadraticCurveTo(x + 22, y + h + 4, x + 12, y + h + 11);   // out to the tip
+  c.quadraticCurveTo(x + 15.5, y + h + 5, x + 15, y + h);      // back to the bottom edge
+  c.lineTo(x + r, y + h); c.arcTo(x, y + h, x, y + h - r, r);
   c.lineTo(x, y + r); c.arcTo(x, y, x + r, y, r);
   c.closePath();
 }
