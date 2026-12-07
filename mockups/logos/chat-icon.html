@@ -54,7 +54,7 @@
   <div class="uses" id="uses"></div>
 
   <h2>Download</h2>
-  <p>Transparent PNGs. "For dark backgrounds" uses a white arrow and a lighter face.</p>
+  <p>Transparent PNGs. "For dark backgrounds" uses a white arrow and a very thin grey outline around the face.</p>
   <div class="tools">
     <button data-s="512">PNG 512</button>
     <button data-s="1024">PNG 1024</button>
@@ -90,11 +90,13 @@ function bubblePath(c) {
 }
 
 function drawIcon(c, onDark) {
-  const faceColor = onDark ? "#2A3233" : INK, arrowColor = onDark ? "#FFFFFF" : INK;
+  const faceColor = INK, arrowColor = onDark ? "#FFFFFF" : INK;
   c.lineJoin = "round"; c.lineCap = "round";
 
   // Face
   faceRect(c); c.fillStyle = faceColor; c.fill();
+  // On dark backgrounds only: a very thin grey outline so the black face keeps its shape.
+  if (onDark) { faceRect(c); c.strokeStyle = "#6B7778"; c.lineWidth = 0.9; c.stroke(); }
   for (const ex of [22, 42]) {
     c.beginPath(); c.arc(ex, 28, 7.6, 0, Math.PI * 2); c.fillStyle = "#FFFFFF"; c.fill();
     c.beginPath(); c.arc(ex + 1.3, 29.3, 4.3, 0, Math.PI * 2); c.fillStyle = GREEN_A; c.fill();
