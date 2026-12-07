@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentCraftr chat icon</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#F4F5F5; --card:#FFFFFF; --ink:#141A1A; --muted:#5E6868; --line:#E1E5E5; }
+  :root[data-theme="dark"] { --bg:#0D1212; --card:#151C1C; --ink:#ECF2F2; --muted:#98A5A5; --line:#243030; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Plus Jakarta Sans",system-ui,sans-serif; }
+  .wrap { max-width:1000px; margin:0 auto; padding:32px 16px 40px; }
+  h1 { margin:0; font-size:28px; font-weight:800; letter-spacing:-.02em; }
+  p { color:var(--muted); line-height:1.5; max-width:640px; }
+  .row { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; margin-top:16px; }
+  .stage { border:1px solid var(--line); border-radius:20px; padding:32px; display:grid; place-items:center; background:#fff; }
+  .stage.dark { background:#101616; }
+  .stage.green { background:#E9FBF0; }
+  canvas { width:100%; max-width:420px; height:auto; }
+  .tools { display:flex; gap:8px; flex-wrap:wrap; margin-top:20px; }
+  button { font:inherit; font-size:14px; border:1px solid var(--line); background:var(--card); color:var(--ink); padding:8px 14px; border-radius:999px; cursor:pointer; }
+  .sizes { display:flex; gap:20px; align-items:end; margin-top:20px; flex-wrap:wrap; }
+  .sizes figure { margin:0; text-align:center; font-size:12px; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Chat icon, without the text</h1>
+  <p>The icon from the logo, redrawn in JavaScript so it stays sharp at any size: the robot face that sends, the arrow, and the green chat bubble that answers. Downloads are transparent PNGs.</p>
+  <div class="row">
+    <div class="stage"><canvas id="c1"></canvas></div>
+    <div class="stage dark"><canvas id="c2"></canvas></div>
+  </div>
+  <div class="tools">
+    <button data-s="512">PNG 512</button>
+    <button data-s="1024">PNG 1024</button>
+    <button data-s="2048">PNG 2048</button>
+    <button data-s="4096">PNG 4096</button>
+    <button id="theme">Dark page</button>
+  </div>
+  <div class="sizes" id="sizes"></div>
+</div>
+<script>
+const GREEN_A = "#1FAF5A", GREEN_B = "#5BE38A", BLACK = "#0B0B0B";
+
+// Drawn in a 100 x 100 box.
+function drawIcon(c, onDark) {
+  const edge = onDark ? "#101616" : "#FFFFFF";
+  // Robot face: black rounded square with two eyes.
+  c.beginPath(); c.roundRect(4, 6, 46, 40, 10); c.fillStyle = BLACK; c.fill();
+  if (onDark) { c.strokeStyle = "#FFFFFF"; c.lineWidth = 2; c.stroke(); }
+  for (const x of [17, 37]) {
+    c.beginPath(); c.arc(x, 24, 7.5, 0, Math.PI * 2); c.fillStyle = "#FFFFFF"; c.fill();
+    c.beginPath(); c.arc(x, 24, 4.4, 0, Math.PI * 2); c.fillStyle = GREEN_A; c.fill();
+  }
+  // Curved arrow from the bubble back to the face.
+  c.strokeStyle = onDark ? "#FFFFFF" : BLACK; c.lineWidth = 2.6; c.lineCap = "round"; c.lineJoin = "round";
+  c.beginPath(); c.moveTo(80, 44); c.quadraticCurveTo(78, 24, 58, 22); c.stroke();
+  c.beginPath(); c.moveTo(63, 16.5); c.lineTo(57, 22); c.lineTo(63.5, 26.5); c.stroke();
+  // Green chat bubble with a tail, outlined so it sits cleanly over the face.
+  const x = 26, y = 44, w = 70, h = 40, r = 11;
+  const bubble = () => {
+    c.beginPath();
+    c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r);
+    c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    c.lineTo(x + 22, y + h); c.lineTo(x + 6, y + h + 13); c.lineTo(x + 8, y + h);
+    c.lineTo(x + r, y + h); c.quadraticCurveTo(x, y + h, x, y + h - r);
+    c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y); c.closePath();
+  };
+  bubble(); c.strokeStyle = edge; c.lineWidth = 6; c.lineJoin = "round"; c.stroke();
+  const g = c.createLinearGradient(x, y + h, x + w, y); g.addColorStop(0, GREEN_A); g.addColorStop(1, GREEN_B);
+  bubble(); c.fillStyle = g; c.fill();
+  c.fillStyle = BLACK;
+  for (const dx of [44, 59, 74]) { c.beginPath(); c.arc(dx, y + 20, 4.2, 0, Math.PI * 2); c.fill(); }
+}
+
+function paint(cv, px, onDark) {
+  cv.width = cv.height = px; const c = cv.getContext("2d");
+  c.setTransform(px / 100, 0, 0, px / 100, 0, 0); c.clearRect(0, 0, 100, 100); drawIcon(c, onDark);
+}
+const dpr = Math.max(2, devicePixelRatio || 1);
+paint(document.getElementById("c1"), 420 * dpr, false);
+paint(document.getElementById("c2"), 420 * dpr, true);
+
+const sizes = document.getElementById("sizes");
+for (const s of [128, 64, 32, 16]) {
+  const f = document.createElement("figure"), cv = document.createElement("canvas");
+  paint(cv, s * dpr, false); cv.style.width = cv.style.height = s + "px";
+  f.append(cv, Object.assign(document.createElement("figcaption"), { textContent: s + " px" })); sizes.append(f);
+}
+
+document.querySelectorAll("[data-s]").forEach(b => b.onclick = () => {
+  const cv = document.createElement("canvas"); paint(cv, +b.dataset.s, false);
+  const a = document.createElement("a"); a.download = `agentcraftr-chat-icon-${b.dataset.s}.png`; a.href = cv.toDataURL("image/png"); a.click();
+});
+
+const root = document.documentElement, themeBtn = document.getElementById("theme");
+try { const t = localStorage.getItem("logo-theme"); if (t) root.dataset.theme = t; } catch {}
+const sync = () => themeBtn.textContent = root.dataset.theme === "dark" ? "Light page" : "Dark page";
+sync();
+themeBtn.onclick = () => { root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark"; try { localStorage.setItem("logo-theme", root.dataset.theme); } catch {} sync(); };
+</script>
+</body>
+</html>
