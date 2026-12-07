@@ -35,13 +35,13 @@
   <ul>
     <li><b>Balance:</b> the face and the bubble are now close in size and sit on one diagonal, so neither shape outweighs the other.</li>
     <li><b>Face:</b> softer corners; the pupils look down towards the bubble, which gives the robot some life.</li>
-    <li><b>Bubble:</b> one smooth outline with a curved tail and no notch; the three dots are centred.</li>
+    <li><b>Bubble:</b> one green shape: the tail grows straight out of the left edge, with no corner or line across it. The three dots are centred.</li>
     <li><b>Arrow:</b> an even arc that stops clear of both shapes, with a symmetric arrowhead that follows the curve.</li>
-    <li><b>No outlines.</b> Where the bubble covers the face, a thin see-through gap keeps the two shapes apart (no coloured line). Switch it off to compare.</li>
+    <li><b>No outlines and no lines.</b> The bubble sits straight on the face. A thin see-through gap between them is available as an option.</li>
   </ul>
 
   <div class="tools">
-    <button id="gap" aria-pressed="true">Gap between face and bubble</button>
+    <button id="gap" aria-pressed="false">Gap between face and bubble</button>
     <button id="theme">Dark page</button>
   </div>
   <div class="row">
@@ -65,7 +65,7 @@
 </div>
 <script>
 const GREEN_A = "#1BA552", GREEN_B = "#5FE08E", INK = "#0E1111";
-let useGap = true;
+let useGap = false;
 
 // All shapes live in a 100 x 100 box, on one diagonal from top-left to bottom-right.
 const FACE = { x: 7, y: 9, w: 50, h: 42, r: 14 };
@@ -79,11 +79,11 @@ function bubblePath(c) {
   c.moveTo(x + r, y);
   c.lineTo(x + w - r, y); c.arcTo(x + w, y, x + w, y + r, r);
   c.lineTo(x + w, y + h - r); c.arcTo(x + w, y + h, x + w - r, y + h, r);
-  c.lineTo(x + 26, y + h);
-  // Curved tail, down and to the left, flowing out of the bottom edge with no notch.
-  c.quadraticCurveTo(x + 17, y + h + 2, x + 9, y + h + 12);
-  c.quadraticCurveTo(x + 11, y + h + 4, x + 10, y + h - 0.2);
-  c.arcTo(x, y + h, x, y + h - r, r);
+  c.lineTo(x + 24, y + h);
+  // One shape: the bottom edge sweeps into the tail, and the tail flows straight
+  // back up into the left edge. There is no bottom-left corner to cut across it.
+  c.quadraticCurveTo(x + 13, y + h + 1, x + 3, y + h + 13);
+  c.quadraticCurveTo(x + 0.5, y + h + 4, x, y + h - 10);
   c.lineTo(x, y + r); c.arcTo(x, y, x + r, y, r);
   c.closePath();
 }
