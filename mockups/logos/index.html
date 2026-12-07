@@ -5,201 +5,163 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AgentCraftr logo concepts</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;800&family=Sora:wght@700;800&family=Poppins:wght@600;800&family=Outfit:wght@500;800&family=Space+Grotesk:wght@500;700&family=Manrope:wght@600;800&family=DM+Serif+Display&family=Noto+Nastaliq+Urdu:wght@700&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#F6F8F7; --card:#FFFFFF; --ink:#10201E; --muted:#5B6B69; --line:#E2E8E6; --teal:#14998E; --amber:#F4A21D; }
+  :root { --bg:#F6F8F7; --card:#FFFFFF; --ink:#10201E; --muted:#5B6B69; --line:#E2E8E6; --teal:#14998E; }
   :root[data-theme="dark"] { --bg:#0B1413; --card:#12201E; --ink:#EAF3F1; --muted:#93A8A4; --line:#1F3330; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--ink); font-family:"Plus Jakarta Sans",system-ui,sans-serif; }
-  header { max-width:1200px; margin:0 auto; padding:32px 16px 8px; display:flex; gap:16px; align-items:end; justify-content:space-between; flex-wrap:wrap; }
+  header, main, footer { max-width:1200px; margin:0 auto; padding-left:16px; padding-right:16px; }
+  header { padding-top:32px; display:flex; gap:16px; align-items:end; justify-content:space-between; flex-wrap:wrap; }
   h1 { margin:0; font-size:28px; font-weight:800; letter-spacing:-.02em; }
-  header p { margin:6px 0 0; color:var(--muted); max-width:640px; }
-  .tools { display:flex; gap:8px; }
+  header p { margin:6px 0 0; color:var(--muted); max-width:660px; line-height:1.5; }
   button { font:inherit; font-size:14px; border:1px solid var(--line); background:var(--card); color:var(--ink); padding:8px 14px; border-radius:999px; cursor:pointer; }
-  button[aria-pressed="true"] { background:var(--teal); color:#fff; border-color:var(--teal); }
-  main { max-width:1200px; margin:0 auto; padding:16px; display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:16px; }
+  main { padding-top:16px; padding-bottom:16px; display:grid; grid-template-columns:repeat(auto-fill,minmax(360px,1fr)); gap:16px; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:20px; overflow:hidden; display:flex; flex-direction:column; }
-  .stage { aspect-ratio:1/1; width:100%; display:block; cursor:grab; }
-  .meta { padding:16px 18px 18px; border-top:1px solid var(--line); }
-  .lockup { display:flex; align-items:baseline; gap:10px; justify-content:space-between; }
-  .word { font-size:22px; font-weight:800; letter-spacing:-.02em; }
-  .word b { color:var(--teal); font-weight:800; }
-  .tag { font-size:12px; color:var(--muted); border:1px solid var(--line); padding:2px 8px; border-radius:999px; white-space:nowrap; }
-  .meta p { margin:8px 0 0; color:var(--muted); font-size:14px; line-height:1.5; }
-  footer { max-width:1200px; margin:0 auto; padding:8px 16px 40px; color:var(--muted); font-size:13px; }
+  .stage { padding:28px 20px; display:grid; place-items:center; min-height:190px; }
+  .stage.inverse { background:#0F1E1C; }
+  canvas { width:100%; max-width:340px; height:auto; display:block; }
+  .meta { padding:14px 18px 18px; border-top:1px solid var(--line); display:flex; flex-direction:column; gap:10px; }
+  .row { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+  h2 { margin:0; font-size:17px; }
+  .font { font-size:12px; color:var(--muted); border:1px solid var(--line); padding:2px 8px; border-radius:999px; }
+  .meta p { margin:0; color:var(--muted); font-size:14px; line-height:1.5; }
+  .swatches { display:flex; gap:6px; }
+  .sw { width:26px; height:26px; padding:0; border-radius:50%; border:2px solid var(--card); outline:1px solid var(--line); }
+  .sw[aria-pressed="true"] { outline:2px solid var(--ink); }
+  .dl { display:flex; gap:6px; }
+  .dl button { font-size:13px; padding:6px 12px; }
+  footer { padding-bottom:40px; color:var(--muted); font-size:13px; }
 </style>
 </head>
 <body>
 <header>
   <div>
     <h1>AgentCraftr logo concepts</h1>
-    <p>Six 3D sketches in the Firoza colours (teal #14998E, amber #F4A21D). Drag any logo to turn it. These are directions to pick from, not final artwork: the chosen one gets redrawn as a flat vector for the app icon and favicon.</p>
+    <p>Eight flat logos, each with its own font. Pick a colour scheme under each one, and download it as a PNG: the full logo, or the icon on its own for the app icon and favicon. Downloads are 2400 px wide with a transparent background.</p>
   </div>
-  <div class="tools">
-    <button id="spin" aria-pressed="true">Spin</button>
-    <button id="theme">Dark</button>
-  </div>
+  <button id="theme">Dark page</button>
 </header>
 <main id="grid"></main>
-<footer>Built with three.js r160. File: mockups/logos/index.html.</footer>
+<footer>Drawn with JavaScript on canvas. File: mockups/logos/index.html.</footer>
 
-<script type="importmap">
-{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
-</script>
-<script type="module">
-import * as THREE from "three";
-
-const TEAL = 0x14998e, AMBER = 0xf4a21d, DEEP = 0x0e5f58, CREAM = 0xfff6e5;
-let spinning = true;
-
-const concepts = [
-  { name: "Chat Spark", tag: "chat + AI", text: "A speech bubble, the WhatsApp conversation, with an amber spark inside: the agent that answers. The clearest fit for what the product does.", build: chatSpark },
-  { name: "Crafted A", tag: "monogram", text: "A bold extruded A whose crossbar is a chat tail. Works as a single-letter app icon and stays readable at 16 px.", build: craftedA },
-  { name: "Agent Orbit", tag: "network", text: "One teal core with three orbits: the agent talking to customers, staff and partners at once. Reads as \"always on\".", build: agentOrbit },
-  { name: "Faceted Gem", tag: "crafted", text: "A cut gem, the \"craft\" in AgentCraftr: something shaped with care. The facets catch light like a premium brand.", build: facetedGem },
-  { name: "Woven Knot", tag: "thread", text: "One continuous thread knotted into shape: conversations woven together. Distinctive, but the least literal of the six.", build: wovenKnot },
-  { name: "Block Builder", tag: "build", text: "Small blocks stacking into a chat bubble: a business builds its own agent piece by piece. Playful; suits SaudaSulf too.", build: blockBuilder },
+<script>
+const PALETTES = [
+  { name: "Firoza",   a: "#14998E", b: "#F4A21D", ink: "#10201E" },
+  { name: "Neela",    a: "#4F46E5", b: "#FF8A3D", ink: "#151A33" },
+  { name: "Shaam",    a: "#A23B8F", b: "#F5B748", ink: "#24121F" },
+  { name: "Mono",     a: "#10201E", b: "#14998E", ink: "#10201E" },
 ];
 
+// Every icon is drawn in a 100 x 100 box.
+function rr(c, x, y, w, h, r) { c.beginPath(); c.roundRect(x, y, w, h, r); }
+function bubble(c, x, y, w, h, r, tailX) {
+  c.beginPath();
+  c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r);
+  c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  c.lineTo(tailX + 14, y + h); c.lineTo(tailX - 4, y + h + 16); c.lineTo(tailX, y + h);
+  c.lineTo(x + r, y + h); c.quadraticCurveTo(x, y + h, x, y + h - r);
+  c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y); c.closePath();
+}
+function spark(c, cx, cy, R, r) {
+  c.beginPath();
+  for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 - Math.PI / 2, d = i % 2 ? r : R; c[i ? "lineTo" : "moveTo"](cx + Math.cos(a) * d, cy + Math.sin(a) * d); }
+  c.closePath();
+}
+
+const CONCEPTS = [
+  { name: "Chat Spark", font: "Plus Jakarta Sans 800", note: "A chat bubble with a spark inside: the WhatsApp chat and the AI that answers it. My first pick.",
+    word: { family: "Plus Jakarta Sans", weight: 800, split: true },
+    icon(c, p) { bubble(c, 4, 8, 92, 72, 24, 26); c.fillStyle = p.a; c.fill(); spark(c, 50, 44, 24, 7); c.fillStyle = p.b; c.fill(); spark(c, 74, 24, 8, 2.5); c.fillStyle = "#fff"; c.fill(); } },
+  { name: "Crafted A", font: "Sora 800", note: "A bold A whose crossbar is a chat tail. Strong as a one-letter app icon.",
+    word: { family: "Sora", weight: 800, split: true },
+    icon(c, p) {
+      c.fillStyle = p.a; c.beginPath(); c.moveTo(6, 96); c.lineTo(38, 4); c.lineTo(62, 4); c.lineTo(94, 96); c.lineTo(72, 96); c.lineTo(50, 30); c.lineTo(28, 96); c.closePath(); c.fill();
+      c.fillStyle = p.b; c.beginPath(); c.moveTo(24, 58); c.lineTo(76, 58); c.lineTo(72, 72); c.lineTo(42, 72); c.lineTo(30, 86); c.lineTo(31, 72); c.lineTo(20, 72); c.closePath(); c.fill(); } },
+  { name: "AC Tile", font: "Poppins 800", note: "The letters AC in a rounded tile, the shape app stores and phones expect. Plain and dependable.",
+    word: { family: "Poppins", weight: 800, split: false },
+    icon(c, p) { rr(c, 0, 0, 100, 100, 26); c.fillStyle = p.a; c.fill(); c.fillStyle = "#fff"; c.font = "800 46px Poppins"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("AC", 50, 54); c.fillStyle = p.b; c.beginPath(); c.arc(80, 22, 7, 0, 7); c.fill(); } },
+  { name: "Typing", font: "Outfit 800", note: "The three dots you see while someone is typing a reply: the agent is always answering.",
+    word: { family: "Outfit", weight: 800, split: true, lower: true },
+    icon(c, p) { bubble(c, 4, 12, 92, 66, 33, 70); c.fillStyle = p.a; c.fill(); [30, 50, 70].forEach((x, i) => { c.beginPath(); c.arc(x, 45, 8, 0, 7); c.fillStyle = i === 2 ? p.b : "#fff"; c.fill(); }); } },
+  { name: "Code Spark", font: "Space Grotesk 700", note: "Brackets around a spark: something built, with intelligence inside. Leans technical.",
+    word: { family: "Space Grotesk", weight: 700, split: true },
+    icon(c, p) { c.strokeStyle = p.a; c.lineWidth = 12; c.lineCap = "round"; c.lineJoin = "round";
+      c.beginPath(); c.moveTo(28, 14); c.lineTo(8, 50); c.lineTo(28, 86); c.stroke(); c.beginPath(); c.moveTo(72, 14); c.lineTo(92, 50); c.lineTo(72, 86); c.stroke();
+      spark(c, 50, 50, 22, 6.5); c.fillStyle = p.b; c.fill(); } },
+  { name: "Orbit", font: "Manrope 800", note: "A core with one orbit and a moving dot: an agent that is always on, always connected.",
+    word: { family: "Manrope", weight: 800, split: true },
+    icon(c, p) { c.beginPath(); c.arc(50, 50, 22, 0, 7); c.fillStyle = p.a; c.fill(); c.save(); c.translate(50, 50); c.rotate(-0.5);
+      c.beginPath(); c.ellipse(0, 0, 46, 20, 0, 0, 7); c.strokeStyle = p.a; c.lineWidth = 5; c.stroke(); c.restore();
+      c.beginPath(); c.arc(88, 30, 8, 0, 7); c.fillStyle = p.b; c.fill(); } },
+  { name: "Seal", font: "DM Serif Display", note: "A round seal with a serif wordmark: feels established and trustworthy. Good for printed material and invoices.",
+    word: { family: "DM Serif Display", weight: 400, split: false },
+    icon(c, p) { c.beginPath(); c.arc(50, 50, 48, 0, 7); c.fillStyle = p.a; c.fill(); c.beginPath(); c.arc(50, 50, 40, 0, 7); c.strokeStyle = "rgba(255,255,255,.55)"; c.lineWidth = 2; c.stroke();
+      c.fillStyle = "#fff"; c.font = "52px 'DM Serif Display'"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("A", 46, 54); spark(c, 70, 34, 10, 3); c.fillStyle = p.b; c.fill(); } },
+  { name: "Urdu pair", font: "Plus Jakarta Sans + Noto Nastaliq Urdu", note: "The English name with ایجنٹ کرافٹر in Nastaliq under it. Speaks directly to Pakistani shop owners.",
+    word: { family: "Plus Jakarta Sans", weight: 800, split: true, urdu: "ایجنٹ کرافٹر" },
+    icon(c, p) { rr(c, 2, 6, 96, 78, 24); c.fillStyle = p.a; c.fill(); c.beginPath(); c.moveTo(20, 80); c.lineTo(14, 98); c.lineTo(38, 80); c.fill();
+      spark(c, 50, 45, 22, 6.5); c.fillStyle = p.b; c.fill(); } },
+];
+
+// Draws the full logo (icon + wordmark). Returns the canvas size it needs at the given scale.
+function drawLogo(cv, concept, pal, scale, opts = {}) {
+  const c = cv.getContext("2d"), w = concept.word, iconOnly = opts.iconOnly, onDark = opts.onDark;
+  const H = (w.urdu ? 150 : 110) * scale, icon = 100 * scale, gap = 22 * scale, fs = 54 * scale;
+  const text1 = w.lower ? "agent" : "Agent", text2 = w.lower ? "craftr" : "Craftr";
+  c.font = `${w.weight} ${fs}px '${w.family}'`;
+  const tw = c.measureText(text1 + text2).width;
+  const W = iconOnly ? icon : icon + gap + tw + 4 * scale;
+  cv.width = Math.ceil(W); cv.height = Math.ceil(iconOnly ? icon : H);
+  c.clearRect(0, 0, cv.width, cv.height);
+  const iy = iconOnly ? 0 : (cv.height - icon) / 2 - (w.urdu ? 10 * scale : 0);
+  c.save(); c.translate(0, iy); c.scale(scale, scale); concept.icon(c, pal); c.restore();
+  if (iconOnly) return;
+  const ink = onDark ? "#FFFFFF" : pal.ink, x = icon + gap, base = w.urdu ? cv.height * 0.47 : cv.height / 2 + fs * 0.34;
+  c.font = `${w.weight} ${fs}px '${w.family}'`; c.textAlign = "left"; c.textBaseline = "alphabetic";
+  c.fillStyle = ink; c.fillText(text1, x, base);
+  c.fillStyle = w.split ? (onDark && pal.name === "Mono" ? pal.b : pal.a) : ink; c.fillText(text2, x + c.measureText(text1).width, base);
+  if (w.urdu) { c.font = `700 ${30 * scale}px 'Noto Nastaliq Urdu'`; c.fillStyle = pal.b; c.textAlign = "right"; c.direction = "rtl"; c.fillText(w.urdu, x + tw, base + 62 * scale); }
+}
+
 const grid = document.getElementById("grid");
-const stages = [];
-
-function init() { for (const c of concepts) {
-  const card = document.createElement("article");
-  card.className = "card";
-  card.innerHTML = `<canvas class="stage" aria-label="${c.name} logo, 3D"></canvas>
-    <div class="meta"><div class="lockup"><span class="word">Agent<b>Craftr</b></span><span class="tag">${c.tag}</span></div>
-    <p><strong>${c.name}.</strong> ${c.text}</p></div>`;
-  grid.appendChild(card);
-  stages.push(makeStage(card.querySelector("canvas"), c.build));
-} }
-
-function makeStage(canvas, build) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
-  camera.position.set(0, 0, 9);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x334a47, 1.4));
-  const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(4, 6, 8); scene.add(key);
-  const rim = new THREE.DirectionalLight(0xffe2b0, 1.2); rim.position.set(-6, -2, -4); scene.add(rim);
-  const root = new THREE.Group(); scene.add(root);
-  const tick = build(root) || (() => {});
-  let drag = null, rotY = 0.5, rotX = 0.15, velY = 0;
-  canvas.addEventListener("pointerdown", e => { drag = { x: e.clientX, y: e.clientY }; canvas.setPointerCapture(e.pointerId); canvas.style.cursor = "grabbing"; });
-  canvas.addEventListener("pointermove", e => { if (!drag) return; velY = (e.clientX - drag.x) * 0.01; rotY += velY; rotX = Math.max(-0.8, Math.min(0.8, rotX + (e.clientY - drag.y) * 0.01)); drag = { x: e.clientX, y: e.clientY }; });
-  const end = () => { drag = null; canvas.style.cursor = "grab"; };
-  canvas.addEventListener("pointerup", end); canvas.addEventListener("pointercancel", end);
-  return { renderer, scene, camera, canvas, step(t, dt) {
-    const w = canvas.clientWidth, h = canvas.clientHeight;
-    if (canvas.width !== Math.round(w * renderer.getPixelRatio())) { renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
-    if (!drag) { velY *= 0.94; rotY += velY + (spinning ? dt * 0.4 : 0); }
-    root.rotation.set(rotX, rotY, 0);
-    tick(t, spinning ? dt : 0);
-    renderer.render(scene, camera);
-  } };
+function download(concept, pal, iconOnly) {
+  const cv = document.createElement("canvas");
+  drawLogo(cv, concept, pal, iconOnly ? 20.48 : 6, { iconOnly });
+  const a = document.createElement("a");
+  a.download = `agentcraftr-${concept.name.toLowerCase().replace(/\s+/g, "-")}-${pal.name.toLowerCase()}${iconOnly ? "-icon" : ""}.png`;
+  a.href = cv.toDataURL("image/png"); a.click();
 }
 
-const mat = (color, o = {}) => new THREE.MeshPhysicalMaterial({ color, roughness: 0.32, metalness: 0.1, clearcoat: 0.6, clearcoatRoughness: 0.25, ...o });
-const ext = (shape, depth, bevel = 0.12) => { const g = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 4, curveSegments: 32 }); g.center(); return g; };
-
-function bubbleShape(w = 3.2, h = 2.4, r = 0.9) {
-  const s = new THREE.Shape(), x = -w / 2, y = -h / 2;
-  s.moveTo(x + r, y); s.lineTo(x + w * 0.42, y); s.lineTo(x + w * 0.2, y - 0.8); s.lineTo(x + w * 0.62, y);
-  s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
-  s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-  s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
-  s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
-  return s;
-}
-function starShape(R = 0.75, r = 0.22, n = 4) {
-  const s = new THREE.Shape();
-  for (let i = 0; i <= n * 2; i++) { const a = (i / (n * 2)) * Math.PI * 2 + Math.PI / 2, rad = i % 2 ? r : R; const p = [Math.cos(a) * rad, Math.sin(a) * rad]; i ? s.lineTo(...p) : s.moveTo(...p); }
-  return s;
-}
-
-function chatSpark(g) {
-  const bubble = new THREE.Mesh(ext(bubbleShape(), 0.7), mat(TEAL)); g.add(bubble);
-  // Deeper than the bubble, so the spark shows through on both faces.
-  const spark = new THREE.Mesh(ext(starShape(), 1.1, 0.06), mat(AMBER, { metalness: 0.3, emissive: AMBER, emissiveIntensity: 0.15 }));
-  spark.position.y = 0.12; g.add(spark);
-  const small = spark.clone(); small.scale.setScalar(0.38); small.position.set(0.85, 0.62, 0); g.add(small);
-  return (t) => { spark.rotation.z = Math.sin(t * 1.6) * 0.25; small.rotation.z = -t * 1.2; spark.scale.setScalar(1 + Math.sin(t * 3) * 0.04); };
+function render() {
+  grid.innerHTML = "";
+  const dpr = Math.max(2, devicePixelRatio || 1);
+  CONCEPTS.forEach(concept => {
+    let pal = PALETTES[0];
+    const card = document.createElement("article"); card.className = "card";
+    card.innerHTML = `<div class="stage"><canvas></canvas></div><div class="stage inverse"><canvas></canvas></div>
+      <div class="meta"><div class="row"><h2>${concept.name}</h2><span class="font">${concept.font}</span></div><p>${concept.note}</p>
+      <div class="row"><div class="swatches">${PALETTES.map((p, i) => `<button class="sw" title="${p.name}" aria-label="${p.name} colours" aria-pressed="${!i}" style="background:linear-gradient(135deg,${p.a} 55%,${p.b} 55%)"></button>`).join("")}</div>
+      <div class="dl"><button data-k="logo">PNG logo</button><button data-k="icon">PNG icon</button></div></div></div>`;
+    const [light, dark] = card.querySelectorAll("canvas");
+    const paint = () => { drawLogo(light, concept, pal, dpr); drawLogo(dark, concept, pal, dpr, { onDark: true }); };
+    card.querySelectorAll(".sw").forEach((b, i) => b.onclick = () => { pal = PALETTES[i]; card.querySelectorAll(".sw").forEach((x, j) => x.setAttribute("aria-pressed", i === j)); paint(); });
+    card.querySelector('[data-k="logo"]').onclick = () => download(concept, pal, false);
+    card.querySelector('[data-k="icon"]').onclick = () => download(concept, pal, true);
+    paint(); grid.appendChild(card);
+  });
 }
 
-function craftedA(g) {
-  const s = new THREE.Shape();
-  // The A has no crossbar of its own: the amber chat tail is the crossbar.
-  s.moveTo(-1.7, -1.6); s.lineTo(-0.45, 1.7); s.lineTo(0.45, 1.7); s.lineTo(1.7, -1.6); s.lineTo(0.95, -1.6); s.lineTo(0, 0.95); s.lineTo(-0.95, -1.6); s.lineTo(-1.7, -1.6);
-  g.add(new THREE.Mesh(ext(s, 0.8), mat(TEAL)));
-  const tail = new THREE.Shape(); tail.moveTo(-0.8, 0.2); tail.lineTo(0.8, 0.2); tail.lineTo(0.8, -0.2); tail.lineTo(-0.1, -0.2); tail.lineTo(-0.5, -0.65); tail.lineTo(-0.42, -0.2); tail.lineTo(-0.8, -0.2);
-  const bar = new THREE.Mesh(ext(tail, 0.9, 0.06), mat(AMBER, { metalness: 0.3 })); bar.position.set(0, -0.45, 0); g.add(bar);
-}
+// Wait for every font before drawing, or the canvas falls back to a system font.
+const families = ["800 20px 'Plus Jakarta Sans'", "800 20px Sora", "800 20px Poppins", "800 20px Outfit", "700 20px 'Space Grotesk'", "800 20px Manrope", "20px 'DM Serif Display'", "700 20px 'Noto Nastaliq Urdu'"];
+Promise.all(families.map(f => document.fonts.load(f, f.includes("Nastaliq") ? "ایجنٹ" : "AgentCraftr"))).catch(() => {}).finally(render);
 
-function agentOrbit(g) {
-  const core = new THREE.Mesh(new THREE.SphereGeometry(0.95, 64, 32), mat(TEAL)); g.add(core);
-  const rings = [];
-  for (let i = 0; i < 3; i++) {
-    const pivot = new THREE.Group(); pivot.rotation.set(i * 1.05 + 0.4, i * 0.7, 0); g.add(pivot);
-    pivot.add(new THREE.Mesh(new THREE.TorusGeometry(2.05, 0.035, 12, 120), mat(DEEP, { roughness: 0.5 })));
-    const dot = new THREE.Mesh(new THREE.SphereGeometry(0.22, 32, 16), mat(i === 0 ? AMBER : CREAM, { metalness: 0.2 }));
-    pivot.add(dot); rings.push({ dot, phase: i * 2.1, speed: 0.9 + i * 0.35 });
-  }
-  return (t) => { for (const r of rings) { const a = r.phase + t * r.speed; r.dot.position.set(Math.cos(a) * 2.05, Math.sin(a) * 2.05, 0); } core.scale.setScalar(1 + Math.sin(t * 2) * 0.03); };
-}
-
-function facetedGem(g) {
-  const gem = new THREE.Mesh(new THREE.IcosahedronGeometry(1.9, 0), mat(TEAL, { flatShading: true, roughness: 0.15, metalness: 0.1, clearcoat: 1, transparent: true, opacity: 0.55, depthWrite: false })); g.add(gem);
-  const edges = new THREE.LineSegments(new THREE.EdgesGeometry(gem.geometry), new THREE.LineBasicMaterial({ color: AMBER })); g.add(edges);
-  const inner = new THREE.Mesh(new THREE.OctahedronGeometry(0.6, 0), mat(AMBER, { flatShading: true, emissive: AMBER, emissiveIntensity: 0.25 })); g.add(inner);
-  return (t, dt) => { inner.rotation.y -= dt * 1.5; inner.rotation.x += dt * 0.7; };
-}
-
-function wovenKnot(g) {
-  const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(1.35, 0.36, 220, 32, 2, 3), mat(TEAL, { roughness: 0.25 })); g.add(knot);
-  const curve = new THREE.CatmullRomCurve3(Array.from({ length: 64 }, (_, i) => { const a = (i / 64) * Math.PI * 2; return new THREE.Vector3(Math.cos(a) * 2.25, Math.sin(a * 3) * 0.25, Math.sin(a) * 2.25); }), true);
-  const thread = new THREE.Mesh(new THREE.TubeGeometry(curve, 200, 0.07, 12, true), mat(AMBER, { metalness: 0.4 })); thread.rotation.x = 0.5; g.add(thread);
-  return (t, dt) => { knot.rotation.z += dt * 0.3; };
-}
-
-function blockBuilder(g) {
-  const map = ["01111110", "11111111", "11211211", "11111111", "01111110", "00110000", "01100000"];
-  const geo = new THREE.BoxGeometry(0.5, 0.5, 0.5), teal = mat(TEAL), amber = mat(AMBER, { metalness: 0.25 });
-  const blocks = [];
-  map.forEach((row, y) => [...row].forEach((c, x) => {
-    if (c === "0") return;
-    const b = new THREE.Mesh(geo, c === "2" ? amber : teal);
-    const home = new THREE.Vector3((x - 3.5) * 0.52, (3 - y) * 0.52, 0);
-    b.position.copy(home); g.add(b); blocks.push({ b, home, delay: (x + y) * 0.12 });
-  }));
-  return (t) => {
-    const cycle = t % 6;
-    for (const { b, home, delay } of blocks) {
-      const k = Math.min(1, Math.max(0, (cycle - delay) / 0.6)), e = 1 - Math.pow(1 - k, 3);
-      b.position.set(home.x, home.y + (1 - e) * 3, home.z + (1 - e) * 2);
-      b.scale.setScalar(0.2 + e * 0.8);
-    }
-  };
-}
-
-init();
-let last = performance.now();
-(function loop(now) {
-  const dt = Math.min(0.05, (now - last) / 1000); last = now;
-  for (const s of stages) s.step(now / 1000, dt);
-  requestAnimationFrame(loop);
-})(last);
-
-const root = document.documentElement;
-try { const saved = localStorage.getItem("logo-theme"); if (saved) root.dataset.theme = saved; } catch {}
-if (!root.dataset.theme) root.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-const themeBtn = document.getElementById("theme");
-const syncTheme = () => { themeBtn.textContent = root.dataset.theme === "dark" ? "Light" : "Dark"; };
-syncTheme();
-themeBtn.onclick = () => { root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark"; try { localStorage.setItem("logo-theme", root.dataset.theme); } catch {} syncTheme(); };
-const spinBtn = document.getElementById("spin");
-spinBtn.onclick = () => { spinning = !spinning; spinBtn.setAttribute("aria-pressed", spinning); };
+const root = document.documentElement, themeBtn = document.getElementById("theme");
+try { const t = localStorage.getItem("logo-theme"); if (t) root.dataset.theme = t; } catch {}
+const sync = () => themeBtn.textContent = root.dataset.theme === "dark" ? "Light page" : "Dark page";
+sync();
+themeBtn.onclick = () => { root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark"; try { localStorage.setItem("logo-theme", root.dataset.theme); } catch {} sync(); };
 </script>
 </body>
 </html>
