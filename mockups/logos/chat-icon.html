@@ -10,69 +10,122 @@
   :root[data-theme="dark"] { --bg:#0D1212; --card:#151C1C; --ink:#ECF2F2; --muted:#98A5A5; --line:#243030; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--ink); font-family:"Plus Jakarta Sans",system-ui,sans-serif; }
-  .wrap { max-width:1000px; margin:0 auto; padding:32px 16px 40px; }
+  .wrap { max-width:1040px; margin:0 auto; padding:32px 16px 40px; }
   h1 { margin:0; font-size:28px; font-weight:800; letter-spacing:-.02em; }
-  p { color:var(--muted); line-height:1.5; max-width:640px; }
-  .row { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; margin-top:16px; }
+  h2 { font-size:18px; margin:28px 0 6px; }
+  p, li { color:var(--muted); line-height:1.55; max-width:700px; }
+  ul { padding-left:20px; margin:6px 0; }
+  .row { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; margin-top:12px; }
   .stage { border:1px solid var(--line); border-radius:20px; padding:32px; display:grid; place-items:center; background:#fff; }
   .stage.dark { background:#101616; }
-  .stage.green { background:#E9FBF0; }
-  canvas { width:100%; max-width:420px; height:auto; }
-  .tools { display:flex; gap:8px; flex-wrap:wrap; margin-top:20px; }
+  .stage.soft { background:#EAF7EF; }
+  canvas { width:100%; max-width:380px; height:auto; }
+  .tools { display:flex; gap:8px; flex-wrap:wrap; margin-top:16px; }
   button { font:inherit; font-size:14px; border:1px solid var(--line); background:var(--card); color:var(--ink); padding:8px 14px; border-radius:999px; cursor:pointer; }
-  .sizes { display:flex; gap:20px; align-items:end; margin-top:20px; flex-wrap:wrap; }
-  .sizes figure { margin:0; text-align:center; font-size:12px; color:var(--muted); }
+  button[aria-pressed="true"] { background:#1FAF5A; border-color:#1FAF5A; color:#fff; }
+  .uses { display:flex; gap:28px; align-items:end; flex-wrap:wrap; margin-top:12px; }
+  .uses figure { margin:0; text-align:center; font-size:12px; color:var(--muted); display:grid; gap:8px; justify-items:center; }
+  .tile { border-radius:22%; background:#fff; box-shadow:0 2px 10px rgba(0,0,0,.12); display:grid; place-items:center; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>Chat icon, without the text</h1>
-  <p>The icon from the logo, redrawn in JavaScript so it stays sharp at any size: the robot face that sends, the arrow, and the green chat bubble that answers. Downloads are transparent PNGs.</p>
+  <h1>Chat icon, refined</h1>
+  <p>The robot asks, the chat bubble answers. Redrawn in JavaScript so it stays sharp at any size.</p>
+  <ul>
+    <li><b>Balance:</b> the face and the bubble are now close in size and sit on one diagonal, so neither shape outweighs the other.</li>
+    <li><b>Face:</b> softer corners; the pupils look down towards the bubble, which gives the robot some life.</li>
+    <li><b>Bubble:</b> a classic chat bubble, one green shape with four round corners and a short tail from the bottom edge. The three dots are centred.</li>
+    <li><b>Arrow:</b> an even arc that stops clear of both shapes, with a symmetric arrowhead that follows the curve.</li>
+    <li><b>No outlines and no lines.</b> The bubble sits straight on the face. A thin see-through gap between them is available as an option.</li>
+  </ul>
+
+  <div class="tools">
+    <button id="gap" aria-pressed="false">Gap between face and bubble</button>
+    <button id="theme">Dark page</button>
+  </div>
   <div class="row">
     <div class="stage"><canvas id="c1"></canvas></div>
     <div class="stage dark"><canvas id="c2"></canvas></div>
+    <div class="stage soft"><canvas id="c3"></canvas></div>
   </div>
+
+  <h2>In use</h2>
+  <div class="uses" id="uses"></div>
+
+  <h2>Download</h2>
+  <p>Transparent PNGs. "For dark backgrounds" uses a white arrow and a very thin grey outline around the face.</p>
   <div class="tools">
     <button data-s="512">PNG 512</button>
     <button data-s="1024">PNG 1024</button>
     <button data-s="2048">PNG 2048</button>
     <button data-s="4096">PNG 4096</button>
-    <button id="theme">Dark page</button>
+    <button data-s="2048" data-dark="1">PNG 2048 for dark backgrounds</button>
   </div>
-  <div class="sizes" id="sizes"></div>
 </div>
 <script>
-const GREEN_A = "#1FAF5A", GREEN_B = "#5BE38A", BLACK = "#0B0B0B";
+const GREEN_A = "#1BA552", GREEN_B = "#5FE08E", INK = "#0E1111";
+let useGap = false;
 
-// Drawn in a 100 x 100 box.
+// All shapes live in a 100 x 100 box, on one diagonal from top-left to bottom-right.
+const FACE = { x: 7, y: 12, w: 50, h: 38, r: 14 };   // same height as the bubble body
+const BUB = { x: 37, y: 40.5, w: 56, h: 38, r: 14 };
+
+function faceRect(c) { c.beginPath(); c.roundRect(FACE.x, FACE.y, FACE.w, FACE.h, FACE.r); }
+
+function bubblePath(c) {
+  const { x, y, w, h, r } = BUB;
+  c.beginPath();
+  c.moveTo(x + r, y);
+  c.lineTo(x + w - r, y); c.arcTo(x + w, y, x + w, y + r, r);
+  c.lineTo(x + w, y + h - r); c.arcTo(x + w, y + h, x + w - r, y + h, r);
+  // Classic chat bubble: all four corners round, and a short pointed tail that
+  // comes out of the bottom edge near the left, as part of the same shape.
+  c.lineTo(x + 30, y + h);
+  c.quadraticCurveTo(x + 22, y + h + 4, x + 12, y + h + 11);   // out to the tip
+  c.quadraticCurveTo(x + 15.5, y + h + 5, x + 15, y + h);      // back to the bottom edge
+  c.lineTo(x + r, y + h); c.arcTo(x, y + h, x, y + h - r, r);
+  c.lineTo(x, y + r); c.arcTo(x, y, x + r, y, r);
+  c.closePath();
+}
+
 function drawIcon(c, onDark) {
-  const edge = onDark ? "#101616" : "#FFFFFF";
-  // Robot face: black rounded square with two eyes.
-  c.beginPath(); c.roundRect(4, 6, 46, 40, 10); c.fillStyle = BLACK; c.fill();
-  if (onDark) { c.strokeStyle = "#FFFFFF"; c.lineWidth = 2; c.stroke(); }
-  for (const x of [17, 37]) {
-    c.beginPath(); c.arc(x, 24, 7.5, 0, Math.PI * 2); c.fillStyle = "#FFFFFF"; c.fill();
-    c.beginPath(); c.arc(x, 24, 4.4, 0, Math.PI * 2); c.fillStyle = GREEN_A; c.fill();
+  const faceColor = INK, arrowColor = onDark ? "#FFFFFF" : INK;
+  c.lineJoin = "round"; c.lineCap = "round";
+
+  // Face
+  faceRect(c); c.fillStyle = faceColor; c.fill();
+  // On dark backgrounds only: a very thin grey outline so the black face keeps its shape.
+  if (onDark) { faceRect(c); c.strokeStyle = "#6B7778"; c.lineWidth = 0.9; c.stroke(); }
+  for (const ex of [22, 42]) {
+    c.beginPath(); c.arc(ex, 29, 7.6, 0, Math.PI * 2); c.fillStyle = "#FFFFFF"; c.fill();
+    c.beginPath(); c.arc(ex + 1.3, 30.3, 4.3, 0, Math.PI * 2); c.fillStyle = GREEN_A; c.fill();
   }
-  // Curved arrow from the bubble back to the face.
-  c.strokeStyle = onDark ? "#FFFFFF" : BLACK; c.lineWidth = 2.6; c.lineCap = "round"; c.lineJoin = "round";
-  c.beginPath(); c.moveTo(80, 44); c.quadraticCurveTo(78, 24, 58, 22); c.stroke();
-  c.beginPath(); c.moveTo(63, 16.5); c.lineTo(57, 22); c.lineTo(63.5, 26.5); c.stroke();
-  // Green chat bubble with a tail, outlined so it sits cleanly over the face.
-  const x = 26, y = 44, w = 70, h = 40, r = 11;
-  const bubble = () => {
-    c.beginPath();
-    c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r);
-    c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-    c.lineTo(x + 22, y + h); c.lineTo(x + 6, y + h + 13); c.lineTo(x + 8, y + h);
-    c.lineTo(x + r, y + h); c.quadraticCurveTo(x, y + h, x, y + h - r);
-    c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y); c.closePath();
-  };
-  bubble(); c.strokeStyle = edge; c.lineWidth = 6; c.lineJoin = "round"; c.stroke();
-  const g = c.createLinearGradient(x, y + h, x + w, y); g.addColorStop(0, GREEN_A); g.addColorStop(1, GREEN_B);
-  bubble(); c.fillStyle = g; c.fill();
-  c.fillStyle = BLACK;
-  for (const dx of [44, 59, 74]) { c.beginPath(); c.arc(dx, y + 20, 4.2, 0, Math.PI * 2); c.fill(); }
+
+  // Arrow: from above the bubble's top-right, arcing back to the face. The head follows the curve's direction.
+  const S = { x: 81, y: 35.5 }, C = { x: 82, y: 16.5 }, E = { x: 63.5, y: 18 };
+  c.strokeStyle = arrowColor; c.lineWidth = 3;
+  c.beginPath(); c.moveTo(S.x, S.y); c.quadraticCurveTo(C.x, C.y, E.x, E.y); c.stroke();
+  const ang = Math.atan2(E.y - C.y, E.x - C.x), L = 6.2, spread = 0.62;
+  c.beginPath();
+  c.moveTo(E.x - L * Math.cos(ang - spread), E.y - L * Math.sin(ang - spread));
+  c.lineTo(E.x, E.y);
+  c.lineTo(E.x - L * Math.cos(ang + spread), E.y - L * Math.sin(ang + spread));
+  c.stroke();
+
+  // See-through gap where the bubble covers the face (cut out of the face only, no coloured line).
+  if (useGap) {
+    c.save(); c.globalCompositeOperation = "destination-out";
+    bubblePath(c); c.lineWidth = 5; c.stroke(); c.fill(); c.restore();
+  }
+
+  // Bubble
+  const g = c.createLinearGradient(BUB.x, BUB.y + BUB.h, BUB.x + BUB.w, BUB.y);
+  g.addColorStop(0, GREEN_A); g.addColorStop(1, GREEN_B);
+  bubblePath(c); c.fillStyle = g; c.fill();
+  c.fillStyle = INK;
+  const cx = BUB.x + BUB.w / 2, cy = BUB.y + BUB.h / 2;
+  for (const dx of [-12, 0, 12]) { c.beginPath(); c.arc(cx + dx, cy, 3.9, 0, Math.PI * 2); c.fill(); }
 }
 
 function paint(cv, px, onDark) {
@@ -80,19 +133,26 @@ function paint(cv, px, onDark) {
   c.setTransform(px / 100, 0, 0, px / 100, 0, 0); c.clearRect(0, 0, 100, 100); drawIcon(c, onDark);
 }
 const dpr = Math.max(2, devicePixelRatio || 1);
-paint(document.getElementById("c1"), 420 * dpr, false);
-paint(document.getElementById("c2"), 420 * dpr, true);
 
-const sizes = document.getElementById("sizes");
-for (const s of [128, 64, 32, 16]) {
-  const f = document.createElement("figure"), cv = document.createElement("canvas");
-  paint(cv, s * dpr, false); cv.style.width = cv.style.height = s + "px";
-  f.append(cv, Object.assign(document.createElement("figcaption"), { textContent: s + " px" })); sizes.append(f);
+function renderAll() {
+  paint(document.getElementById("c1"), 380 * dpr, false);
+  paint(document.getElementById("c2"), 380 * dpr, true);
+  paint(document.getElementById("c3"), 380 * dpr, false);
+  const uses = document.getElementById("uses"); uses.innerHTML = "";
+  const add = (label, size, tile) => {
+    const f = document.createElement("figure"), cv = document.createElement("canvas");
+    paint(cv, size * dpr, false); cv.style.width = cv.style.height = (tile ? size * 0.78 : size) + "px";
+    if (tile) { const t = document.createElement("div"); t.className = "tile"; t.style.width = t.style.height = size + "px"; t.append(cv); f.append(t); } else f.append(cv);
+    f.append(Object.assign(document.createElement("figcaption"), { textContent: label })); uses.append(f);
+  };
+  add("App icon", 96, true); add("128 px", 128); add("64 px", 64); add("32 px", 32); add("16 px", 16);
 }
+renderAll();
 
+document.getElementById("gap").onclick = e => { useGap = !useGap; e.currentTarget.setAttribute("aria-pressed", useGap); renderAll(); };
 document.querySelectorAll("[data-s]").forEach(b => b.onclick = () => {
-  const cv = document.createElement("canvas"); paint(cv, +b.dataset.s, false);
-  const a = document.createElement("a"); a.download = `agentcraftr-chat-icon-${b.dataset.s}.png`; a.href = cv.toDataURL("image/png"); a.click();
+  const dark = !!b.dataset.dark, cv = document.createElement("canvas"); paint(cv, +b.dataset.s, dark);
+  const a = document.createElement("a"); a.download = `agentcraftr-chat-icon-${b.dataset.s}${dark ? "-dark" : ""}.png`; a.href = cv.toDataURL("image/png"); a.click();
 });
 
 const root = document.documentElement, themeBtn = document.getElementById("theme");
