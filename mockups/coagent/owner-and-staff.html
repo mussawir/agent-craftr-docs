@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoAgent owner and staff</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="screens.css">
+<style>
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 4px}
+.tabs button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--doc-card);color:var(--text);padding:8px 16px;border-radius:999px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary);font-weight:700}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:14px}
+.pair > div{display:flex;flex-direction:column;align-items:center}
+.pair h3{margin:0 0 8px;font-size:14px;color:var(--muted);font-weight:700}
+@media (max-width:700px){.pair{grid-template-columns:1fr}}
+body[data-view="owner"] .staff, body[data-view="staff"] .owner{display:none}
+body[data-view="owner"] .pair, body[data-view="staff"] .pair{grid-template-columns:1fr}
+.nav{display:flex;justify-content:space-around;border-top:1px solid var(--line);background:var(--card);padding:8px 4px 12px;font-size:10px;color:var(--muted);margin-top:auto}
+.nav span{display:flex;flex-direction:column;align-items:center;gap:2px}
+.nav .on{color:var(--primary);font-weight:700}
+.nav i{font-style:normal;font-size:16px}
+.diff{font-size:13px;color:var(--muted);margin:8px 0 0;max-width:820px}
+.diff b{color:var(--text)}
+.role{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--pc);color:var(--on-pc)}
+.role.st{background:var(--ac);color:var(--on-ac)}
+.menu .card{display:flex;justify-content:space-between;align-items:center;padding:11px 12px}
+.phone{min-height:600px}
+</style>
+</head>
+<body data-view="both">
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>CoAgent: owner and staff screens</h1>
+      <p class="lead">The same app, two kinds of login. The <b>business owner</b> (and admins) set the business up and see everything. <b>Staff</b> are the human in the loop: they answer customers, and do only what the owner allows. Includes the improvements from the notes of 8 Dec: teaching with permission, the agent stepping in, paid app cards and the business switcher.</p>
+    </div>
+    <button class="btn-mode" id="mode">Dark</button>
+  </div>
+
+  <div class="tabs" role="group" aria-label="Show">
+    <button data-view="both" aria-pressed="true">Side by side</button>
+    <button data-view="owner" aria-pressed="false">Business owner</button>
+    <button data-view="staff" aria-pressed="false">Staff</button>
+  </div>
+  <nav class="toc">
+    <a href="#home">Home</a><a href="#inbox">Inbox</a><a href="#chat">Chat</a><a href="#teach">Teach the agent</a><a href="#more">More and set-up</a><a href="#alerts">Alerts</a><a href="#rights">Who can do what</a>
+  </nav>
+
+  <!-- HOME -->
+  <section id="home">
+    <h2>Home</h2>
+    <p class="diff"><b>Owner</b> sees the whole business: the business switcher, paid app cards, how often the agent had to step in, and money. <b>Staff</b> see their own work: chats waiting for them and tasks for today.</p>
+    <div class="pair">
+      <div class="owner"><h3>Business owner</h3>
+        <div class="phone">
+          <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+          <div class="bar">Raza General Store ▾ <span class="role">Owner</span></div>
+          <div class="body">
+            <div class="card">
+              <div class="row"><div class="row" style="gap:10px"><div class="appicon" style="background:#16A34A">SS</div><div><b>SaudaSulf</b><div class="small">Updated 2 min ago</div></div></div><span class="small">›</span></div>
+              <div class="stat"><div><b>12</b><span>New today</span></div><div><b>4</b><span>To pack</span></div><div><b>Rs 38k</b><span>Khata owed</span></div></div>
+            </div>
+            <div class="label">Today</div>
+            <div class="stat" style="margin-top:0"><div><b>23</b><span>Chats</span></div><div><b>7</b><span>Bookings</span></div><div><b>2</b><span>Requests</span></div></div>
+            <div class="banner b-warn"><span>⏱️</span><div><b>The agent stepped in 3 times</b><br>Nobody replied within 5 min. See which chats.</div></div>
+            <div class="card row"><span>👥 Team online</span><b>2 of 4</b></div>
+            <div class="card row"><span>💳 Plan renews</span><b>14 Dec</b></div>
+          </div>
+          <div class="nav"><span class="on"><i>⌂</i>Home</span><span><i>💬</i>Inbox</span><span><i>🧾</i>Orders</span><span><i>📅</i>Bookings</span><span><i>☰</i>More</span></div>
+        </div>
+      </div>
+      <div class="staff"><h3>Staff (Sales)</h3>
+        <div class="phone">
+          <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+          <div class="bar">Raza General Store <span class="role st">Sales</span></div>
+          <div class="body">
+            <div class="banner b-err"><span>🔔</span><div><b>2 customers waiting for a person</b><br>The agent steps in if nobody replies.</div></div>
+            <div class="card row"><div class="row" style="gap:10px"><div class="av">AK</div><div><b>Ayesha Khan</b><div class="small">Waiting <span class="timer">3:12</span> · 5kg atta?</div></div></div><span class="chip sel">Reply</span></div>
+            <div class="card row"><div class="row" style="gap:10px"><div class="av">UB</div><div><b>Usman B.</b><div class="small">Waiting <span class="timer">0:40</span> · price of ghee</div></div></div><span class="chip sel">Reply</span></div>
+            <div class="label">My day</div>
+            <div class="stat" style="margin-top:0"><div><b>14</b><span>I replied</span></div><div><b>3</b><span>Orders made</span></div><div><b>1</b><span>Requests</span></div></div>
+            <div class="card row"><span>📅 Next booking</span><b>11:30</b></div>
+          </div>
+          <div class="nav"><span class="on"><i>⌂</i>Home</span><span><i>💬</i>Inbox</span><span><i>🧾</i>Orders</span><span><i>📅</i>Bookings</span><span><i>☰</i>More</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INBOX -->
+  <section id="inbox">
+    <h2>Inbox</h2>
+    <p class="diff">Both see chats, enquiries and orders kept apart. <b>Owner</b> can filter by WhatsApp number and see who handled each chat. <b>Staff</b> start on "Waiting for a person" and "Mine".</p>
+    <div class="pair">
+      <div class="owner"><h3>Business owner</h3>
+        <div class="phone">
+          <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+          <div class="bar">Inbox</div>
+          <div class="body">
+            <div class="chips"><span class="chip sel">All numbers</span><span class="chip">0300 111 2233</span><span class="chip">0321 444 5566</span></div>
+            <div class="chips"><span class="chip sel">Chats 23</span><span class="chip">Enquiries 4</span><span class="chip">Orders 6</span></div>
+            <div class="card row"><div class="row" style="gap:10px"><div class="av">AK</div><div><b>Ayesha Khan</b><div class="small">Waiting for a person · 3:12</div></div></div><span class="badge">1</span></div>
+            <div class="card row"><div class="row" style="gap:10px"><div class="av">MS</div><div><b>M. Saleem</b><div class="small">Agent · Order #1042 made</div></div></div><span class="small">2m</span></div>
+            <div class="card row"><div class="row" style="gap:10px"><div class="av">FB</div><div><b>Fatima B.</b><div class="small">Ali replied · Thank you!</div></div></div><span class="small">9m</span></div>
+            <div class="card row"><div class="row" style="gap:10px"><div class="av">HN</div><div><b>Hina N.</b><div class="small">Agent stepped in after 5 min</div></div></div><span class="small">20m</span></div>
+          </div>
+          <div class="nav"><span><i>⌂</i>Home</span><span class="on"><i>💬</i>Inbox</span><span><i>🧾</i>Orders</span><span><i>📅</i>Bookings</span><span><i>☰</i>More</span></div>
+        </div>
+      </div>
+      <div class="staff"><h3>Staff (Sales)</h3>
+        <div class="phone">
+          <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+          <div class="bar">Inbox</div>
+          <div class="body">
+            <div class="chips"><span class="chip sel">Waiting 2</span><span class="chip">Mine 5</span><span class="chip">All chats</span></div>
+            <div class="chips"><span class="chip sel">Chats</span><span class="chip">Enquiries</span><span class="chip">Orders</span></div>
+            <div class="card row"><div class="row" style="gap:10px"><div class="av">AK</div><div><b>Ayesha Khan</b><div class="small">Waiting · <span class="timer">3:12</span></div></div></div><span class="badge">1</span></div>
+            <div class="card row"><div class="row" style="gap:10px"><div class="av">UB</div><div><b>Usman B.</b><div class="small">Waiting · <span class="timer">0:40</span></div></div></div><span class="badge">1</span></div>
+            <div class="small" style="text-align:center;margin-top:6px">The agent is handling 18 other chats.</div>
+          </div>
+          <div class="nav"><span><i>⌂</i>Home</span><span class="on"><i>💬</i>Inbox</span><span><i>🧾</i>Orders</span><span><i>📅</i>Bookings</span><span><i>☰</i>More</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAT -->
+  <section id="chat">
+    <h2>Chat</h2>
+    <p class="diff">Both can take over a chat and hand it back to the agent. Staff see the countdown before the agent steps in. <b>Owner</b> also sees what the agent knew when it answered, and can teach a missing answer straight from the chat.</p>
+    <div class="pair">
+      <div class="owner"><h3>Business owner</h3>
+        <div class="phone">
+          <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+          <div class="bar"><span class="back">‹</span>Hina N. <span class="small" style="margin-left:auto">Agent on</span></div>
+          <div class="body">
+            <div class="msg in">Do you deliver to Bahria Town?</div>
+            <div class="msg out"><span class="who">Agent · after 5 min wait</span>Sorry for the wait. I'm not sure about Bahria Town, a team member will confirm.</div>
+            <div class="banner b-info"><span>💡</span><div style="flex:1"><b>The agent didn't know this.</b><br>Teach it once, and it answers next time.</div></div>
+            <span class="pbtn">Teach: delivery to Bahria Town</span>
+            <div class="row" style="margin-top:auto;gap:8px"><span class="obtn" style="flex:1">Take over</span><span class="obtn" style="flex:1">Make a request</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="staff"><h3>Staff (Sales)</h3>
+        <div class="phone">
+          <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+          <div class="bar"><span class="back">‹</span>Ayesha Khan</div>
+          <div class="body">
+            <div class="banner b-warn"><span>⏱️</span><div style="flex:1"><b>Waiting for a person</b><br>Agent steps back in in <span class="timer">3:12</span></div><span class="chip sel" style="align-self:center">I'm replying</span></div>
+            <div class="msg in">Is the 5kg atta in stock? I want to talk to someone.</div>
+            <div class="msg out"><span class="who">Agent</span>I'll get a team member for you.</div>
+            <div class="msg out"><span class="who">Ali</span>Yes, it's in stock, Rs 1,450. Shall I make the order?</div>
+            <div class="row" style="margin-top:auto;gap:8px"><span class="obtn" style="flex:1">Hand back to agent</span><span class="obtn" style="flex:1">Make an order</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEACH -->
+  <section id="teach">
+    <h2>Teach the agent (knowledge base)</h2>
+    <p class="diff"><b>Owner</b> can always teach and sees who taught what. <b>Staff</b> can teach only if the owner switched on "Can teach the agent" for them; otherwise they can read but not change.</p>
+    <div class="pair">
+      <div class="owner"><h3>Business owner</h3>
+        <div class="phone">
+          <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+          <div class="bar"><span class="back">‹</span>Teach the agent</div>
+          <div class="body">
+            <div class="stat" style="margin-top:0"><div><b>📄</b><span>Documents</span></div><div><b>🖼️</b><span>Photos</span></div><div><b>🎙️</b><span>Voice, video</span></div></div>
+            <div class="card row"><span>🔗 Web link</span><span class="small">›</span></div>
+            <div class="label">What the agent knows</div>
+            <div class="card"><b>Price list 2026</b><div class="small">Owner · 3 Dec</div></div>
+            <div class="card"><b>Eid timings</b><div class="small">Ali (staff) · yesterday</div></div>
+            <div class="card"><b>Delivery areas</b><div class="small">Owner · 28 Nov</div></div>
+            <div class="label">Agent didn't know (this week)</div>
+            <div class="card row"><span>Delivery to Bahria Town?</span><span class="chip sel">Teach</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="staff"><h3>Staff, without permission</h3>
+        <div class="phone">
+          <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+          <div class="bar"><span class="back">‹</span>Teach the agent</div>
+          <div class="body">
+            <div class="banner b-warn"><span>🔒</span><div><b>You can't teach the agent yet.</b><br>Ask your admin to switch on "Can teach the agent" for you.</div></div>
+            <div class="card lock row"><span>📄 Documents · 🖼️ Photos · 🎙️ Voice</span><span>🔒</span></div>
+            <div class="label">What the agent knows</div>
+            <div class="card"><b>Price list 2026</b><div class="small">Owner · 3 Dec</div></div>
+            <div class="card"><b>Delivery areas</b><div class="small">Owner · 28 Nov</div></div>
+            <span class="obtn" style="margin-top:auto">Suggest an answer to the owner</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MORE -->
+  <section id="more">
+    <h2>More and set-up</h2>
+    <p class="diff"><b>Owner</b> sees all of Set-up, including the new team permissions and "If nobody replies". <b>Staff</b> see only their own things: profile, notifications, printer, sign out.</p>
+    <div class="pair">
+      <div class="owner"><h3>Business owner</h3>
+        <div class="phone">
+          <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+          <div class="bar">More</div>
+          <div class="body menu">
+            <div class="label">Set up</div>
+            <div class="card"><span>🏪 Business and services</span><span class="small">›</span></div>
+            <div class="card"><span>💰 Price list</span><span class="small">›</span></div>
+            <div class="card"><span>🧠 Teach the agent</span><span class="small">›</span></div>
+            <div class="card"><span>🗣️ How the agent talks</span><span class="small">›</span></div>
+            <div class="card"><span>⏱️ If nobody replies</span><span class="small">5 min ›</span></div>
+            <div class="card"><span>👥 Team and permissions</span><span class="small">4 ›</span></div>
+            <div class="card"><span>📞 WhatsApp numbers</span><span class="small">2 ›</span></div>
+            <div class="card"><span>🧩 Features · 📅 Booking set-up</span><span class="small">›</span></div>
+          </div>
+          <div class="nav"><span><i>⌂</i>Home</span><span><i>💬</i>Inbox</span><span><i>🧾</i>Orders</span><span><i>📅</i>Bookings</span><span class="on"><i>☰</i>More</span></div>
+        </div>
+      </div>
+      <div class="staff"><h3>Staff (Sales)</h3>
+        <div class="phone">
+          <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+          <div class="bar">More</div>
+          <div class="body menu">
+            <div class="card"><span>👤 My profile</span><span class="small">›</span></div>
+            <div class="card"><span>🔔 Notifications</span><span class="small">On ›</span></div>
+            <div class="card"><span>🧠 What the agent knows</span><span class="small">Read only ›</span></div>
+            <div class="card"><span>🖨️ Receipt printer</span><span class="small">›</span></div>
+            <div class="card"><span>🌐 Language</span><span class="small">اردو ›</span></div>
+            <div class="small" style="padding:4px 2px">Set-up is for admins. Ask the owner to change the business, prices or the team.</div>
+            <div class="card" style="margin-top:auto"><span style="color:var(--error)">Sign out</span></div>
+          </div>
+          <div class="nav"><span><i>⌂</i>Home</span><span><i>💬</i>Inbox</span><span><i>🧾</i>Orders</span><span><i>📅</i>Bookings</span><span class="on"><i>☰</i>More</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALERTS -->
+  <section id="alerts">
+    <h2>Alerts</h2>
+    <p class="diff"><b>Staff</b> get the first alert when a customer waits. The <b>owner</b> (or manager) gets told when the agent had to step in, and about money and the plan.</p>
+    <div class="pair">
+      <div class="owner"><h3>Business owner</h3>
+        <div class="phone">
+          <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+          <div class="bar"><span class="back">‹</span>Alerts</div>
+          <div class="body">
+            <div class="card"><b>⏱️ Agent stepped in</b><div class="small">Hina N. waited 5 min, nobody replied · 20m</div></div>
+            <div class="card"><b>🧾 New order Rs 4,350</b><div class="small">M. Saleem · SaudaSulf · 2m</div></div>
+            <div class="card"><b>🧠 Ali taught the agent</b><div class="small">"Eid timings" · yesterday</div></div>
+            <div class="card"><b>💳 Plan renews in 6 days</b><div class="small">Pay AgentCraftr by bank, Easypaisa or JazzCash</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="staff"><h3>Staff (Sales)</h3>
+        <div class="phone">
+          <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+          <div class="bar"><span class="back">‹</span>Alerts</div>
+          <div class="body">
+            <div class="card"><b>🔔 Ayesha Khan wants a person</b><div class="small">Agent steps in in 3:12</div></div>
+            <div class="card"><b>🔔 Usman B. wants a person</b><div class="small">Agent steps in in 4:20</div></div>
+            <div class="card"><b>📅 Booking at 11:30</b><div class="small">Sana · hair colour</div></div>
+            <div class="card"><b>✅ Owner let you teach the agent</b><div class="small">Yesterday</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIGHTS -->
+  <section id="rights">
+    <h2>Who can do what</h2>
+    <table>
+      <tr><th>Action</th><th>Business owner / admin</th><th>Staff</th></tr>
+      <tr><td>Reply to customers, take over and hand back</td><td>✅</td><td>✅</td></tr>
+      <tr><td>Make orders, bookings and requests</td><td>✅</td><td>✅</td></tr>
+      <tr><td>Read what the agent knows</td><td>✅</td><td>✅</td></tr>
+      <tr><td>Teach the agent (add or edit knowledge, items, prices)</td><td>✅</td><td>Only with the owner's permission</td></tr>
+      <tr><td>How the agent talks, "If nobody replies", features</td><td>✅</td><td>—</td></tr>
+      <tr><td>Team, roles and permissions</td><td>✅</td><td>—</td></tr>
+      <tr><td>WhatsApp numbers, switch business, add a business</td><td>✅</td><td>Switch only between businesses they work in</td></tr>
+      <tr><td>Paid app cards (SaudaSulf numbers), plan and billing</td><td>✅</td><td>—</td></tr>
+    </table>
+    <p class="diff">Warehouse and rider logins keep their own simple screens (To pack, To deliver), shown in the main CoAgent mockups.</p>
+  </section>
+</div>
+<script>
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.body.dataset.view=b.dataset.view;document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+const m=document.getElementById("mode"),r=document.documentElement;
+try{const v=localStorage.getItem("ca-mode");if(v)r.dataset.mode=v}catch{}
+const s=()=>m.textContent=r.dataset.mode==="dark"?"Light":"Dark";s();
+m.onclick=()=>{r.dataset.mode=r.dataset.mode==="dark"?"light":"dark";try{localStorage.setItem("ca-mode",r.dataset.mode)}catch{};s()};
+</script>
+</body>
+</html>
