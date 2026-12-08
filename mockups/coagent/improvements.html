@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoAgent improvements</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--doc-bg:#ECEFF3;--doc-card:#FFFFFF;--bg:#F5F6F8;--card:#FFFFFF;--high:#EEF0F3;--text:#12161C;--muted:#5B6472;--line:#E2E5EA;
+ --primary:#0F766E;--on-primary:#FFFFFF;--pc:#D5F3EE;--on-pc:#053B36;--brand:#14998E;--accent:#F4A21D;--ac:#FEF3C7;--on-ac:#92400E;
+ --error:#C62828;--ec:#FDECEC;--ok:#15803D;--okc:#DCFCE7;--lock:#9AA3AE}
+html[data-mode="dark"]{--doc-bg:#0B0F14;--doc-card:#141A21;--bg:#0F141A;--card:#18202A;--high:#1F2933;--text:#E8EDF2;--muted:#98A3B0;--line:#26313C;
+ --primary:#4FD1C0;--on-primary:#00332E;--pc:#0E3B36;--on-pc:#B5F2E8;--brand:#4FD1C0;--ac:#3A2A0C;--on-ac:#FCD58A;--ec:#3A1515;--okc:#12341F;--lock:#5B6472}
+*{box-sizing:border-box}
+body{margin:0;background:var(--doc-bg);color:var(--text);font-family:"Plus Jakarta Sans",system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 16px 60px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+h1{margin:0;font-size:30px;letter-spacing:-.02em}
+.lead{color:var(--muted);max-width:720px;margin:8px 0 0}
+.btn-mode{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--doc-card);color:var(--text);padding:8px 14px;border-radius:999px;cursor:pointer}
+nav.toc{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 8px}
+nav.toc a{font-size:13px;text-decoration:none;color:var(--on-pc);background:var(--pc);padding:6px 12px;border-radius:999px}
+section{background:var(--doc-card);border:1px solid var(--line);border-radius:22px;padding:24px;margin-top:18px}
+section h2{margin:0 0 4px;font-size:22px;letter-spacing:-.01em}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-left:8px;vertical-align:middle}
+.t-new{background:var(--ac);color:var(--on-ac)}.t-part{background:var(--pc);color:var(--on-pc)}.t-change{background:var(--ec);color:var(--error)}
+.cols{display:grid;grid-template-columns:minmax(260px,1fr) auto;gap:28px;align-items:start;margin-top:14px}
+@media (max-width:900px){.cols{grid-template-columns:1fr}}
+.text p,.text li{color:var(--muted)} .text b{color:var(--text)} .text ul{padding-left:20px;margin:6px 0}
+.phones{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.phone{width:300px;border-radius:34px;background:var(--bg);border:8px solid #1B2028;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.15);display:flex;flex-direction:column;min-height:560px}
+.cap{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
+.sb{display:flex;justify-content:space-between;font-size:11px;font-weight:600;padding:8px 18px 4px;color:var(--text)}
+.bar{display:flex;align-items:center;gap:10px;padding:8px 14px 10px;font-weight:700;font-size:17px}
+.bar .back{font-size:20px;color:var(--muted)}
+.body{padding:4px 12px 12px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.small{font-size:12px;color:var(--muted)}
+.label{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:4px 2px 0}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--pc);color:var(--on-pc);flex:none}
+.sw{width:40px;height:24px;border-radius:999px;background:var(--line);position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.sw.on{background:var(--primary)} .sw.on::after{left:19px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.chip.sel{background:var(--pc);border-color:var(--primary);color:var(--on-pc);font-weight:700}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.pbtn{display:block;text-align:center;background:var(--primary);color:var(--on-primary);font-weight:700;border-radius:999px;padding:10px;font-size:14px}
+.obtn{display:block;text-align:center;border:1px solid var(--line);border-radius:999px;padding:9px;font-size:14px;font-weight:600}
+.lock{color:var(--lock)}
+.banner{border-radius:14px;padding:10px 12px;font-size:13px;display:flex;gap:10px;align-items:flex-start}
+.b-info{background:var(--pc);color:var(--on-pc)} .b-warn{background:var(--ac);color:var(--on-ac)} .b-err{background:var(--ec);color:var(--error)}
+.msg{max-width:80%;padding:8px 11px;border-radius:14px;font-size:13px}
+.in{background:var(--card);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+.out{background:var(--pc);color:var(--on-pc);align-self:flex-end;border-bottom-right-radius:4px}
+.who{font-size:10px;font-weight:700;opacity:.75;display:block;margin-bottom:2px}
+.timer{font-variant-numeric:tabular-nums;font-weight:800}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.stat div{background:var(--high);border-radius:10px;padding:8px 6px;text-align:center}
+.stat b{display:block;font-size:17px}.stat span{font-size:10px;color:var(--muted)}
+.appicon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:13px;flex:none}
+.sheet{margin-top:auto;background:var(--card);border-top-left-radius:22px;border-top-right-radius:22px;border:1px solid var(--line);padding:10px 12px 14px;box-shadow:0 -8px 24px rgba(0,0,0,.12)}
+.grab{width:40px;height:4px;border-radius:4px;background:var(--line);margin:2px auto 10px}
+.dim{background:rgba(0,0,0,.35);flex:1;display:flex;flex-direction:column}
+.badge{background:var(--error);color:#fff;border-radius:999px;font-size:11px;font-weight:700;padding:1px 7px}
+.hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:14px}
+.hub div{background:var(--high);border-radius:14px;padding:12px}
+.hub b{display:block;margin-bottom:2px}.hub span{font-size:13px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:10px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.q li{margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>CoAgent: the heart of every business</h1>
+      <p class="lead">Mockups for the ideas in Mussawir's notes (8 Dec 2026). CoAgent is where an owner and their team run every WhatsApp number, every business and every paid app, with an agent that knows the business, behaves the way the owner set it, and steps in when no person answers.</p>
+    </div>
+    <button class="btn-mode" id="mode">Dark</button>
+  </div>
+
+  <nav class="toc">
+    <a href="#idea">The idea</a><a href="#kb">1 · Staff and the knowledge base</a><a href="#timer">2 · Agent steps in</a>
+    <a href="#apps">3 · Paid app cards</a><a href="#switch">4 · Many businesses</a><a href="#detect">5 · Recognise more</a><a href="#open">Open questions</a>
+  </nav>
+
+  <section id="idea">
+    <h2>The idea in one page</h2>
+    <p class="text" style="color:var(--muted);margin:0">CoAgent = knowledge base + agent skills + agent behaviour + a human in the loop + the agent acting when the human is missing + short, intelligent replies, with chats, enquiries and orders kept separate.</p>
+    <div class="hub">
+      <div><b>Knowledge base</b><span>Items, prices, photos, audio, video, files and links the agent answers from.</span></div>
+      <div><b>Skills</b><span>Take orders, book appointments, open requests, answer enquiries.</span></div>
+      <div><b>Behaviour</b><span>How the agent talks: tone, language, what it never says.</span></div>
+      <div><b>Human in the loop</b><span>Staff take over any chat; their main job.</span></div>
+      <div><b>Acts when no one answers</b><span>After a wait the owner sets, the agent replies again.</span></div>
+      <div><b>Kept separate</b><span>Chats, enquiries, orders, bookings and requests each have their own list.</span></div>
+      <div><b>Many numbers, many businesses</b><span>One login, one switcher.</span></div>
+      <div><b>Paid apps inside</b><span>SaudaSulf and the other apps show their key numbers here.</span></div>
+    </div>
+    <table>
+      <tr><th>Idea</th><th>Today</th><th>This page</th></tr>
+      <tr><td>Knowledge base and reply behaviour</td><td>Built</td><td>Staff edit only with the owner's permission (§1)</td></tr>
+      <tr><td>Human reply, then agent if nobody answers</td><td>Staff get an alert; the AI stays paused until resumed by hand</td><td>A timer hands the chat back (§2)</td></tr>
+      <tr><td>Paid apps' important info</td><td>Only an "Open in SaudaSulf" button</td><td>Summary cards on Home (§3)</td></tr>
+      <tr><td>Many numbers and businesses in one place</td><td>Many numbers per business; one business per login</td><td>Business switcher (§4)</td></tr>
+      <tr><td>Recognise orders, appointments and more</td><td>Orders, bookings, requests</td><td>More types (§5)</td></tr>
+    </table>
+  </section>
+
+  <section id="kb">
+    <h2>1 · Staff and the knowledge base <span class="tag t-change">changes today's rule</span></h2>
+    <div class="cols">
+      <div class="text">
+        <p><b>Rule:</b> staff are the human in the loop. They can teach the agent only if the owner (or an admin) allows it, person by person.</p>
+        <ul>
+          <li>In <b>More → Set up → Team</b>, each staff member gets a switch: <b>Can teach the agent</b>. Off by default for new staff.</li>
+          <li>With it on, they can add and edit knowledge (Teach, items, price list). With it off, Teach shows a lock and "Ask your admin to let you teach the agent".</li>
+          <li>Reply behaviour, features and the WhatsApp number stay admin-only for everyone.</li>
+          <li>Every change shows who made it, so the owner can check what staff taught.</li>
+          <li>The server enforces it, not only the app.</li>
+        </ul>
+        <p><b>Today:</b> Teach is open to every staff member. Existing staff would keep that ability (switch on) when this ships, so nobody loses work they already do. <i>Proposal; owner can change.</i></p>
+      </div>
+      <div class="phones">
+        <div>
+          <div class="phone">
+            <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+            <div class="bar"><span class="back">‹</span>Ali Raza</div>
+            <div class="body">
+              <div class="card row"><div class="row" style="gap:10px"><div class="av">AR</div><div><b>Ali Raza</b><div class="small">Sales · ali@shop.pk</div></div></div></div>
+              <div class="label">Role</div>
+              <div class="chips"><span class="chip">Manager</span><span class="chip sel">Sales</span><span class="chip">Warehouse</span><span class="chip">Rider</span></div>
+              <div class="label">What Ali can do</div>
+              <div class="card">
+                <div class="row"><div><b>Reply to customers</b><div class="small">Take over chats from the agent</div></div><div class="sw on"></div></div>
+              </div>
+              <div class="card">
+                <div class="row"><div><b>Can teach the agent</b><div class="small">Add and edit knowledge, items and prices</div></div><div class="sw on"></div></div>
+              </div>
+              <div class="card lock">
+                <div class="row"><div><b>Reply behaviour and set-up</b><div class="small">Only admins</div></div><span>🔒</span></div>
+              </div>
+              <div class="small" style="margin-top:auto">Last taught by Ali: "Eid timings", yesterday 6:10 pm</div>
+            </div>
+          </div>
+          <div class="cap">Owner: Team → Ali → permission switch</div>
+        </div>
+        <div>
+          <div class="phone">
+            <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+            <div class="bar"><span class="back">‹</span>Teach the agent</div>
+            <div class="body">
+              <div class="banner b-warn"><span>🔒</span><div><b>You can't teach the agent yet.</b><br>Ask your admin to switch on "Can teach the agent" for you.</div></div>
+              <div class="card lock row"><span>📄 Documents</span><span>🔒</span></div>
+              <div class="card lock row"><span>🖼️ Photos</span><span>🔒</span></div>
+              <div class="card lock row"><span>🎙️ Voice and video</span><span>🔒</span></div>
+              <div class="card lock row"><span>🔗 Web link</span><span>🔒</span></div>
+              <div class="label">What the agent knows</div>
+              <div class="card"><b>Price list 2026</b><div class="small">Added by Owner · 3 Dec</div></div>
+              <div class="card"><b>Delivery areas</b><div class="small">Added by Owner · 28 Nov</div></div>
+              <div class="small">You can read the knowledge, so you know what the agent tells customers.</div>
+            </div>
+          </div>
+          <div class="cap">Staff without permission: read only</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="timer">
+    <h2>2 · The agent steps in when nobody answers <span class="tag t-new">new</span></h2>
+    <div class="cols">
+      <div class="text">
+        <p><b>Rule:</b> when a chat waits for a person, staff are alerted. If no one replies within the time the owner set, the agent answers again, so no customer is left waiting.</p>
+        <ul>
+          <li><b>Set-up → Agent → If nobody replies:</b> 2, 5, 10 or 30 minutes, or Never. Suggested default: <b>5 minutes</b>.</li>
+          <li>Separate times for <b>opening hours</b> and <b>after hours</b> (after hours the agent can step in at once).</li>
+          <li>In the chat, staff see a countdown: "Agent steps back in in 3:12", with <b>I'm replying</b> to stop it.</li>
+          <li>Once a staff member replies, the clock stops. If they then go silent again, the same wait starts again.</li>
+          <li>The agent's message is marked "Sent by the agent after 5 min wait", so the owner can see where staff were slow.</li>
+          <li>A second alert goes to the manager when the agent had to step in.</li>
+        </ul>
+      </div>
+      <div class="phones">
+        <div>
+          <div class="phone">
+            <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+            <div class="bar"><span class="back">‹</span>If nobody replies</div>
+            <div class="body">
+              <div class="small">When a customer asks for a person and nobody answers, the agent replies after:</div>
+              <div class="label">Opening hours</div>
+              <div class="chips"><span class="chip">2 min</span><span class="chip sel">5 min</span><span class="chip">10 min</span><span class="chip">30 min</span><span class="chip">Never</span></div>
+              <div class="label">After hours</div>
+              <div class="chips"><span class="chip sel">At once</span><span class="chip">5 min</span><span class="chip">15 min</span><span class="chip">Never</span></div>
+              <div class="card"><div class="row"><div><b>Tell the manager</b><div class="small">When the agent had to step in</div></div><div class="sw on"></div></div></div>
+              <div class="card"><div class="small">The agent says:</div><div style="font-size:13px;margin-top:4px">"Sorry for the wait. I can help you now, or a team member will reply shortly."</div></div>
+              <span class="pbtn" style="margin-top:auto">Save</span>
+            </div>
+          </div>
+          <div class="cap">Owner sets the wait</div>
+        </div>
+        <div>
+          <div class="phone">
+            <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+            <div class="bar"><span class="back">‹</span>Ayesha Khan</div>
+            <div class="body">
+              <div class="banner b-warn"><span>⏱️</span><div style="flex:1"><b>Waiting for a person</b><br>Agent steps back in in <span class="timer">3:12</span></div><span class="chip sel" style="align-self:center">I'm replying</span></div>
+              <div class="msg in">Is the 5kg atta in stock? I want to talk to someone.</div>
+              <div class="msg out"><span class="who">Agent</span>I'll get a team member for you.</div>
+              <div class="small" style="text-align:center">— 5 minutes later, nobody replied —</div>
+              <div class="msg out"><span class="who">Agent · after 5 min wait</span>Sorry for the wait. Yes, 5kg atta is in stock at Rs 1,450. Shall I add it to an order?</div>
+              <div class="msg in">Yes please</div>
+            </div>
+          </div>
+          <div class="cap">Staff see the countdown</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="apps">
+    <h2>3 · Paid apps show their key numbers <span class="tag t-part">extends today</span></h2>
+    <div class="cols">
+      <div class="text">
+        <p><b>Rule:</b> if a business pays for another AgentCraftr app, CoAgent's Home shows a card with that app's most important numbers, and one tap opens the app.</p>
+        <ul>
+          <li><b>SaudaSulf:</b> new orders today, orders to pack, khata owed to the shop, messages left this month.</li>
+          <li>Cards only for apps the business has; the numbers are read-only in CoAgent.</li>
+          <li>Apps the business doesn't have appear once, small, under "More apps for your trade", picked by its trade (e.g. a clinic sees Health).</li>
+          <li>Staff see a card only if their role can use that app.</li>
+        </ul>
+      </div>
+      <div class="phones">
+        <div>
+          <div class="phone">
+            <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+            <div class="bar">Home</div>
+            <div class="body">
+              <div class="card">
+                <div class="row"><div class="row" style="gap:10px"><div class="appicon" style="background:#16A34A">SS</div><div><b>SaudaSulf</b><div class="small">Updated 2 min ago</div></div></div><span class="small">›</span></div>
+                <div class="stat"><div><b>12</b><span>New today</span></div><div><b>4</b><span>To pack</span></div><div><b>Rs 38k</b><span>Khata owed</span></div></div>
+                <div class="small" style="margin-top:8px">Messages: 1,240 of 2,000 used</div>
+                <span class="obtn" style="margin-top:8px">Open in SaudaSulf</span>
+              </div>
+              <div class="label">Today in CoAgent</div>
+              <div class="card row"><span>💬 Chats waiting</span><b>3</b></div>
+              <div class="card row"><span>📅 Bookings today</span><b>7</b></div>
+              <div class="card row"><span>📝 Open requests</span><b>2</b></div>
+              <div class="label">More apps for your trade</div>
+              <div class="card row"><div class="row" style="gap:10px"><div class="appicon" style="background:#7C3AED">Tk</div><div><b>Tickets</b><div class="small">Sell event and travel tickets</div></div></div><span class="small">Learn</span></div>
+            </div>
+          </div>
+          <div class="cap">Home with a SaudaSulf card</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="switch">
+    <h2>4 · Many numbers and many businesses, one login <span class="tag t-new">new</span></h2>
+    <div class="cols">
+      <div class="text">
+        <p><b>Rule:</b> one person can own or work in several businesses. CoAgent shows them all behind one switcher, and each business can have several WhatsApp numbers.</p>
+        <ul>
+          <li>Tap the business name at the top of any screen to switch. Each business shows its unread chats, so nothing is missed.</li>
+          <li>Inside a business, the inbox can filter by WhatsApp number.</li>
+          <li>Notifications say which business they are for, and open in that business.</li>
+          <li>Roles are per business: the owner of one shop can be a staff member in another.</li>
+          <li><b>Add a business</b> starts the normal sign-up for a new one under the same login.</li>
+        </ul>
+      </div>
+      <div class="phones">
+        <div>
+          <div class="phone">
+            <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+            <div class="bar">Raza General Store ▾</div>
+            <div class="dim">
+              <div class="sheet">
+                <div class="grab"></div>
+                <b>Your businesses</b>
+                <div class="card row" style="margin-top:10px;border-color:var(--primary)"><div class="row" style="gap:10px"><div class="av">RG</div><div><b>Raza General Store</b><div class="small">Owner · 2 numbers</div></div></div><span class="badge">5</span></div>
+                <div class="card row" style="margin-top:8px"><div class="row" style="gap:10px"><div class="av" style="background:#EDE9FE;color:#6D28D9">RP</div><div><b>Raza Pharmacy</b><div class="small">Owner · 1 number</div></div></div><span class="badge">2</span></div>
+                <div class="card row" style="margin-top:8px"><div class="row" style="gap:10px"><div class="av" style="background:#FEF3C7;color:#92400E">AH</div><div><b>Al-Huda Clinic</b><div class="small">Staff · Sales</div></div></div><span class="small">—</span></div>
+                <span class="obtn" style="margin-top:12px">＋ Add a business</span>
+              </div>
+            </div>
+          </div>
+          <div class="cap">Switcher from the top bar</div>
+        </div>
+        <div>
+          <div class="phone">
+            <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+            <div class="bar">Raza General Store ▾</div>
+            <div class="body">
+              <div class="chips"><span class="chip sel">All numbers</span><span class="chip">0300 111 2233</span><span class="chip">0321 444 5566</span></div>
+              <div class="chips"><span class="chip sel">Chats 5</span><span class="chip">Enquiries 2</span><span class="chip">Orders 3</span></div>
+              <div class="card row"><div class="row" style="gap:10px"><div class="av">AK</div><div><b>Ayesha Khan</b><div class="small">via 0300 · 5kg atta in stock?</div></div></div><span class="badge">1</span></div>
+              <div class="card row"><div class="row" style="gap:10px"><div class="av">MS</div><div><b>M. Saleem</b><div class="small">via 0321 · Order #1042</div></div></div><span class="small">2m</span></div>
+              <div class="card row"><div class="row" style="gap:10px"><div class="av">FB</div><div><b>Fatima B.</b><div class="small">via 0300 · Thank you!</div></div></div><span class="small">9m</span></div>
+            </div>
+          </div>
+          <div class="cap">Inbox filtered by number, chats kept separate</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="detect">
+    <h2>5 · Recognise more than orders and bookings <span class="tag t-part">extends today</span></h2>
+    <div class="text">
+      <p>Today the agent recognises <b>orders</b>, <b>bookings</b> and <b>requests</b> (quote, job, ticket, enquiry). Suggested next types, each landing in its own list so chats, enquiries and orders stay separate:</p>
+      <table>
+        <tr><th>Type</th><th>Example message</th><th>What happens</th></tr>
+        <tr><td>Payment proof</td><td>"Sent Rs 3,000 on Easypaisa" + screenshot</td><td>Attached to the order or khata, staff confirm</td></tr>
+        <tr><td>Complaint</td><td>"The milk was spoiled"</td><td>Opens a complaint, alerts the manager at once, agent stays polite and does not argue</td></tr>
+        <tr><td>Cancel or change</td><td>"Cancel my order" / "Move my appointment to 5"</td><td>Finds the order or booking and asks to confirm</td></tr>
+        <tr><td>Status question</td><td>"Where is my order?"</td><td>Answers from the order's stage, no staff needed</td></tr>
+        <tr><td>Feedback</td><td>"Great service 👍"</td><td>Saved as a review the owner can see</td></tr>
+        <tr><td>Lead</td><td>"Do you deliver to DHA? I may order weekly"</td><td>Saved as a prospect for follow-up</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="open">
+    <h2>Open questions for Mussawir</h2>
+    <ol class="text q">
+      <li><b>Existing staff:</b> keep their current ability to teach (switch on), or start everyone with it off?</li>
+      <li><b>Agent wait time:</b> is 5 minutes in opening hours and "at once" after hours right as defaults?</li>
+      <li><b>Paid app cards:</b> are the four SaudaSulf numbers (new today, to pack, khata owed, messages left) the right ones?</li>
+      <li><b>Many businesses:</b> one bill per business (as now), or one bill for the login?</li>
+      <li><b>New types (§5):</b> which come first? Suggested: payment proof, complaint, status question.</li>
+    </ol>
+  </section>
+</div>
+<script>
+const b=document.getElementById("mode"),r=document.documentElement;
+try{const m=localStorage.getItem("ca-mode");if(m)r.dataset.mode=m}catch{}
+const s=()=>b.textContent=r.dataset.mode==="dark"?"Light":"Dark";s();
+b.onclick=()=>{r.dataset.mode=r.dataset.mode==="dark"?"light":"dark";try{localStorage.setItem("ca-mode",r.dataset.mode)}catch{};s()};
+</script>
+</body>
+</html>
