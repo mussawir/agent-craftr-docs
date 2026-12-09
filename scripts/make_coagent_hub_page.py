@@ -131,6 +131,46 @@ body = f"""
 </table>
 <p>Staff see the same screens limited to the businesses they work in and their own work. Warehouse and riders see only their tasks.</p>
 
+<h2>How each of the 14 apps appears in CoAgent</h2>
+<p>Every app shows up in CoAgent in the same five places, so the owner learns one layout:</p>
+<ol>
+<li>a <b>card on Account home</b> with today's numbers;</li>
+<li><b>lines on the customer's timeline</b>, each with an "Open in…" button;</li>
+<li>items in <b>Waiting</b> (alerts that need a person);</li>
+<li>its own block in the <b>Agents</b> and <b>Staff</b> reports;</li>
+<li>without the paid app, the <b>main work tab</b> where CoAgent does the basic version.</li>
+</ol>
+<pre>
+Account home · Raza Group                 today
+┌ SaudaSulf · Raza Store ─────────────────────┐
+│ 38 orders · Rs 84,200 · 5 waiting delivery  │
+│ Khata owed Rs 41,000         [Open app]     │
+└─────────────────────────────────────────────┘
+┌ HaqHisab · Raza Law Chambers ───────────────┐
+│ 6 consultations · 2 hearings tomorrow       │
+│ 3 files waiting documents    [Open app]     │
+└─────────────────────────────────────────────┘
+Waiting (7): 2 payment proofs · 3 unanswered chats · 2 overdue jobs
+</pre>
+<table>
+<tr><th>App</th><th>Home card (today)</th><th>Customer timeline lines</th><th>Waiting / alerts</th><th>Main tab without the app</th><th>Contacts are</th></tr>
+<tr><td><b>SaudaSulf</b></td><td>Orders, sales, deliveries pending, khata owed</td><td>Order placed / delivered, payment, khata entry</td><td>Payment proofs, late deliveries, low stock</td><td>Orders</td><td>Customers</td></tr>
+<tr><td><b>KhanaPeena</b></td><td>Orders, preparing / ready, table bookings, sales</td><td>Meal order, table booked, catering quote</td><td>Orders not accepted, late orders</td><td>Orders</td><td>Customers</td></tr>
+<tr><td><b>DawaDaru</b></td><td>Appointments, no-shows, tests booked</td><td>Appointment, visit done, test result sent</td><td>Unconfirmed appointments, reports to send</td><td>Appointments</td><td>Patients</td></tr>
+<tr><td><b>SajDhaj</b></td><td>Sessions, free slots, memberships due</td><td>Session booked / done, membership renewed</td><td>Renewals due, no-shows</td><td>Appointments</td><td>Clients / Members</td></tr>
+<tr><td><b>IlmHunar</b></td><td>Enquiries, admissions, fees received</td><td>Enquiry, admission, fee paid, announcement</td><td>Fees overdue, enquiries not followed up</td><td>Enquiries → Admissions</td><td>Students / Parents</td></tr>
+<tr><td><b>SairSapata</b></td><td>Check-ins / outs, occupancy, deposits</td><td>Booking, deposit, check-in, check-out</td><td>Deposits not paid, arrivals today</td><td>Bookings (dates)</td><td>Guests</td></tr>
+<tr><td><b>KaamKaaj</b></td><td>Open jobs, quotes sent, jobs done</td><td>Request, quote, job stage, field report</td><td>Overdue jobs, quotes without reply</td><td>Jobs</td><td>Customers</td></tr>
+<tr><td><b>HaqHisab</b></td><td>Consultations, open files / cases, hearings and deadlines, fees</td><td>Consultation, file opened, document received, hearing / deadline, fee paid</td><td>Deadlines this week, files waiting documents, fees due</td><td>Files (cases)</td><td>Clients</td></tr>
+<tr><td><b>SalahMashwara</b></td><td>New leads, proposals sent, deals won</td><td>Enquiry, site visit, proposal, deal won / lost</td><td>Leads not followed up, proposals waiting</td><td>Enquiries</td><td>Clients</td></tr>
+<tr><td><b>LenDen</b></td><td>Enquiries, complaints open, rates published</td><td>Enquiry, complaint opened / closed</td><td>Complaints near due date</td><td>Complaints</td><td>Account holders</td></tr>
+<tr><td><b>ThokMandi</b></td><td>Today's rates, bulk orders, credit owed by buyers</td><td>Rate sent, bulk order, payment, khata entry</td><td>Credit limits crossed, rates not updated today</td><td>Quotes → Orders</td><td>Buyers</td></tr>
+<tr><td><b>KaarKhana</b></td><td>Quotes, orders in production, shipments</td><td>RFQ, quote, order, production stage, shipment</td><td>Quotes due, late shipments</td><td>Quotes</td><td>Buyers</td></tr>
+<tr><td><b>KhetKhalyan</b></td><td>Orders, credit till harvest, milk / egg supply</td><td>Order, credit entry, supply delivered, payment</td><td>Harvest-time collections, missed supply</td><td>Orders</td><td>Farmers / Buyers</td></tr>
+<tr><td><b>KhidmatKhalq</b></td><td>Requests, announcements sent, contributions</td><td>Request, contribution, announcement</td><td>Open requests</td><td>Requests</td><td>Members</td></tr>
+</table>
+<p>The same rows drive the <b>Agents</b> report (what the agent did for that app: orders taken, bookings made, intake questions finished) and the <b>Staff</b> report (what each person did in it). In every row the record itself lives in the app; CoAgent only shows it and opens the app to act on it.</p>
+
 <h2>Skills</h2>
 <p>A <b>skill</b> is something the agent can do in a chat. Every agent has the core skills. A business switches on trade skills by its trade, and a paid app adds its full version (in CoAgent the skill is the basic, free version).</p>
 <h3>Core skills (every trade)</h3>
