@@ -13,8 +13,8 @@ SECTOR_APP = {
     "Hotel and Lodging": "SairSapata", "Travel and Transportation": "SairSapata",
     "Event Planning and Service": "SairSapata", "Professional Services": "SalahMashwara",
     "Home Services": "KaamKaaj", "Entertainment": "SajDhaj", "Public Service": "KhidmatKhalq",
-    "Non-profit": "KhidmatKhalq", "Industry and Trade (B2B)": "ThokMandi",
-    "Agriculture and Livestock": "ThokMandi", "Wholesale Markets": "ThokMandi",
+    "Non-profit": "KhidmatKhalq", "Industry and Trade (B2B)": "KaarKhana",
+    "Agriculture and Livestock": "KhetKhalyan", "Wholesale Markets": "ThokMandi",
     "Media and Creators": "SalahMashwara", "Religious Services": "KhidmatKhalq",
 }
 EXCEPT = {
@@ -24,14 +24,14 @@ EXCEPT = {
     "Embroidery & stitching unit": "KaamKaaj", "Car showroom / dealer": "SaudaSulf", "Spare parts": "SaudaSulf",
     "Tyre & battery shop": "SaudaSulf", "Rickshaw / loader dealer": "SaudaSulf",
     "Petrol pump / CNG station": "SaudaSulf", "Courier & cargo": "KaamKaaj",
-    "Transport / trucking company": "ThokMandi", "Event planner / decorator": "KaamKaaj",
+    "Transport / trucking company": "KaarKhana", "Event planner / decorator": "KaamKaaj",
     "Photographer / videographer": "KaamKaaj", "Mehndi & henna artist": "SajDhaj",
     "Sound & lighting": "KaamKaaj", "Construction contractor": "KaamKaaj",
     "Internet / cable provider": "KaamKaaj", "Security services": "KaamKaaj",
     "Printing & advertising": "KaamKaaj", "Islamic books & prayer items": "SaudaSulf",
     "Ziyarat / religious tours": "SairSapata", "Qurbani service (ijtimai qurbani)": "SaudaSulf",
-    "Seed & fertiliser dealer": "SaudaSulf", "Tractor & machinery dealer": "SaudaSulf",
-    "Agriculture / farm supplies": "SaudaSulf", "Daycare / Montessori": "IlmHunar",
+    "Lawyer": "HaqHisab", "Accountant / tax consultant": "HaqHisab", "Architect / interior designer": "HaqHisab",
+    "Visa & immigration consultant": "HaqHisab", "Translation & documents": "HaqHisab", "Daycare / Montessori": "IlmHunar",
     "Co-working space": "SairSapata", "Cinema / events tickets": "SajDhaj",
 }
 SKILL_NAMES = {
@@ -44,7 +44,8 @@ SKILL_NAMES = {
 rows = list(csv.DictReader(open(CSV, encoding="utf-8")))
 by_sector = OrderedDict()
 app_trades = OrderedDict((a, []) for a in ["SaudaSulf", "KhanaPeena", "DawaDaru", "SajDhaj", "IlmHunar", "SairSapata",
-                                          "KaamKaaj", "SalahMashwara", "LenDen", "ThokMandi", "KhidmatKhalq"])
+                                          "KaamKaaj", "HaqHisab", "SalahMashwara", "LenDen", "ThokMandi",
+                                          "KaarKhana", "KhetKhalyan", "KhidmatKhalq"])
 app_skills = {a: set() for a in app_trades}
 for r in rows:
     app = EXCEPT.get(r["trade"], SECTOR_APP[r["sector"]])
@@ -86,12 +87,15 @@ body = f"""
 <tr><td>5. IlmHunar</td><td>Education: enquiries, admissions, lessons, fees</td></tr>
 <tr><td>6. SairSapata</td><td>Travel, stays, rentals, venues: date-range bookings, deposits</td></tr>
 <tr><td>7. KaamKaaj</td><td>Repairs and field services: jobs, quotes, job stages</td></tr>
-<tr><td>8. SalahMashwara</td><td>Professional services: consultations, proposals</td></tr>
-<tr><td>9. LenDen</td><td>Financial services: enquiries, quotations, rates</td></tr>
-<tr><td>10. ThokMandi</td><td>Wholesale, industry and agriculture supply: bulk quotes, repeat orders</td></tr>
-<tr><td>11. KhidmatKhalq</td><td>Community, religious and public services: announcements, requests, contributions</td></tr>
+<tr><td>8. HaqHisab <small>(new)</small></td><td>Lawyers and other professionals (accountants, tax, architects, visa consultants, documents): consultations, case or file intake, file status, fees</td></tr>
+<tr><td>9. SalahMashwara</td><td>Agencies, property and media (real estate, IT, marketing, recruitment, creators): enquiries, proposals, deals</td></tr>
+<tr><td>10. LenDen</td><td>Financial services: enquiries, quotations, rates</td></tr>
+<tr><td>11. ThokMandi</td><td>Wholesale: market rates, bulk orders, credit buyers, repeat orders</td></tr>
+<tr><td>12. KaarKhana <small>(new)</small></td><td>Industry and B2B: factories, exporters, importers, transport: bulk quotes, production and shipment status</td></tr>
+<tr><td>13. KhetKhalyan <small>(new)</small></td><td>Agriculture and livestock: farm supplies, seed and fertiliser on credit till harvest, machinery, dairy and poultry orders</td></tr>
+<tr><td>14. KhidmatKhalq</td><td>Community, religious and public services: announcements, requests, contributions</td></tr>
 </table>
-<p><b>Open point:</b> the ecosystem page says "12 business apps" but lists 11. Either CoAgent counts as the 12th, or one app is still to be named (Automotive, Events or Media are the likeliest to want their own).</p>
+<p><b>Changed 2026-12-09:</b> ThokMandi is split into three (ThokMandi for wholesale, KaarKhana for industry, KhetKhalyan for agriculture), and lawyers and other professionals get their own app, HaqHisab. That makes 14 business apps plus CoAgent. The new names are proposals.</p>
 
 <h2>One account, many businesses, many numbers</h2>
 <table>
@@ -169,7 +173,7 @@ body = f"""
 
 <h2>Decisions needed</h2>
 <ol>
-<li>Is the 12th app CoAgent, or a new one (and for which trades)?</li>
+<li>Confirm the new app names: HaqHisab (lawyers and professionals), KaarKhana (industry), KhetKhalyan (agriculture).</li>
 <li>Confirm the trade → app mapping above, especially the bracketed exceptions.</li>
 <li>One bill per business (as now), or one bill for the whole account?</li>
 <li>Can staff of one business see customers of another business in the same account? (Suggested: no, unless the owner allows.)</li>

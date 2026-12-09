@@ -16,12 +16,15 @@ Docs.page({
 <tr><td>5. IlmHunar</td><td>Education: enquiries, admissions, lessons, fees</td></tr>
 <tr><td>6. SairSapata</td><td>Travel, stays, rentals, venues: date-range bookings, deposits</td></tr>
 <tr><td>7. KaamKaaj</td><td>Repairs and field services: jobs, quotes, job stages</td></tr>
-<tr><td>8. SalahMashwara</td><td>Professional services: consultations, proposals</td></tr>
-<tr><td>9. LenDen</td><td>Financial services: enquiries, quotations, rates</td></tr>
-<tr><td>10. ThokMandi</td><td>Wholesale, industry and agriculture supply: bulk quotes, repeat orders</td></tr>
-<tr><td>11. KhidmatKhalq</td><td>Community, religious and public services: announcements, requests, contributions</td></tr>
+<tr><td>8. HaqHisab <small>(new)</small></td><td>Lawyers and other professionals (accountants, tax, architects, visa consultants, documents): consultations, case or file intake, file status, fees</td></tr>
+<tr><td>9. SalahMashwara</td><td>Agencies, property and media (real estate, IT, marketing, recruitment, creators): enquiries, proposals, deals</td></tr>
+<tr><td>10. LenDen</td><td>Financial services: enquiries, quotations, rates</td></tr>
+<tr><td>11. ThokMandi</td><td>Wholesale: market rates, bulk orders, credit buyers, repeat orders</td></tr>
+<tr><td>12. KaarKhana <small>(new)</small></td><td>Industry and B2B: factories, exporters, importers, transport: bulk quotes, production and shipment status</td></tr>
+<tr><td>13. KhetKhalyan <small>(new)</small></td><td>Agriculture and livestock: farm supplies, seed and fertiliser on credit till harvest, machinery, dairy and poultry orders</td></tr>
+<tr><td>14. KhidmatKhalq</td><td>Community, religious and public services: announcements, requests, contributions</td></tr>
 </table>
-<p><b>Open point:</b> the ecosystem page says "12 business apps" but lists 11. Either CoAgent counts as the 12th, or one app is still to be named (Automotive, Events or Media are the likeliest to want their own).</p>
+<p><b>Changed 2026-12-09:</b> ThokMandi is split into three (ThokMandi for wholesale, KaarKhana for industry, KhetKhalyan for agriculture), and lawyers and other professionals get their own app, HaqHisab. That makes 14 business apps plus CoAgent. The new names are proposals.</p>
 
 <h2>One account, many businesses, many numbers</h2>
 <table>
@@ -77,16 +80,19 @@ Docs.page({
 <p>From the trades catalogue: the skills the trades under each app use today.</p>
 <table>
 <tr><th>App</th><th>Trades</th><th>Skills its trades need</th></tr>
-<tr><td><b>SaudaSulf</b></td><td>45</td><td>Answer from knowledge, Price list, Payment proof, Take orders, Book appointments, Quotes, Deals / sales pipeline, Order / job status, Intake questions, Broadcasts</td></tr>
+<tr><td><b>SaudaSulf</b></td><td>42</td><td>Answer from knowledge, Price list, Payment proof, Take orders, Book appointments, Quotes, Deals / sales pipeline, Order / job status, Intake questions, Broadcasts</td></tr>
 <tr><td><b>KhanaPeena</b></td><td>8</td><td>Answer from knowledge, Payment proof, Take orders, Book appointments, Quotes, Deals / sales pipeline, Order / job status, Broadcasts</td></tr>
 <tr><td><b>DawaDaru</b></td><td>12</td><td>Answer from knowledge, Price list, Payment proof, Take orders, Book appointments, Quotes, Order / job status, Intake questions, Staff assignment, Broadcasts</td></tr>
 <tr><td><b>SajDhaj</b></td><td>11</td><td>Answer from knowledge, Price list, Payment proof, Book appointments, Deals / sales pipeline, Staff assignment, Broadcasts</td></tr>
 <tr><td><b>IlmHunar</b></td><td>9</td><td>Answer from knowledge, Price list, Payment proof, Book appointments, Intake questions, Staff assignment, Broadcasts</td></tr>
 <tr><td><b>SairSapata</b></td><td>10</td><td>Answer from knowledge, Price list, Payment proof, Book appointments, Quotes, Deals / sales pipeline, Rentals / stays, Intake questions</td></tr>
 <tr><td><b>KaamKaaj</b></td><td>23</td><td>Answer from knowledge, Price list, Payment proof, Take orders, Book appointments, Quotes, Deals / sales pipeline, Rentals / stays, Tickets, Order / job status, Field reports, Broadcasts</td></tr>
-<tr><td><b>SalahMashwara</b></td><td>14</td><td>Answer from knowledge, Price list, Payment proof, Book appointments, Quotes, Deals / sales pipeline, Order / job status, Intake questions, Broadcasts</td></tr>
+<tr><td><b>HaqHisab</b></td><td>5</td><td>Answer from knowledge, Price list, Payment proof, Book appointments, Quotes, Deals / sales pipeline, Order / job status, Intake questions</td></tr>
+<tr><td><b>SalahMashwara</b></td><td>9</td><td>Answer from knowledge, Price list, Payment proof, Book appointments, Quotes, Deals / sales pipeline, Order / job status, Intake questions, Broadcasts</td></tr>
 <tr><td><b>LenDen</b></td><td>5</td><td>Answer from knowledge, Price list, Quotes, Deals / sales pipeline, Tickets, Intake questions</td></tr>
-<tr><td><b>ThokMandi</b></td><td>16</td><td>Answer from knowledge, Price list, Payment proof, Take orders, Quotes, Deals / sales pipeline, Order / job status, Intake questions, Field reports, Broadcasts</td></tr>
+<tr><td><b>ThokMandi</b></td><td>8</td><td>Answer from knowledge, Price list, Payment proof, Take orders, Quotes, Deals / sales pipeline, Broadcasts</td></tr>
+<tr><td><b>KaarKhana</b></td><td>6</td><td>Answer from knowledge, Payment proof, Take orders, Quotes, Deals / sales pipeline, Order / job status, Intake questions, Field reports</td></tr>
+<tr><td><b>KhetKhalyan</b></td><td>5</td><td>Answer from knowledge, Payment proof, Take orders, Deals / sales pipeline, Intake questions, Field reports, Broadcasts</td></tr>
 <tr><td><b>KhidmatKhalq</b></td><td>4</td><td>Answer from knowledge, Price list, Payment proof, Book appointments, Tickets, Broadcasts</td></tr>
 </table>
 <p>Skill counts across all 157 trades: answers 157, payment proof 108, orders 63, price list 56, bookings 50, quotes 44, deals 44, broadcasts 39, status 27, intake questions 24, staff assignment 11, tickets 8, rentals 8, field reports 7.</p>
@@ -105,15 +111,15 @@ Docs.page({
 <tr><td><b>Education</b><br><small>9 trades</small></td><td>IlmHunar</td><td>School; Academy / tuition centre; Home tutor; Driving school; Training institute / short courses; Quran teacher / online Quran academy; Daycare / Montessori; Test preparation (MDCAT, CSS, IELTS); Computer / IT courses</td></tr>
 <tr><td><b>Finance and Banking</b><br><small>5 trades</small></td><td>LenDen</td><td>Bank branch; Insurance agent; Microfinance; Money exchange; Easypaisa / JazzCash agent</td></tr>
 <tr><td><b>Hotel and Lodging</b><br><small>4 trades</small></td><td>SairSapata</td><td>Hotel / guest house; Hostel; Co-working space; Farmhouse / resort rental</td></tr>
-<tr><td><b>Travel and Transportation</b><br><small>5 trades</small></td><td>SairSapata</td><td>Travel agency / Umrah &amp; Hajj; Rent a car; Bus / van service; Courier &amp; cargo <i>(KaamKaaj)</i>; Transport / trucking company <i>(ThokMandi)</i></td></tr>
+<tr><td><b>Travel and Transportation</b><br><small>5 trades</small></td><td>SairSapata</td><td>Travel agency / Umrah &amp; Hajj; Rent a car; Bus / van service; Courier &amp; cargo <i>(KaamKaaj)</i>; Transport / trucking company <i>(KaarKhana)</i></td></tr>
 <tr><td><b>Event Planning and Service</b><br><small>6 trades</small></td><td>SairSapata</td><td>Marriage hall / marquee; Event planner / decorator <i>(KaamKaaj)</i>; Photographer / videographer <i>(KaamKaaj)</i>; Mehndi &amp; henna artist <i>(SajDhaj)</i>; Tent &amp; catering equipment rental; Sound &amp; lighting <i>(KaamKaaj)</i></td></tr>
-<tr><td><b>Professional Services</b><br><small>14 trades</small></td><td>SalahMashwara</td><td>Real estate agent; Property developer / housing society; Lawyer; Accountant / tax consultant; Software / IT services; Printing &amp; advertising <i>(KaamKaaj)</i>; Internet / cable provider <i>(KaamKaaj)</i>; Security services <i>(KaamKaaj)</i>; Construction contractor <i>(KaamKaaj)</i>; Architect / interior designer; Visa &amp; immigration consultant; Recruitment / manpower agency; Digital marketing agency; Translation &amp; documents</td></tr>
+<tr><td><b>Professional Services</b><br><small>14 trades</small></td><td>SalahMashwara</td><td>Real estate agent; Property developer / housing society; Lawyer <i>(HaqHisab)</i>; Accountant / tax consultant <i>(HaqHisab)</i>; Software / IT services; Printing &amp; advertising <i>(KaamKaaj)</i>; Internet / cable provider <i>(KaamKaaj)</i>; Security services <i>(KaamKaaj)</i>; Construction contractor <i>(KaamKaaj)</i>; Architect / interior designer <i>(HaqHisab)</i>; Visa &amp; immigration consultant <i>(HaqHisab)</i>; Recruitment / manpower agency; Digital marketing agency; Translation &amp; documents <i>(HaqHisab)</i></td></tr>
 <tr><td><b>Home Services</b><br><small>8 trades</small></td><td>KaamKaaj</td><td>Home services (plumber, electrician, AC); Cleaning / pest control; Laundry / dry cleaning; Carpenter / furniture repair; Painter / house renovation; Movers &amp; packers; Water tank &amp; sewer cleaning; CCTV &amp; security systems installer</td></tr>
 <tr><td><b>Entertainment</b><br><small>4 trades</small></td><td>SajDhaj</td><td>Gaming zone / play area; Cinema / events tickets; Sports ground / futsal &amp; cricket; Snooker &amp; games club</td></tr>
 <tr><td><b>Public Service</b><br><small>1 trades</small></td><td>KhidmatKhalq</td><td>Public office / helpline</td></tr>
 <tr><td><b>Non-profit</b><br><small>2 trades</small></td><td>KhidmatKhalq</td><td>Charity / NGO; Mosque / madrasa</td></tr>
-<tr><td><b>Industry and Trade (B2B)</b><br><small>5 trades</small></td><td>ThokMandi</td><td>Factory / manufacturer; Exporter; Importer / trading house; Textile / garment unit; Packaging &amp; printing supplier</td></tr>
-<tr><td><b>Agriculture and Livestock</b><br><small>5 trades</small></td><td>ThokMandi</td><td>Agriculture / farm supplies <i>(SaudaSulf)</i>; Seed &amp; fertiliser dealer <i>(SaudaSulf)</i>; Tractor &amp; machinery dealer <i>(SaudaSulf)</i>; Livestock / dairy farm; Poultry farm</td></tr>
+<tr><td><b>Industry and Trade (B2B)</b><br><small>5 trades</small></td><td>KaarKhana</td><td>Factory / manufacturer; Exporter; Importer / trading house; Textile / garment unit; Packaging &amp; printing supplier</td></tr>
+<tr><td><b>Agriculture and Livestock</b><br><small>5 trades</small></td><td>KhetKhalyan</td><td>Agriculture / farm supplies; Seed &amp; fertiliser dealer; Tractor &amp; machinery dealer; Livestock / dairy farm; Poultry farm</td></tr>
 <tr><td><b>Wholesale Markets</b><br><small>6 trades</small></td><td>ThokMandi</td><td>Grain market / arhti; Fruit &amp; vegetable mandi / commission agent; Cloth wholesaler; Electronics &amp; mobile wholesaler; Cosmetics &amp; general items wholesaler; Hardware &amp; sanitary wholesaler</td></tr>
 <tr><td><b>Media and Creators</b><br><small>4 trades</small></td><td>SalahMashwara</td><td>Content creator / influencer; Podcast &amp; video studio; Music &amp; recording studio; Local newspaper / magazine</td></tr>
 <tr><td><b>Religious Services</b><br><small>4 trades</small></td><td>KhidmatKhalq</td><td>Ziyarat / religious tours <i>(SairSapata)</i>; Qurbani service (ijtimai qurbani) <i>(SaudaSulf)</i>; Nikah khawan / marriage registrar; Islamic books &amp; prayer items <i>(SaudaSulf)</i></td></tr>
@@ -130,7 +136,7 @@ Docs.page({
 
 <h2>Decisions needed</h2>
 <ol>
-<li>Is the 12th app CoAgent, or a new one (and for which trades)?</li>
+<li>Confirm the new app names: HaqHisab (lawyers and professionals), KaarKhana (industry), KhetKhalyan (agriculture).</li>
 <li>Confirm the trade → app mapping above, especially the bracketed exceptions.</li>
 <li>One bill per business (as now), or one bill for the whole account?</li>
 <li>Can staff of one business see customers of another business in the same account? (Suggested: no, unless the owner allows.)</li>
