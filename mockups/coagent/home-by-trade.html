@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoAgent home by trade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="screens.css">
+<style>
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:14px}
+.grid > div{display:flex;flex-direction:column;align-items:center}
+.grid h3{margin:0 0 4px;font-size:14px;font-weight:700}
+.grid p{margin:0 0 10px;font-size:12px;color:var(--muted);text-align:center;max-width:300px}
+@media (max-width:1300px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.grid{grid-template-columns:1fr}}
+.phone{min-height:640px}
+.nav{display:flex;justify-content:space-around;border-top:1px solid var(--line);background:var(--card);padding:8px 4px 12px;font-size:10px;color:var(--muted);margin-top:auto}
+.nav span{display:flex;flex-direction:column;align-items:center;gap:2px}
+.nav .on{color:var(--primary);font-weight:700}
+.nav i{font-style:normal;font-size:16px}
+.need{border-left:4px solid #E11D48}
+.ai{font-size:11px;color:var(--muted)}
+.ai b{color:#16A34A;font-weight:700}
+.tr{font-size:10px;font-weight:700;padding:1px 7px;border-radius:999px;background:#DCFCE7;color:#166534}
+.tr.r{background:#FFEDD5;color:#9A3412}
+.acc{font:inherit;font-size:12px;font-weight:700;border:0;border-radius:8px;padding:6px 10px;background:var(--primary);color:var(--on-primary)}
+.split{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+table.rule{border-collapse:collapse;margin-top:10px;font-size:13px;max-width:980px;width:100%}
+table.rule th,table.rule td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+table.rule th{background:var(--doc-card)}
+.note{font-size:13px;color:var(--muted);max-width:900px}
+.note b{color:var(--text)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>CoAgent home by trade</h1>
+      <p class="lead">One home layout for all 157 trades. The trade decides only which <b>work cards</b> appear. Every home has the same four parts: <b>Needs you</b> (what only a person can do), the <b>main work card</b>, <b>Messages</b> and <b>Money</b>. The AI collects an order but never accepts it; a person accepts it.</p>
+    </div>
+    <button class="btn-mode" id="mode">Dark</button>
+  </div>
+
+  <div class="grid">
+
+    <!-- 1. KARYANA -->
+    <div>
+      <h3>1 · Karyana store (one trade)</h3>
+      <p>Orders come first: how many, what time each came, and whether the agent has the details ready for you to accept.</p>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+        <div class="bar">Raza General Store <span class="role">Owner</span></div>
+        <div class="body">
+          <div class="label">Needs you (3)</div>
+          <div class="card need">
+            <div class="row"><b>🛒 Order #1042</b><span class="small">10:14 am</span></div>
+            <div class="ai"><b>✓ Agent took the details</b> · 6 items · Rs 2,350</div>
+            <div class="row" style="margin-top:6px"><span class="small">Ayesha Khan · cash on delivery</span><button class="acc">Accept</button></div>
+          </div>
+          <div class="card need">
+            <div class="row"><b>🛒 Order #1043</b><span class="small">10:31 am</span></div>
+            <div class="ai">Agent asking for the address…</div>
+          </div>
+          <div class="card need row"><span>💳 1 payment proof to check</span><span class="small">›</span></div>
+          <div class="label">Orders today · 12</div>
+          <div class="card">
+            <div class="stat" style="margin-top:0"><div><b>3</b><span>New</span></div><div><b>5</b><span>Packing</span></div><div><b>4</b><span>Sent</span></div></div>
+          </div>
+          <div class="card row"><span>💬 Messages</span><b>7 unread · 21 by agent</b></div>
+          <div class="card row"><span>💰 Money in today</span><b>Rs 18,400</b></div>
+          <div class="card row"><span>📒 Khata owed</span><b>Rs 41,000</b></div>
+        </div>
+        <div class="nav"><span class="on"><i>⌂</i>Home</span><span><i>💬</i>Chats</span><span><i>🧾</i>Orders</span><span><i>👥</i>Customers</span><span><i>☰</i>More</span></div>
+      </div>
+    </div>
+
+    <!-- 2. CLINIC -->
+    <div>
+      <h3>2 · Clinic (one trade)</h3>
+      <p>Appointments come first, against the doctor's schedule: slots booked, who's next, no-shows. The main tab is Appointments.</p>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+        <div class="bar">Shifa Clinic <span class="role">Owner</span></div>
+        <div class="body">
+          <div class="label">Needs you (2)</div>
+          <div class="card need">
+            <div class="row"><b>📅 New booking</b><span class="small">9:05 am</span></div>
+            <div class="ai"><b>✓ Agent asked the intake questions</b> · fever, 3 days</div>
+            <div class="row" style="margin-top:6px"><span class="small">Bilal Ahmed · today 6:00 pm</span><button class="acc">Confirm</button></div>
+          </div>
+          <div class="card need row"><span>🔁 1 patient wants to reschedule</span><span class="small">›</span></div>
+          <div class="label">Appointments today · Dr. Sana, 4–9 pm</div>
+          <div class="card">
+            <div class="stat" style="margin-top:0"><div><b>9/16</b><span>Slots booked</span></div><div><b>2</b><span>Done</span></div><div><b>1</b><span>No-show</span></div></div>
+            <div class="row" style="margin-top:8px"><span class="small">Next</span><b>4:30 · Ayesha Khan</b></div>
+          </div>
+          <div class="card row"><span>💬 Messages</span><b>4 unread · 15 by agent</b></div>
+          <div class="card row"><span>💰 Fees today</span><b>Rs 12,000</b></div>
+        </div>
+        <div class="nav"><span class="on"><i>⌂</i>Home</span><span><i>💬</i>Chats</span><span><i>📅</i>Appointments</span><span><i>👥</i>Patients</span><span><i>☰</i>More</span></div>
+      </div>
+    </div>
+
+    <!-- 3. GROCERY + RESTAURANT HOME -->
+    <div>
+      <h3>3 · Grocery + restaurant, one number</h3>
+      <p>One business with two trades. One combined Orders card split by trade; chips filter the whole home. Each order is tagged by the menu or catalogue its items come from.</p>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+        <div class="bar">Raza Store &amp; Dhaba <span class="role">Owner</span></div>
+        <div class="body">
+          <div class="chips"><span class="chip sel">All</span><span class="chip">Grocery</span><span class="chip">Restaurant</span></div>
+          <div class="label">Needs you (4)</div>
+          <div class="card need">
+            <div class="row"><b>🛒 Order #1042 <span class="tr">Grocery</span></b><span class="small">10:14</span></div>
+            <div class="ai"><b>✓ Agent took the details</b> · Rs 2,350</div>
+            <div class="row" style="margin-top:6px"><span class="small">Delivery · Ayesha Khan</span><button class="acc">Accept</button></div>
+          </div>
+          <div class="card need">
+            <div class="row"><b>🍲 Order #2213 <span class="tr r">Restaurant</span></b><span class="small">10:20</span></div>
+            <div class="ai"><b>✓ Agent took the details</b> · 2 biryani, 1 raita · Rs 1,150</div>
+            <div class="row" style="margin-top:6px"><span class="small">Pickup 1:00 pm</span><button class="acc">Accept</button></div>
+          </div>
+          <div class="card need row"><span>✋ 2 chats handed to you</span><span class="small">›</span></div>
+          <div class="label">Orders today · 20</div>
+          <div class="card">
+            <div class="stat" style="margin-top:0"><div><b>4</b><span>New</span></div><div><b>3</b><span>Preparing</span></div><div><b>6</b><span>Packing</span></div></div>
+            <div class="split"><span class="tr">Grocery 12</span><span class="tr r">Restaurant 8</span></div>
+          </div>
+          <div class="card row"><span>💬 Messages</span><b>9 unread · 30 by agent</b></div>
+          <div class="card row"><span>💰 Money in today</span><b>Rs 26,900</b></div>
+        </div>
+        <div class="nav"><span class="on"><i>⌂</i>Home</span><span><i>💬</i>Chats</span><span><i>🧾</i>Orders</span><span><i>👥</i>Customers</span><span><i>☰</i>More</span></div>
+      </div>
+    </div>
+
+    <!-- 4. COMBINED ORDERS LIST -->
+    <div>
+      <h3>4 · The combined Orders list</h3>
+      <p>Tap Orders. One list for both trades, newest first, each tagged. Each trade keeps its own stages: Preparing / Ready for the restaurant, Packing / Sent for grocery.</p>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+        <div class="bar">Orders · today</div>
+        <div class="body">
+          <div class="chips"><span class="chip sel">All 20</span><span class="chip">Grocery 12</span><span class="chip">Restaurant 8</span></div>
+          <div class="chips"><span class="chip sel">New 4</span><span class="chip">In progress 9</span><span class="chip">Done 7</span></div>
+          <div class="card need">
+            <div class="row"><b>#2213 <span class="tr r">Restaurant</span></b><span class="small">10:20</span></div>
+            <div class="row"><span class="small">Bilal · pickup 1:00 pm</span><b>Rs 1,150</b></div>
+            <div class="ai"><b>✓ Agent confirmed details</b> · waiting for you</div>
+          </div>
+          <div class="card need">
+            <div class="row"><b>#1043 <span class="tr">Grocery</span></b><span class="small">10:31</span></div>
+            <div class="row"><span class="small">Usman B. · delivery</span><b>Rs 980</b></div>
+            <div class="ai">Agent still asking: address</div>
+          </div>
+          <div class="card need">
+            <div class="row"><b>#1042 <span class="tr">Grocery</span></b><span class="small">10:14</span></div>
+            <div class="row"><span class="small">Ayesha Khan · delivery</span><b>Rs 2,350</b></div>
+            <div class="ai"><b>✓ Agent confirmed details</b> · waiting for you</div>
+          </div>
+          <div class="card">
+            <div class="row"><b>#2210 <span class="tr r">Restaurant</span></b><span class="small">9:48</span></div>
+            <div class="row"><span class="small">Table 4 · dine-in</span><span class="chip sel">Preparing</span></div>
+          </div>
+          <div class="card">
+            <div class="row"><b>#1039 <span class="tr">Grocery</span></b><span class="small">9:30</span></div>
+            <div class="row"><span class="small">Sara · accepted by Ali</span><span class="chip">Packing</span></div>
+          </div>
+        </div>
+        <div class="nav"><span><i>⌂</i>Home</span><span><i>💬</i>Chats</span><span class="on"><i>🧾</i>Orders</span><span><i>👥</i>Customers</span><span><i>☰</i>More</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h2 style="margin-top:34px">The rule</h2>
+  <table class="rule">
+    <tr><th>Part of home</th><th>What decides it</th><th>Always / sometimes</th></tr>
+    <tr><td><b>Needs you</b></td><td>Anything only a person can do: orders and bookings to accept, chats handed over, payment proofs, reschedules, complaints near the due date. Longest waiting first, with the time it came and what the agent already did.</td><td>Always (shows "Nothing waiting" on a quiet day)</td></tr>
+    <tr><td><b>Main work card</b></td><td>The trade's workflows choose one of 9 cards: Orders, Appointments, Bookings with dates, Jobs, Enquiries, Quotes, Files / cases, Complaints, Requests. The main trade's card first; at most 3 cards; the rest under More.</td><td>Always</td></tr>
+    <tr><td><b>Messages</b></td><td>Unread, and how many the agent answered alone</td><td>Always</td></tr>
+    <tr><td><b>Money</b></td><td>Money in today; khata owed if the trade uses khata; fees for clinics and schools</td><td>Always</td></tr>
+    <tr><td><b>Trade chips</b></td><td>Shown only when one business has two or more trades</td><td>Sometimes</td></tr>
+    <tr><td><b>Business cards</b></td><td>Shown only when the owner has two or more businesses (each with its own numbers): one card per business, tap to open its home</td><td>Sometimes</td></tr>
+  </table>
+  <p class="note"><b>Two trades with the same kind of work</b> (grocery + restaurant): one card, split by trade. <b>Two trades with different work</b> (grocery + tailor): two cards, Orders and Jobs. The bottom bar's third tab is the main trade's work.</p>
+</div>
+<script>
+const m=document.getElementById("mode"),r=document.documentElement;
+try{const v=localStorage.getItem("ca-mode");if(v)r.dataset.mode=v}catch{}
+const s=()=>m.textContent=r.dataset.mode==="dark"?"Light":"Dark";s();
+m.onclick=()=>{r.dataset.mode=r.dataset.mode==="dark"?"light":"dark";try{localStorage.setItem("ca-mode",r.dataset.mode)}catch{};s()};
+</script>
+</body>
+</html>
