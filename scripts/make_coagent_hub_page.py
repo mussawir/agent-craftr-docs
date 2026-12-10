@@ -126,7 +126,7 @@ body = f"""
 <tr><td><b>Apps</b></td><td>Each app's key numbers: SaudaSulf orders and khata, DawaDaru appointments and no-shows, KaamKaaj open jobs, IlmHunar admissions…</td></tr>
 <tr><td><b>Agents</b></td><td>Per number: chats handled alone, handed to a person, stepped in after the wait, questions it couldn't answer (to teach), orders and bookings it made, AI messages used.</td></tr>
 <tr><td><b>Staff</b></td><td>Per person: chats replied, first-reply time, times the agent had to step in for them, orders and bookings made, payments confirmed, knowledge taught (if allowed), hours active.</td></tr>
-<tr><td><b>CRM</b></td><td>One customer list across all businesses; each customer's timeline across apps; leads and stages; follow-ups due; who owns each lead; won and lost; repeat customers; khata owed.</td></tr>
+<tr><td><b>CRM</b></td><td>One customer list across all businesses; each customer's timeline across apps; leads and stages; follow-ups due; who owns each lead; won and lost; repeat customers. (Khata and credit stay in SaudaSulf and the trade apps.)</td></tr>
 <tr><td><b>Ask your business</b></td><td>Questions in plain words over the same stream: "Which branch had the most missed chats this week?"</td></tr>
 </table>
 <p>Staff see the same screens limited to the businesses they work in and their own work. Warehouse and riders see only their tasks.</p>

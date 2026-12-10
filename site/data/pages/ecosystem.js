@@ -45,7 +45,7 @@ Docs.page({
 <h3>What each kind of business sees</h3>
 <table>
 <tr><th>Business app family</th><th>Main tab</th><th>Other modules</th><th>Contacts are called</th></tr>
-<tr><td>SaudaSulf (shops)</td><td>Orders</td><td>Khata, Payments</td><td>Customers</td></tr>
+<tr><td>SaudaSulf (shops)</td><td>Orders</td><td>Payments</td><td>Customers</td></tr>
 <tr><td>KhanaPeena (food)</td><td>Orders (Preparing / Ready)</td><td>Table bookings, Payments</td><td>Customers</td></tr>
 <tr><td>DawaDaru (health)</td><td>Appointments</td><td>Payments</td><td>Patients</td></tr>
 <tr><td>SajDhaj (beauty, fitness)</td><td>Appointments</td><td>Payments</td><td>Clients / Members</td></tr>
@@ -55,9 +55,9 @@ Docs.page({
 <tr><td>HaqHisab (lawyers, professionals)</td><td>Files (cases)</td><td>Consultations, Deadlines, Fees</td><td>Clients</td></tr>
 <tr><td>SalahMashwara (agencies, property, media)</td><td>Enquiries</td><td>Leads, Proposals</td><td>Clients</td></tr>
 <tr><td>LenDen (financial)</td><td>Complaints</td><td>Enquiries, Rates</td><td>Account holders</td></tr>
-<tr><td>ThokMandi (wholesale)</td><td>Quotes → Orders</td><td>Rates, Khata</td><td>Buyers</td></tr>
+<tr><td>ThokMandi (wholesale)</td><td>Quotes → Orders</td><td>Rates</td><td>Buyers</td></tr>
 <tr><td>KaarKhana (industry)</td><td>Quotes</td><td>Orders, Shipments, Field reports</td><td>Buyers</td></tr>
-<tr><td>KhetKhalyan (agriculture)</td><td>Orders</td><td>Khata (till harvest), Broadcasts</td><td>Farmers / Buyers</td></tr>
+<tr><td>KhetKhalyan (agriculture)</td><td>Orders</td><td>Broadcasts</td><td>Farmers / Buyers</td></tr>
 <tr><td>KhidmatKhalq (community)</td><td>Requests</td><td>Announcements, Contributions</td><td>Members</td></tr>
 </table>
 
@@ -65,7 +65,6 @@ Docs.page({
 <table>
 <tr><th>Module</th><th>Basic version in CoAgent</th><th>Status</th></tr>
 <tr><td>Orders</td><td>List by status, one order, receipt, fulfilment</td><td>✅</td></tr>
-<tr><td>Khata</td><td>Gave / got, statements</td><td>✅</td></tr>
 <tr><td>Payments</td><td>Check and confirm payment proofs</td><td>✅</td></tr>
 <tr><td>Appointments</td><td>Today's list, confirm, reschedule, no-show, reminder</td><td>✅</td></tr>
 <tr><td>Bookings with dates</td><td>Check-in / check-out, deposit, status</td><td>✅</td></tr>
@@ -99,7 +98,7 @@ Docs.page({
 <tr><td>Marketing: broadcasts, templates, shop QR, lead finding</td><td>The catalogue, menu or service list</td></tr>
 <tr><td>Analytics and "Ask your business"</td><td>The trade's workflow stages</td></tr>
 <tr><td>Staff, roles, tasks, problems, approvals</td><td>Field work tied to that trade (job reports, proof of delivery)</td></tr>
-<tr><td>Payment checks and khata</td><td></td></tr>
+<tr><td>Payment checks</td><td>Khata, udhaar and credit (SaudaSulf, ThokMandi, KhetKhalyan and other trade apps). Not in CoAgent, decided 11 Dec 2026</td></tr>
 </table>
 <p>How each app shows up in CoAgent (home card, timeline, alerts, reports) is mapped on <a href="#/page/coagent-hub">CoAgent as the hub</a>.</p>
 <p>Example: CoAgent's customer timeline shows "Job #42: repaired" from KaamKaaj with an <b>Open in KaamKaaj</b> button. KaamKaaj never builds its own customer list or broadcast screen; it uses CoAgent's.</p>

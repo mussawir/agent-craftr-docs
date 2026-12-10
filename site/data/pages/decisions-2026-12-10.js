@@ -50,6 +50,7 @@ One business                    Several businesses
 <tr><td>12</td><td><b>Every new number is a lead</b>, with its source. The agent asks the trade's intake questions. The first order or booking makes it a customer. <b>No reply for one day moves it to Follow up.</b></td></tr>
 <tr><td>13</td><td><b>An order is accepted only by a person, and only after the customer confirms the items and the address.</b> A new customer sends a location pin; a repeat customer confirms the saved address. <b>Pickup and dine-in skip the address.</b> The confirmation goes out on WhatsApp with the delivery time.</td></tr>
 <tr><td>14</td><td><b>Knowledge from a photo or voice:</b> exact facts are saved to tables only after the owner checks them; unclear lines are never saved. Staff changes wait for the owner's OK.</td></tr>
+<tr><td>15</td><td><b>No khata or credit in CoAgent</b> (11 Dec). Khata, udhaar and credit live in SaudaSulf and the other trade apps. CoAgent only links to them.</td></tr>
 </table>
 
 <h2>Data entry screens: by kind of data, not by trade (11 Dec)</h2>

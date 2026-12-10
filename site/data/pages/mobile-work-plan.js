@@ -74,11 +74,12 @@ Docs.page({
 <p><b>What the owner can do in the CRM from the phone:</b></p>
 <ul>
 <li>See one list of customers and leads, filtered by stage, follow-up due, agreed to offers, area, tag, owner.</li>
-<li>Open one person: stage, money paid, khata, orders, tags, notes, follow-ups, deals, and one timeline across all apps.</li>
+<li>Open one person: stage, money paid, orders, tags, notes, follow-ups, deals, and one timeline across all apps.</li>
 <li>Chat, call, add a note, add a tag, set a follow-up, assign to staff, start a deal and move it along (New, Talking, Visit, Proposal, Won, Lost).</li>
 <li>Get pushed when a follow-up is due or a lead has waited too long.</li>
+<li><b>No khata or credit in CoAgent</b> (decided 11 Dec). Khata, udhaar and credit live in SaudaSulf and the other trade apps; the customer page only shows an "Open in SaudaSulf" link when the business uses it.</li>
 </ul>
-<p>Exists today: the full CRM on the web (list, profile, stages, notes, follow-ups, own fields, deals, khata, AI notes, lead ads). CoAgent has the customer list, one customer, follow-ups and khata. <b>To build on the phone:</b> lead filters and sources, agreed-to-offers status, tags, deals, assign, the cross-app timeline.</p>
+<p>Exists today: the full CRM on the web (list, profile, stages, notes, follow-ups, own fields, deals, khata, AI notes, lead ads). CoAgent has the customer list, one customer and follow-ups. Its khata screens move out to SaudaSulf and the trade apps. <b>To build on the phone:</b> lead filters and sources, agreed-to-offers status, tags, deals, assign, the cross-app timeline.</p>
 
 <h2>6. Marketing from the phone</h2>
 <p>WhatsApp's rules shape everything: free replies are allowed for <b>24 hours</b> after the customer's last message. After that, only <b>message templates approved by Meta</b> can be sent, and Meta charges for marketing templates. Offers go only to people who agreed.</p>
