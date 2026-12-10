@@ -175,6 +175,97 @@ table.rule th{background:var(--doc-card)}
     </div>
   </div>
 
+  <h2 style="margin-top:34px">An owner with several businesses</h2>
+  <p class="note">Raza Group has three businesses: the store and dhaba (one number, two trades), Shifa Clinic, and Raza Builders (a construction contractor, with two numbers). The account home puts <b>everything waiting across all businesses</b> on top, then <b>one card per business</b> with its main work. Tap a card to open that business's own home, the same home a single-business owner sees. The business name at the top is the switcher.</p>
+  <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+
+    <!-- 5. ACCOUNT HOME -->
+    <div>
+      <h3>5 · Account home (all businesses)</h3>
+      <p>"Needs you" across all businesses, each item tagged with its business. Then a card per business: its main work, what's waiting, money in.</p>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+        <div class="bar">Raza Group ▾ <span class="role">Owner</span></div>
+        <div class="body">
+          <div class="label">Needs you (6) · all businesses</div>
+          <div class="card need">
+            <div class="row"><b>🛒 Order #1042</b><span class="small">10:14</span></div>
+            <div class="row"><span class="small">Raza Store &amp; Dhaba · Rs 2,350</span><button class="acc">Accept</button></div>
+          </div>
+          <div class="card need">
+            <div class="row"><b>📅 New booking</b><span class="small">9:05</span></div>
+            <div class="row"><span class="small">Shifa Clinic · 6:00 pm</span><button class="acc">Confirm</button></div>
+          </div>
+          <div class="card need row"><span>+ 4 more waiting</span><span class="small">See all ›</span></div>
+          <div class="label">Your businesses</div>
+          <div class="card">
+            <div class="row"><b>🛒 Raza Store &amp; Dhaba</b><span class="small">›</span></div>
+            <div class="small">Grocery + Restaurant · 1 number</div>
+            <div class="stat"><div><b>20</b><span>Orders</span></div><div><b>3</b><span>Waiting</span></div><div><b>Rs 27k</b><span>In today</span></div></div>
+          </div>
+          <div class="card">
+            <div class="row"><b>🩺 Shifa Clinic</b><span class="small">›</span></div>
+            <div class="small">Clinic · 1 number</div>
+            <div class="stat"><div><b>9/16</b><span>Booked</span></div><div><b>2</b><span>Waiting</span></div><div><b>Rs 12k</b><span>Fees</span></div></div>
+          </div>
+          <div class="card">
+            <div class="row"><b>🏗️ Raza Builders</b><span class="small">›</span></div>
+            <div class="small">Construction contractor · 2 numbers</div>
+            <div class="stat"><div><b>4</b><span>Quotes out</span></div><div><b>1</b><span>Waiting</span></div><div><b>3</b><span>Sites</span></div></div>
+          </div>
+          <div class="card row"><span>💬 Messages, all</span><b>19 unread</b></div>
+        </div>
+        <div class="nav"><span class="on"><i>⌂</i>Home</span><span><i>💬</i>Chats</span><span><i>🏢</i>Businesses</span><span><i>👥</i>Customers</span><span><i>☰</i>More</span></div>
+      </div>
+    </div>
+
+    <!-- 6. SWITCHER -->
+    <div>
+      <h3>6 · The switcher</h3>
+      <p>Tap the name at the top. "All businesses" brings back the account home. Each business shows how many items are waiting, so the owner knows where to go.</p>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+        <div class="bar">Switch business</div>
+        <div class="body">
+          <div class="card row" style="border:2px solid var(--primary)"><span><b>🏢 All businesses</b><div class="small">Raza Group · account home</div></span><span class="chip sel">6</span></div>
+          <div class="card row"><span><b>🛒 Raza Store &amp; Dhaba</b><div class="small">Grocery + Restaurant · 0300 111 2233</div></span><span class="chip">3</span></div>
+          <div class="card row"><span><b>🩺 Shifa Clinic</b><div class="small">Clinic · 0321 444 5566</div></span><span class="chip">2</span></div>
+          <div class="card row"><span><b>🏗️ Raza Builders</b><div class="small">Contractor · 0333 777 8899, 0345 222 1100</div></span><span class="chip">1</span></div>
+          <div class="card row" style="border:1px dashed var(--line);color:var(--muted)"><span>＋ Add a business</span><span class="small">›</span></div>
+          <p class="small" style="margin-top:10px">Staff see only the businesses they work in. A staff member in one business never sees this list.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. ONE BUSINESS FROM THE ACCOUNT -->
+    <div>
+      <h3>7 · Opening one business</h3>
+      <p>Tapping Raza Builders opens its own home: the same layout as a single business. With two numbers, a number filter appears; the main card is Quotes.</p>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+        <div class="bar">‹ Raza Builders ▾ <span class="role">Owner</span></div>
+        <div class="body">
+          <div class="chips"><span class="chip sel">All numbers</span><span class="chip">0333…8899</span><span class="chip">0345…1100</span></div>
+          <div class="label">Needs you (1)</div>
+          <div class="card need">
+            <div class="row"><b>📐 Quote request</b><span class="small">8:40</span></div>
+            <div class="ai"><b>✓ Agent asked the questions</b> · 2 rooms, roof, DHA phase 5</div>
+            <div class="row" style="margin-top:6px"><span class="small">Kamran S. · wants a site visit</span><button class="acc">Reply</button></div>
+          </div>
+          <div class="label">Quotes</div>
+          <div class="card">
+            <div class="stat" style="margin-top:0"><div><b>2</b><span>To send</span></div><div><b>4</b><span>Sent</span></div><div><b>1</b><span>Won</span></div></div>
+          </div>
+          <div class="label">Sites</div>
+          <div class="card row"><span>📷 Field reports today</span><b>3 of 3 sites</b></div>
+          <div class="card row"><span>💬 Messages</span><b>6 unread · 11 by agent</b></div>
+          <div class="card row"><span>💰 Payments in</span><b>Rs 150,000</b></div>
+        </div>
+        <div class="nav"><span class="on"><i>⌂</i>Home</span><span><i>💬</i>Chats</span><span><i>📐</i>Quotes</span><span><i>👥</i>Clients</span><span><i>☰</i>More</span></div>
+      </div>
+    </div>
+  </div>
+
   <h2 style="margin-top:34px">The rule</h2>
   <table class="rule">
     <tr><th>Part of home</th><th>What decides it</th><th>Always / sometimes</th></tr>
@@ -182,8 +273,8 @@ table.rule th{background:var(--doc-card)}
     <tr><td><b>Main work card</b></td><td>The trade's workflows choose one of 9 cards: Orders, Appointments, Bookings with dates, Jobs, Enquiries, Quotes, Files / cases, Complaints, Requests. The main trade's card first; at most 3 cards; the rest under More.</td><td>Always</td></tr>
     <tr><td><b>Messages</b></td><td>Unread, and how many the agent answered alone</td><td>Always</td></tr>
     <tr><td><b>Money</b></td><td>Money in today; khata owed if the trade uses khata; fees for clinics and schools</td><td>Always</td></tr>
-    <tr><td><b>Trade chips</b></td><td>Shown only when one business has two or more trades</td><td>Sometimes</td></tr>
-    <tr><td><b>Business cards</b></td><td>Shown only when the owner has two or more businesses (each with its own numbers): one card per business, tap to open its home</td><td>Sometimes</td></tr>
+    <tr><td><b>Trade chips</b></td><td>Shown only when one business has two or more trades. Number chips work the same way when one business has two or more numbers</td><td>Sometimes</td></tr>
+    <tr><td><b>Business cards</b></td><td>Shown only when the owner has two or more businesses (each with its own numbers): "Needs you" across all businesses on top, then one card per business with its main work, what is waiting and money in. Tap a card to open that business; the name at the top switches</td><td>Sometimes</td></tr>
   </table>
   <p class="note"><b>Two trades with the same kind of work</b> (grocery + restaurant): one card, split by trade. <b>Two trades with different work</b> (grocery + tailor): two cards, Orders and Jobs. The bottom bar's third tab is the main trade's work.</p>
 </div>
