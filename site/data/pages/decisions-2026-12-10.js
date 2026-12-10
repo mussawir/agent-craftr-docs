@@ -52,6 +52,33 @@ One business                    Several businesses
 <tr><td>14</td><td><b>Knowledge from a photo or voice:</b> exact facts are saved to tables only after the owner checks them; unclear lines are never saved. Staff changes wait for the owner's OK.</td></tr>
 </table>
 
+<h2>Data entry screens: by kind of data, not by trade (11 Dec)</h2>
+<p>Inventory, doctors' availability, a restaurant menu and the rest are part of the <b>knowledge</b> the agent uses. They are stored as <b>database rows</b>, not embeddings, so replies are exact. Each kind of data gets one <b>list</b> and one <b>add / edit</b> screen, and every trade reuses them in its own words. The trade's workflows decide which of these a business sees.</p>
+<table>
+<tr><th>#</th><th>Kind of data</th><th>Trades call it</th><th>Main fields</th></tr>
+<tr><td>1</td><td><b>Things for sale</b></td><td>Inventory, products, menu, medicines, stock</td><td>Name, category, price, stock or "available now", options and add-ons (size, spice), photos</td></tr>
+<tr><td>2</td><td><b>Services and fees</b></td><td>Services, fee list, rate list, consultation fee</td><td>Name, price, per (visit, month, hour), duration</td></tr>
+<tr><td>3</td><td><b>People and their availability</b></td><td>Doctors, stylists, teachers, technicians, lawyers</td><td>Name, role, weekly hours, slot length, days off</td></tr>
+<tr><td>4</td><td><b>Opening hours and closures</b></td><td>Timings, holidays</td><td>Hours per day, breaks, one-off closures</td></tr>
+<tr><td>5</td><td><b>Delivery areas</b></td><td>Areas, zones</td><td>Area, other spellings, fee, free above, minimum order, time</td></tr>
+<tr><td>6</td><td><b>Timetable</b></td><td>Classes, departures, batches, jamaat times</td><td>Title, weekday or date, time, place, person, seats</td></tr>
+<tr><td>7</td><td><b>Rooms and rentals</b></td><td>Rooms, halls, vehicles, equipment</td><td>Name, rate per night or day, capacity, booked dates</td></tr>
+<tr><td>8</td><td><b>Questions the agent asks</b></td><td>Booking form, quote form, complaint form</td><td>The questions, in order, and which are required</td></tr>
+<tr><td>9</td><td><b>Knowledge (KB)</b></td><td>About us, policies, answers, photos, voice notes, videos</td><td>Text, plus an optional image, audio, video or file</td></tr>
+</table>
+<p><b>Count:</b> 9 kinds of data × (list + add/edit) = <b>18 screens</b>, plus the <b>Teach the agent</b> hub and the <b>Check before saving</b> screen for photo or voice imports = <b>20 screens</b> for all 157 trades. Examples: a karyana store sees 1, 4, 5 and 9; a clinic sees 2, 3, 4, 8 and 9; a restaurant sees 1 (as Menu), 4, 5 and 9; a school sees 2 (as Fees), 3, 6 and 9; a hotel sees 7, 2, 4 and 9.</p>
+
+<h2>The knowledge base (KB) with images, audio and video (11 Dec)</h2>
+<table>
+<tr><th>Rule</th><th>What it means</th></tr>
+<tr><td><b>Every KB entry is text, with an optional file</b></td><td>The file (image, audio, video, PDF) is stored as it is and is never replaced. The <b>text</b> attached to it is what goes into the embeddings. The text is how the agent finds the file.</td></tr>
+<tr><td><b>The text can come from four places</b></td><td>1. The owner types it. 2. The owner speaks it (the voice note becomes text). 3. Optionally, the audio, or the sound of a video, is turned into text. 4. Optionally, the AI describes the image, or frames of the video, and adds to the text. The owner can switch 3 and 4 on or off per entry and edit the result.</td></tr>
+<tr><td><b>Sending the file back</b></td><td>A customer asks; the question matches the entry's text; if the entry is marked <b>Send to customers</b>, the agent replies and sends the image, audio, video or file on WhatsApp or in the app. Unmarked files are used only to answer.</td></tr>
+<tr><td><b>Exact facts stay out of the KB</b></td><td>If the text has prices, times or fees, CoAgent offers to move them to the tables above, so the agent never quotes a price from embeddings.</td></tr>
+<tr><td><b>KB list</b></td><td>Filter by Notes, Photos, Audio, Video, Files. Each entry shows its text, "AI text" if the AI wrote part of it, "Send to customers", and how many times it was used.</td></tr>
+</table>
+<p>Today the backend has a start: product and service media with a short caption (200 characters), and KB files with a "send to customers" switch. Still to build: longer text on every media entry, that text going into the embeddings, optional AI transcripts and descriptions, and the agent sending the matched file.</p>
+
 <h2>What happens next</h2>
 <table>
 <tr><th>Step</th><th>Work</th></tr>
