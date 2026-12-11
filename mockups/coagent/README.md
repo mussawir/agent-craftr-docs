@@ -7,6 +7,9 @@ High-fidelity HTML mockups for the CoAgent Flutter app (`G:\co-agent`), in the s
 - Built screens are redrawn from the real app (`lib/features/**`, `lib/l10n/app_en.arb`, `app_ur.arb`). **PLANNED** screens come from the approved plan `G:\agentcraftr-backend\docs\superpowers\plans\2026-11-18-coagent-rename-fulfilment-docs.md` (Part P, Part B) and the "CoAgent for every trade" proposal; each caption has a "Why" line naming its source. All names, amounts and businesses are sample data.
 - CoAgent-specific states added to the shared status language: AI answering (brand tint and a sparkle), Needs you (warn), Booked / Confirmed / Done / Didn't come for appointments.
 
+- `data-entry-screens-by-app.md`: every screen per app, with what each list shows and what each form asks.
+- `data-entry-screens.html` (proposal, 11 Dec 2026): same theme and palettes as `index.html`. Part 1: the 27 shared data entry screens. Part 2: "Your business data" for each of the 14 apps. Part 3: pick a trade (or `?trade=KP`) to see all its screens in its own words. Built by `scripts/make_coagent_data_entry_page.py` from `scripts/coagent_trade_screens.py`; edit those, not the HTML.
+
 ## Frames (44)
 
 1. **Every day (built, 5):** H1 Today, H2 Chats, H3 One chat, H4 Notifications, H5 Ask your business.
