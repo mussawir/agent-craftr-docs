@@ -58,7 +58,7 @@ One log for the whole AgentCraftr project (backend, web, CoAgent, SaudaSulf app,
 | ISS-040 | 2026-11-18 | Double tap on Delivered opened the camera twice (two queued actions) | Duplicate deliveries | Guard covers the camera | Fixed | b0c418b |
 | ISS-041 | 2026-11-18 | Offline queue could drop a delivery silently | Lost delivery updates | Temporary errors retry; refusals show Retry and Discard | Fixed | 9331726 |
 | ISS-042 | 2026-11-18 | App sent the duplicate-protection header under one name only (knowledge uploads retried twice) | Double uploads | Sent under both names the server uses | Fixed | OVERNIGHT-REPORT |
-| ISS-043 | 2026-11-18 | Urdu and dark mode of the Firoza redesign not checked by eye; Urdu line height may clip; Noto Nastaliq not bundled | Possible layout problems | Checked from screenshots: fixed Today tile overflow, chat punctuation and qty/order-number direction in Urdu; dark mode fine | Fixed | co-agent 095573d, saudasulf 3ca1634 |
+| ISS-043 | 2026-11-18 | Urdu and dark mode of the Firoza redesign not checked by eye; Urdu line height may clip; Noto Nastaliq not bundled | Possible layout problems | Checked from screenshots: fixed Today tile overflow, chat punctuation and qty/order-number direction in Urdu; dark mode fine | Fixed | CoAgent 095573d, saudasulf 3ca1634 |
 | ISS-044 | 2026-11-18 | Native Urdu read of the new CoAgent strings not done | Wording may be off | Needs a native reader | Open - needs Mussawir | OVERNIGHT-REPORT |
 | ISS-045 | 2026-11-18 | Parked minors: owner cannot see proof thumbnails; small UI edge cases | Small gaps | Parked in ledger | Later | coagent ledger M-1..M-4 |
 

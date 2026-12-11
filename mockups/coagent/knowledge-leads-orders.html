@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoAgent: knowledge, leads and accepting orders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="screens.css">
+<style>
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:14px}
+.grid > div{display:flex;flex-direction:column;align-items:center}
+.grid h3{margin:0 0 4px;font-size:14px;font-weight:700}
+.grid p{margin:0 0 10px;font-size:12px;color:var(--muted);text-align:center;max-width:300px}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.grid{grid-template-columns:1fr}}
+.phone{min-height:640px}
+.need{border-left:4px solid #E11D48}
+.ok{border-left:4px solid #16A34A}
+.ai{font-size:11px;color:var(--muted)}
+.ai b{color:#16A34A;font-weight:700}
+.acc{font:inherit;font-size:12px;font-weight:700;border:0;border-radius:8px;padding:6px 10px;background:var(--primary);color:var(--on-primary)}
+.acc.off{background:var(--line);color:var(--muted)}
+.big{width:100%;padding:10px;font-size:14px;margin-top:8px}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ways .card{text-align:center;padding:14px 6px;margin:0}
+.ways .card i{font-style:normal;font-size:22px;display:block}
+table.t{width:100%;border-collapse:collapse;font-size:11px}
+table.t td{border-bottom:1px solid var(--line);padding:5px 2px}
+table.t td:last-child{text-align:right;font-weight:700}
+.map{height:90px;border-radius:10px;background:repeating-linear-gradient(45deg,#E5F3EA 0 10px,#D7EDE0 10px 20px);display:flex;align-items:center;justify-content:center;font-size:24px;margin:6px 0}
+.tag2{font-size:10px;font-weight:700;padding:1px 7px;border-radius:999px;background:#E0F2FE;color:#075985}
+.note{font-size:13px;color:var(--muted);max-width:980px}
+.note b{color:var(--text)}
+table.rule{border-collapse:collapse;margin-top:10px;font-size:13px;max-width:980px;width:100%}
+table.rule th,table.rule td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+table.rule th{background:var(--doc-card)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>CoAgent: knowledge, leads and accepting orders</h1>
+      <p class="lead">Three phone-only flows for the owner: <b>teach the agent</b> without a laptop, <b>every new number becomes a lead</b>, and <b>an order is accepted only after the address is confirmed</b>.</p>
+    </div>
+    <button class="btn-mode" id="mode">Dark</button>
+  </div>
+
+  <!-- ============ KNOWLEDGE ============ -->
+  <h2>1 · Adding knowledge from the phone</h2>
+  <p class="note">Four ways in. Exact facts (prices, timings, schedules, fees) are read out of what the owner gives and saved as <b>table rows</b> after the owner checks them, so the agent answers them exactly. Everything else goes to the knowledge base as text.</p>
+  <div class="grid">
+    <div>
+      <h3>1a · Teach the agent</h3>
+      <p>From More › Teach, or straight from a question the agent couldn't answer.</p>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+        <div class="bar">Teach the agent</div>
+        <div class="body">
+          <div class="ways">
+            <div class="card"><i>📷</i><b>Photo</b><div class="small">Price list, menu, timetable</div></div>
+            <div class="card"><i>🎙️</i><b>Speak</b><div class="small">Say it in Urdu or English</div></div>
+            <div class="card"><i>⌨️</i><b>Type</b><div class="small">A question and its answer</div></div>
+            <div class="card"><i>↪️</i><b>Forward</b><div class="small">A WhatsApp message or PDF</div></div>
+          </div>
+          <div class="label">The agent couldn't answer (3)</div>
+          <div class="card need">
+            <div class="row"><b>"Do you deliver to Bahria Town?"</b></div>
+            <div class="row"><span class="small">Asked 4 times this week</span><button class="acc">Answer</button></div>
+          </div>
+          <div class="card need">
+            <div class="row"><b>"Price of Dalda 5 litre?"</b></div>
+            <div class="row"><span class="small">Not in the price list</span><button class="acc">Add price</button></div>
+          </div>
+          <div class="label">What the agent knows</div>
+          <div class="card row"><span>🏷️ Prices</span><b>214 items</b></div>
+          <div class="card row"><span>🕘 Timings and delivery areas</span><b>6</b></div>
+          <div class="card row"><span>📄 Notes and answers</span><b>38</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3>1b · Photo of a price list</h3>
+      <p>The agent reads the photo and fills a table. The owner fixes any line, then saves. Changed prices are marked.</p>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+        <div class="bar">‹ Check the prices</div>
+        <div class="body">
+          <div class="card row"><span>📷 rate-list-dec.jpg</span><span class="small">Read 9 items</span></div>
+          <div class="card">
+            <table class="t">
+              <tr><td>Atta 10 kg</td><td>Rs 1,180</td></tr>
+              <tr><td>Sugar 1 kg <span class="tag2">changed</span></td><td>Rs 155</td></tr>
+              <tr><td>Dalda 5 litre <span class="tag2">new</span></td><td>Rs 2,690</td></tr>
+              <tr><td>Basmati rice 5 kg</td><td>Rs 1,650</td></tr>
+              <tr><td>Tea 950 g</td><td>Rs 1,520</td></tr>
+              <tr><td style="color:#E11D48">Dal mash 1 kg ⚠ unclear</td><td style="color:#E11D48">Rs ?</td></tr>
+            </table>
+          </div>
+          <div class="ai">Tap a line to change it. Unclear lines are not saved until you fill them.</div>
+          <button class="acc big">Save 8 prices</button>
+          <div class="ai" style="margin-top:8px">Saved as rows in <b>Prices</b>: the agent quotes them exactly, never guesses.</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3>1c · Speak it</h3>
+      <p>The owner holds the mic and talks. The agent writes it down and splits facts from general notes.</p>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+        <div class="bar">‹ Speak</div>
+        <div class="body">
+          <div class="card"><div class="small">You said (0:18)</div>"Hum Bahria Town mein bhi deliver karte hain, 500 se upar free, warna 100 rupay. Jumma ko 1 se 3 band."</div>
+          <div class="label">The agent understood</div>
+          <div class="card ok"><div class="row"><b>🛵 Delivery area</b><span class="tag2">table</span></div><div class="small">Bahria Town · free over Rs 500, else Rs 100</div></div>
+          <div class="card ok"><div class="row"><b>🕘 Timings</b><span class="tag2">table</span></div><div class="small">Friday closed 1:00–3:00 pm</div></div>
+          <button class="acc big">Looks right, save</button>
+          <div class="ai" style="margin-top:8px">Staff can teach too, only if the owner allowed it for that person. Their changes wait for the owner's OK.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ LEADS ============ -->
+  <h2 style="margin-top:34px">2 · Every new number is a lead</h2>
+  <p class="note">When a number the business has never seen sends a message, CoAgent makes it a <b>lead</b> at once. The agent greets, asks the name and what they need (the trade's intake questions), and fills the lead card. The first order or booking turns the lead into a <b>customer</b>. Leads that go quiet get a follow-up.</p>
+  <div class="grid">
+    <div>
+      <h3>2a · New lead arrives</h3>
+      <p>Shown in Needs you when the agent can't finish alone; otherwise just counted on Home.</p>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+        <div class="bar">Raza General Store</div>
+        <div class="body">
+          <div class="label">Needs you (2)</div>
+          <div class="card need">
+            <div class="row"><b>✨ New lead · 0312 555 0101</b><span class="small">11:02</span></div>
+            <div class="ai"><b>✓ Agent got:</b> Hina, Gulberg, monthly ration for 6 people</div>
+            <div class="row" style="margin-top:6px"><span class="small">Wants a price for the full list</span><button class="acc">Open</button></div>
+          </div>
+          <div class="label">Leads today</div>
+          <div class="card"><div class="stat" style="margin-top:0"><div><b>5</b><span>New</span></div><div><b>2</b><span>Ordered</span></div><div><b>1</b><span>Follow up</span></div></div></div>
+          <div class="card row"><span>👥 Customers</span><b>1,240</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3>2b · Leads list</h3>
+      <p>Under Customers › Leads. Stage, where they came from, and the next step.</p>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+        <div class="bar">Customers</div>
+        <div class="body">
+          <div class="chips"><span class="chip">Customers</span><span class="chip sel">Leads 14</span></div>
+          <div class="chips"><span class="chip sel">New 5</span><span class="chip">Talking 6</span><span class="chip">Follow up 3</span></div>
+          <div class="card"><div class="row"><b>Hina · 0312 555 0101</b><span class="small">11:02</span></div><div class="row"><span class="small">WhatsApp · monthly ration</span><span class="tag2">New</span></div></div>
+          <div class="card"><div class="row"><b>0300 987 6543</b><span class="small">10:40</span></div><div class="row"><span class="small">Shop QR · asked delivery charges</span><span class="tag2">New</span></div></div>
+          <div class="card"><div class="row"><b>Imran</b><span class="small">Yesterday</span></div><div class="row"><span class="small">Broadcast reply · no reply for 1 day</span><span class="chip">Follow up</span></div></div>
+          <div class="card"><div class="row"><b>Sadia</b><span class="small">Mon</span></div><div class="row"><span class="small">WhatsApp · first order placed</span><span class="chip sel">Customer ✓</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3>2c · One lead</h3>
+      <p>Everything the agent learned, the chat, and one next-step button. Staff can be assigned.</p>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+        <div class="bar">‹ Hina</div>
+        <div class="body">
+          <div class="card">
+            <div class="row"><b>Hina</b><span class="tag2">New lead</span></div>
+            <div class="small">0312 555 0101 · first message 11:02 today</div>
+            <div class="small">Area: Gulberg · Needs: monthly ration, 6 people</div>
+            <div class="small">Came from: WhatsApp (not in your contacts)</div>
+          </div>
+          <div class="card row"><span>👤 Assigned to</span><b>Ali (Sales) ▾</b></div>
+          <div class="card row"><span>⏰ Follow up</span><b>Tomorrow 11:00 ▾</b></div>
+          <div class="card row"><span>💬 Chat</span><span class="small">8 messages ›</span></div>
+          <button class="acc big">Send price for her list</button>
+          <div class="ai" style="margin-top:8px">Becomes a customer automatically with her first order.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ADDRESS ============ -->
+  <h2 style="margin-top:34px">3 · Accept an order only after the address is confirmed</h2>
+  <p class="note">The agent collects the items, then <b>asks the customer to confirm the address</b>: a location pin for a new customer, or "same as last time?" for a repeat one. Until the customer confirms, <b>Accept stays off</b>. When the owner accepts, the customer gets the confirmation with the delivery time on WhatsApp. Pickup orders skip the address.</p>
+  <div class="grid">
+    <div>
+      <h3>3a · Waiting for the address</h3>
+      <p>Accept is greyed out. The owner can nudge or call, but not accept yet.</p>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+        <div class="bar">‹ Order #1043</div>
+        <div class="body">
+          <div class="card"><div class="row"><b>Usman B. · new customer</b><span class="small">10:31</span></div><div class="small">5 items · Rs 980 · delivery</div></div>
+          <div class="card ok"><b>✓ Items confirmed by the customer</b><div class="small">10:33</div></div>
+          <div class="card need"><b>⏳ Address not confirmed</b><div class="small">Agent asked for a location pin at 10:33 · reminder at 10:48</div></div>
+          <div class="row" style="gap:8px;margin-top:8px"><span class="chip">📞 Call</span><span class="chip">💬 Remind</span></div>
+          <button class="acc big off" disabled>Accept (needs the address)</button>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3>3b · Address confirmed</h3>
+      <p>The pin and the written address, both confirmed by the customer. Now Accept is on, with a delivery time.</p>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+        <div class="bar">‹ Order #1042</div>
+        <div class="body">
+          <div class="card"><div class="row"><b>Ayesha Khan · repeat</b><span class="small">10:14</span></div><div class="small">6 items · Rs 2,350 · cash on delivery</div></div>
+          <div class="card ok"><b>✓ Items confirmed</b> <span class="small">10:15</span></div>
+          <div class="card ok">
+            <b>✓ Address confirmed</b> <span class="small">10:16</span>
+            <div class="map">📍</div>
+            <div class="small">House 12, Street 4, Gulberg III · 2.1 km</div>
+            <div class="ai">Agent asked "same as last time?" · Ayesha: "Ji haan"</div>
+          </div>
+          <div class="card row"><span>🛵 Deliver by</span><b>12:00 pm ▾</b></div>
+          <button class="acc big">Accept order</button>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3>3c · What the customer gets</h3>
+      <p>On WhatsApp, the moment the owner accepts.</p>
+      <div class="phone">
+        <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+        <div class="bar">WhatsApp · Raza General Store</div>
+        <div class="body">
+          <div class="msg in">Ji, ye mera order hai… (6 items)</div>
+          <div class="msg out">Shukriya Ayesha! Kya delivery pichli dafa wale address par karni hai? House 12, Street 4, Gulberg III</div>
+          <div class="msg in">Ji haan</div>
+          <div class="msg out">✅ Aap ka order #1042 accept ho gaya hai. Total Rs 2,350 (cash on delivery). Delivery 12 baje tak.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 style="margin-top:34px">The rules</h2>
+  <table class="rule">
+    <tr><th>Flow</th><th>Rule</th></tr>
+    <tr><td><b>Knowledge</b></td><td>Exact facts (prices, timings, delivery areas, schedules, fees) go to tables, only after the owner checks them. Unclear lines are never saved. Free text goes to the knowledge base. Staff teach only with the owner's permission, and their changes wait for the owner's OK.</td></tr>
+    <tr><td><b>Leads</b></td><td>Any number the business hasn't seen becomes a lead with its source (WhatsApp, shop QR, broadcast reply, ad). The agent asks the trade's intake questions. First order or booking makes it a customer. No reply for a day puts it in Follow up.</td></tr>
+    <tr><td><b>Accepting orders</b></td><td>The AI never accepts. A person accepts only when the items <b>and</b> the address are confirmed by the customer. New customers send a location pin; repeat customers confirm the saved address. Pickup and dine-in skip the address. The confirmation goes out on WhatsApp with the delivery time.</td></tr>
+  </table>
+</div>
+<script>
+const m=document.getElementById("mode"),r=document.documentElement;
+try{const v=localStorage.getItem("ca-mode");if(v)r.dataset.mode=v}catch{}
+const s=()=>m.textContent=r.dataset.mode==="dark"?"Light":"Dark";s();
+m.onclick=()=>{r.dataset.mode=r.dataset.mode==="dark"?"light":"dark";try{localStorage.setItem("ca-mode",r.dataset.mode)}catch{};s()};
+</script>
+</body>
+</html>

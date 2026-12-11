@@ -2,7 +2,7 @@ Docs.page({
   id: "ecosystem", group: "Understand it", icon: "🧭", title: "The ecosystem: CoAgent and the trade apps",
   summary: "WhatsApp brings the customer in, CoAgent runs the relationship, the trade app does the work. One rule keeps the apps from repeating each other.",
   body: `
-<p>We now have <b>13 apps</b>: CoAgent, SaudaSulf and ten more trade apps. This page says what each layer is for, which app owns which work, and how a business moves from WhatsApp into the whole set.</p>
+<p>We now have <b>15 apps</b>: CoAgent and 14 business apps (SaudaSulf and thirteen more). This page says what each layer is for, which app owns which work, and how a business moves from WhatsApp into the whole set.</p>
 
 <div class="callout"><b>In one sentence</b>WhatsApp brings the customer in, CoAgent runs the relationship, and the trade app does the work.</div>
 
@@ -11,10 +11,10 @@ Docs.page({
 <tr><th>Layer</th><th>Its job</th><th>Who pays</th></tr>
 <tr><td><b>1. WhatsApp + AI agent</b></td><td>The front door. Every customer arrives here first; the agent answers, takes orders and bookings, and hands over to a person when it should</td><td>WhatsApp package</td></tr>
 <tr><td><b>2. CoAgent</b> (one app, every business)</td><td><b>Talk and grow:</b> every conversation, every customer, marketing, leads, analytics, staff and tasks, "Ask your business"</td><td>Free with the package. It is the web dashboard in your pocket</td></tr>
-<tr><td><b>3. Trade apps</b></td><td><b>Do the work:</b> the one thing the trade revolves around (orders, meals, appointments, lessons, bookings, jobs, proposals, bulk supply)</td><td>Sold one by one, after the WhatsApp package</td></tr>
+<tr><td><b>3. Trade apps</b></td><td><b>Do the work:</b> the one thing the trade revolves around (orders, meals, appointments, lessons, bookings, jobs, cases, proposals, bulk supply)</td><td>Sold one by one, after the WhatsApp package</td></tr>
 </table>
 
-<h2>The 12 business apps under CoAgent</h2>
+<h2>The 14 business apps under CoAgent</h2>
 <table>
 <tr><th>App</th><th>The work it owns</th></tr>
 <tr><td><a href="#/page/saudasulf">SaudaSulf</a></td><td>Retail and everyday supplies: product orders, delivery</td></tr>
@@ -24,9 +24,12 @@ Docs.page({
 <tr><td>IlmHunar</td><td>Education: enquiries, admissions, lessons, fee proofs</td></tr>
 <tr><td>SairSapata</td><td>Travel, stays, rentals: date-range bookings, deposits</td></tr>
 <tr><td>KaamKaaj</td><td>Repairs and field services: jobs, quotes, job stages</td></tr>
-<tr><td>SalahMashwara</td><td>Professional services: enquiries, consultations, proposals</td></tr>
+<tr><td>HaqHisab</td><td>Lawyers and other professionals (accountants, tax, architects, visa consultants, documents): consultations, files and cases, deadlines, fees</td></tr>
+<tr><td>SalahMashwara</td><td>Agencies, property and media: enquiries, proposals, deals</td></tr>
 <tr><td>LenDen</td><td>Financial services: enquiries, quotations, published rates</td></tr>
-<tr><td>ThokMandi</td><td>Wholesale and supply: bulk quotes, negotiation, repeat orders</td></tr>
+<tr><td>ThokMandi</td><td>Wholesale: market rates, bulk orders, credit buyers, repeat orders</td></tr>
+<tr><td>KaarKhana</td><td>Industry and B2B: factories, exporters, importers, transport: quotes, production, shipments</td></tr>
+<tr><td>KhetKhalyan</td><td>Agriculture and livestock: farm supplies, credit till harvest, machinery, dairy and poultry orders</td></tr>
 <tr><td>KhidmatKhalq</td><td>Community and public services: announcements, requests, contributions</td></tr>
 </table>
 
@@ -36,22 +39,25 @@ Docs.page({
 <tr><th>Inside CoAgent</th><th>What it is</th><th>Who gets it</th></tr>
 <tr><td><b>Core</b></td><td>Today, Chats, Contacts, follow-ups, tasks, problems, approvals, marketing, Ask your business, teach the agent, notifications</td><td>Every business</td></tr>
 <tr><td><b>Main work tab</b></td><td>The tab between Chats and Contacts, named after the trade's main work</td><td>Every business, a different tab per trade</td></tr>
-<tr><td><b>Work modules</b></td><td>Basic versions of what the 12 business apps do in full</td><td>Switched on by the trade's workflows</td></tr>
+<tr><td><b>Work modules</b></td><td>Basic versions of what the 14 business apps do in full</td><td>Switched on by the trade's workflows</td></tr>
 </table>
 
 <h3>What each kind of business sees</h3>
 <table>
 <tr><th>Business app family</th><th>Main tab</th><th>Other modules</th><th>Contacts are called</th></tr>
-<tr><td>SaudaSulf (shops)</td><td>Orders</td><td>Khata, Payments</td><td>Customers</td></tr>
+<tr><td>SaudaSulf (shops)</td><td>Orders</td><td>Payments</td><td>Customers</td></tr>
 <tr><td>KhanaPeena (food)</td><td>Orders (Preparing / Ready)</td><td>Table bookings, Payments</td><td>Customers</td></tr>
 <tr><td>DawaDaru (health)</td><td>Appointments</td><td>Payments</td><td>Patients</td></tr>
 <tr><td>SajDhaj (beauty, fitness)</td><td>Appointments</td><td>Payments</td><td>Clients / Members</td></tr>
 <tr><td>IlmHunar (education)</td><td>Enquiries → Admissions</td><td>Fee proofs, Announcements</td><td>Students / Parents</td></tr>
 <tr><td>SairSapata (travel, stays)</td><td>Bookings (dates)</td><td>Deposits</td><td>Guests</td></tr>
 <tr><td>KaamKaaj (repairs, field)</td><td>Jobs</td><td>Quotes, Field reports</td><td>Customers</td></tr>
-<tr><td>SalahMashwara (professional)</td><td>Enquiries</td><td>Leads, Consultations</td><td>Clients</td></tr>
+<tr><td>HaqHisab (lawyers, professionals)</td><td>Files (cases)</td><td>Consultations, Deadlines, Fees</td><td>Clients</td></tr>
+<tr><td>SalahMashwara (agencies, property, media)</td><td>Enquiries</td><td>Leads, Proposals</td><td>Clients</td></tr>
 <tr><td>LenDen (financial)</td><td>Complaints</td><td>Enquiries, Rates</td><td>Account holders</td></tr>
-<tr><td>ThokMandi (wholesale)</td><td>Quotes</td><td>Orders, Khata</td><td>Buyers</td></tr>
+<tr><td>ThokMandi (wholesale)</td><td>Quotes → Orders</td><td>Rates</td><td>Buyers</td></tr>
+<tr><td>KaarKhana (industry)</td><td>Quotes</td><td>Orders, Shipments, Field reports</td><td>Buyers</td></tr>
+<tr><td>KhetKhalyan (agriculture)</td><td>Orders</td><td>Broadcasts</td><td>Farmers / Buyers</td></tr>
 <tr><td>KhidmatKhalq (community)</td><td>Requests</td><td>Announcements, Contributions</td><td>Members</td></tr>
 </table>
 
@@ -59,7 +65,6 @@ Docs.page({
 <table>
 <tr><th>Module</th><th>Basic version in CoAgent</th><th>Status</th></tr>
 <tr><td>Orders</td><td>List by status, one order, receipt, fulfilment</td><td>✅</td></tr>
-<tr><td>Khata</td><td>Gave / got, statements</td><td>✅</td></tr>
 <tr><td>Payments</td><td>Check and confirm payment proofs</td><td>✅</td></tr>
 <tr><td>Appointments</td><td>Today's list, confirm, reschedule, no-show, reminder</td><td>✅</td></tr>
 <tr><td>Bookings with dates</td><td>Check-in / check-out, deposit, status</td><td>✅</td></tr>
@@ -75,7 +80,7 @@ Docs.page({
 <tr><th>Rule</th><th>What it means</th></tr>
 <tr><td>Assembled, not hidden</td><td>A business only gets modules its trade uses. No menu full of things that don't apply</td></tr>
 <tr><td>Four tabs, always</td><td>Today · Chats · <i>Main work</i> · Contacts, plus More. The main tab holds at most three modules, as chips</td></tr>
-<tr><td>The trade's own words</td><td>Patient, Appointment, Visit done; Client, Consultation; Account holder, Complaint. In English and Urdu</td></tr>
+<tr><td>The trade's own words</td><td>Patient, Appointment, Visit done; Client, File, Hearing; Account holder, Complaint. In English and Urdu</td></tr>
 <tr><td>One card, everywhere</td><td>Every work item: who · what · when · status · one next-step button</td></tr>
 <tr><td>Stages come from data</td><td>Each trade's status list comes from its app schema, not from code</td></tr>
 <tr><td>Show only what's waiting</td><td>A quiet day shows one line: "Nothing waiting"</td></tr>
@@ -93,8 +98,9 @@ Docs.page({
 <tr><td>Marketing: broadcasts, templates, shop QR, lead finding</td><td>The catalogue, menu or service list</td></tr>
 <tr><td>Analytics and "Ask your business"</td><td>The trade's workflow stages</td></tr>
 <tr><td>Staff, roles, tasks, problems, approvals</td><td>Field work tied to that trade (job reports, proof of delivery)</td></tr>
-<tr><td>Payment checks and khata</td><td></td></tr>
+<tr><td>Payment checks</td><td>Khata, udhaar and credit (SaudaSulf, ThokMandi, KhetKhalyan and other trade apps). Not in CoAgent, decided 11 Dec 2026</td></tr>
 </table>
+<p>How each app shows up in CoAgent (home card, timeline, alerts, reports) is mapped on <a href="#/page/coagent-hub">CoAgent as the hub</a>.</p>
 <p>Example: CoAgent's customer timeline shows "Job #42: repaired" from KaamKaaj with an <b>Open in KaamKaaj</b> button. KaamKaaj never builds its own customer list or broadcast screen; it uses CoAgent's.</p>
 
 <h2>Basic in CoAgent, full in the trade app</h2>
