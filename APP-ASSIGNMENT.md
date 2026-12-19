@@ -15,7 +15,7 @@ Status: agreed direction, 2026-12-19. Replaces the earlier 3-app and 5-app versi
 
 | App (working title) | For | The screen that makes it different | Engine | Wave |
 |---|---|---|---|---|
-| **CoAgent** (hub) | Every business | Chats, customers, khata, payments, marketing, team, field staff | Shared layer | Built |
+| **CoAgent** (hub) | Every business | WhatsApp chats and orders, customers, payments, marketing, team, field staff (no khata) | Shared layer | Built |
 | **Shop** (SaudaSulf today) | Shops of every kind, farm supplies | Order queue, stock, delivery, khata | Orders | 1 |
 | **Food** | Restaurants, cafés, bakeries, catering | Kitchen board (preparing / ready), tables, menu add-ons, prep time | Orders | 1 |
 | **Clinic** | Doctors, dentists, physio, vets, counsellors | Patient tokens, patient history, prescriptions, follow-ups | Appointments | 2 |
@@ -25,6 +25,8 @@ Status: agreed direction, 2026-12-19. Replaces the earlier 3-app and 5-app versi
 | **Stays** (SairSapata) | Hotels, guest houses, hostels, farmhouses | Rooms × dates grid, check-in / out, guest CNIC, deposits | Stays | 3 |
 | **Cases** | Lawyers, accountants, consultants, agencies | Case files, hearing / deadline calendar, documents, retainers | Requests | 3 |
 | **Education** | Schools, academies, tutors, courses | Batches, attendance, monthly fees, parents | Memberships (new) | 4 |
+
+**CoAgent stays the hub, not a do-everything app** (decided 2026-12-19). Its job is WhatsApp chats and orders, customers, marketing and the team. Features a business pays an app for, such as **khata / credit**, live only in that app (Shop, Wholesale, Pharmacy, …), never in CoAgent, or the apps become harder to sell.
 
 ### Tier B: same engine, own title only once its must-have features are built (6 apps)
 
@@ -69,7 +71,7 @@ Nobody waits: until their app exists, a business uses **CoAgent**, which already
 | Stays | units × dates (or hours) | Stays, Car rental, Events & venues | `stays` |
 | Requests | numbered record: quote, job, case, complaint, enquiry | Jobs & repairs, Cases, Property | `requests` |
 | **Memberships** (new) | members, sessions, attendance, recurring fees | Gym & sports, Education | `memberships` |
-| Shared layer | customers, chat + AI, payments, khata, deals, broadcasts, tasks, field reports | All, and CoAgent | `public` |
+| Shared layer | customers, chat + AI, payments, khata data (shown only in the selling apps), deals, broadcasts, tasks, field reports | All, and CoAgent | `public` |
 
 ### Where each app's differences live
 
@@ -108,6 +110,7 @@ Nobody waits: until their app exists, a business uses **CoAgent**, which already
 - ✅ Clinic and Salon are separate apps (patients vs. clients).
 - ✅ Education is its own app (wave 4).
 - ✅ Lawyer and accountant: Cases.
+- ✅ CoAgent is the hub (WhatsApp chats and orders, customers, marketing, team). No khata / credit in CoAgent; paid features live in the apps.
 - ✅ Awaab's server plan: one database, one schema per engine, separate processes.
 - ❓ Brand names for the 15 titles.
 - ❓ Schema names and renaming `saudasulf` → `orders`: with the team.
@@ -117,6 +120,8 @@ Nobody waits: until their app exists, a business uses **CoAgent**, which already
 - ❓ Pricing, including a second app.
 
 ## 8. Work to do
+
+0. Take khata out of CoAgent (More → Khata, customer khata section, "Put on khata" on orders); the Ac Khata edition is dropped. Khata data and API stay for the selling apps (small).
 
 1. `business_types.app/mode` + overrides + loader (small).
 2. `app_profile` endpoint (medium).
