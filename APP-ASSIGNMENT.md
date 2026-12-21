@@ -111,6 +111,56 @@ Nobody waits: until their app exists, a business uses **CoAgent**, which already
 - Each app reads `app_profile` at login (app, mode, words, modules, fields in English and Urdu).
 - **One account across apps.** A clinic that also runs a pharmacy logs into both with the same login and customers.
 
+### Code and deployment (apps)
+
+**One Flutter repo with shared packages, and a separate app project for each store app.** Each app is built and uploaded on its own.
+
+```
+easy-apps/                      one Git repo (monorepo)
+  packages/                     shared code, written once
+    core/        login, API client, session, offline queue, push, live updates
+    ui/          design: colours, buttons, lists, forms, Urdu / right-to-left
+    customers/   customer list + profile
+    chat/        WhatsApp inbox + thread
+    payments/    payment proofs
+    khata/       khata screens (EasyShop, EasyWholeSale, EasyMedStore; not CoAgent)
+    orders/      order screens (queue, order detail)
+    bookings/    appointment screens (day view, slots)
+    stays/       date-grid screens
+    requests/    job / case board screens
+  apps/                         one folder per store app
+    coagent/     own main.dart, app id, icon, name, store listing
+    easyshop/    shared packages + its own screens
+    easykhana/   orders + its OWN kitchen board, tables, menu add-ons
+    easyclinic/  bookings + its OWN patient history, tokens, prescriptions
+    ...          one folder per app as each wave starts
+```
+
+- **packages/** is the common code. A fix there reaches every app at its next build.
+- **apps/** holds one small Flutter project per store app, with its own app id (e.g. `com.agentcraftr.easyclinic`), name, icon, home screen and the screens that make it different.
+- About **80 % shared packages, 20 % its own screens**. That 20 % is what keeps the stores (Apple 4.3, Google repetitive content) happy.
+
+| Step | What happens |
+|---|---|
+| Build | `cd apps/easyclinic` then `flutter build appbundle` (Android) or `flutter build ipa` (iPhone). Each app builds separately. |
+| Upload | Each app is its own listing on Google Play and the App Store, under **one** AgentCraftr developer account. |
+| Versions | Each app has its own version and release; EasyKhana can ship without touching EasyClinic. |
+| CI | A change in `apps/easyclinic` rebuilds only EasyClinic. A change in `packages/` rebuilds every app that uses it. |
+| Tooling | Dart **pub workspaces** (or Melos) link the packages, run all tests and build only what changed. |
+
+**Why not "flavors" of one app.** Flavors build the same app with a different name and icon. Every app then has the **same screens**, which is exactly what the stores reject as spam. Separate app projects on shared packages give each app its own screens and still share the code.
+
+**Backend: no change.** One backend repo, one deployment. Every app calls the same API and says which app it is; the server returns that app's `app_profile`. Awaab's separate processes change how the server runs, not how the code is split.
+
+**From today's repos.** `co-agent` and `saudasulf` are two separate repos today and already repeat some code.
+
+1. Make the monorepo; move the shared parts of both apps into `packages/` (login, API, chat, customers, payments, khata, orders).
+2. `apps/coagent` and `apps/easyshop` (from SaudaSulf) are the first two apps. They keep their current package ids, so existing installs still update.
+3. Take khata out of CoAgent during the move.
+4. Every later app is a new folder in `apps/`.
+
+Medium-sized work, best done **before EasyKhana starts**; after that every new app starts 80 % built.
+
 ### Server (Awaab's architecture)
 - One database, one schema per engine; an engine's tables may point at `public`, never at another engine.
 - Each engine gets a database user that writes only its own schema.
@@ -149,7 +199,7 @@ Nobody waits: until their app exists, a business uses **CoAgent**, which already
 
 1. `business_types.app/mode` + overrides + loader (small).
 2. `app_profile` endpoint (medium).
-3. Flutter: split into shared core + per-app packages (medium).
+3. Flutter: monorepo with shared packages + one app project per store app; move co-agent and saudasulf in (medium, before EasyKhana).
 4. Wave 1: EasyShop modes, EasyKhana app (kitchen board, tables, add-ons) (large).
 5. Wave 2: EasyClinic, EasySalon, EasyFix apps (large each).
 6. Memberships engine (large) before wave 3.
