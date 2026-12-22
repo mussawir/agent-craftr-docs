@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentCraftr screens by business</title>
+<meta name="claude:search" content="Simple phone wireframes of every screen in the AgentCraftr app, shown separately for each of 15 Easy business apps such as EasyShop, EasyKhana and EasyClinic. Pick a business to see its flow, its screen count and each screen tagged built, unlocks or to build. A screen-flow map, like an app wireframe catalogue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f6f8,#0c1211);--ink:light-dark(#12161c,#e8eeec);--mut:light-dark(#5b6470,#9aa8a5);--pri:light-dark(#0f766e,#2bb3a5);--pc:light-dark(#d5f3ee,#12302c);--amb:#f4a21d;--ac:light-dark(#fff4dc,#3a2a08);--ph:light-dark(#fff,#151c1b);--ln:light-dark(#e3e7ea,#26302e);--blk:light-dark(#eef0f3,#1f2826);--blu:light-dark(#e3e9ff,#1d2547);--bluk:light-dark(#2d3f99,#a9b6ff);--grn:light-dark(#dff3e4,#16301f);--grnk:light-dark(#1d6b34,#8fd6a2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3vw,40px) max(4vw,16px)}
+header{background:var(--pri);color:#fff}
+header h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:0 0 8px;font-weight:800}
+header p{margin:0;max-width:70ch;opacity:.92}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+nav a{color:#fff;text-decoration:none;border:1.5px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;min-height:40px;display:inline-flex;align-items:center}
+nav a[aria-current]{background:#fff;color:#0f766e;border-color:#fff}
+nav a:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+.sum{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;max-width:1240px;margin:0 auto}
+.sum h2{font-size:clamp(30px,4vw,44px);margin:0;line-height:1.05}
+.sum .meta{color:var(--mut);margin-top:4px}
+.big{font-size:clamp(40px,6vw,64px);font-weight:800;color:var(--pri);line-height:1;text-align:end}
+.big small{display:block;font-size:14px;color:var(--mut);font-weight:600}
+.bars{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:14px auto 6px;max-width:1240px}
+.bars i{display:block}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mut);max-width:1240px;margin:0 auto}
+.key b{color:var(--ink)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;max-width:1240px;margin:16px auto 0}
+.flow span{background:var(--pc);color:var(--ink);border-radius:8px;padding:6px 10px;font-weight:700;font-size:14px}
+.flow em{color:var(--pri);font-style:normal;font-weight:800}
+section{max-width:1240px;margin:0 auto;padding:6px max(0px,0px) 24px}
+section h3{font-size:22px;margin:26px 0 4px}
+section>p{color:var(--mut);margin:0 0 12px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,212px),1fr));gap:18px}
+figure{margin:0}
+.phone{background:var(--ph);border:1.5px solid var(--ln);border-radius:22px;height:370px;display:flex;flex-direction:column;overflow:hidden;position:relative;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.phone.lockd .body{filter:grayscale(1);opacity:.35}
+.top{padding:10px 12px 6px;border-bottom:1px solid var(--ln)}
+.top .sb{display:flex;justify-content:space-between;font-size:10px;color:var(--mut);font-weight:700}
+.top b{display:block;font-size:16px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.body{flex:1;padding:8px 10px;display:flex;flex-direction:column;gap:6px;overflow:hidden;font-size:12px}
+.tabs{display:flex;border-top:1px solid var(--ln)}
+.tabs span{flex:1;text-align:center;font-size:10px;padding:8px 1px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs span.on{color:var(--pri);font-weight:800;box-shadow:inset 0 3px var(--pri)}
+figcaption{padding:8px 4px 0;font-size:13px;line-height:1.35}
+figcaption b{font-size:14px}
+figcaption div{color:var(--mut)}
+.tag{display:inline-block;padding:1px 8px;border-radius:9px;font-size:11px;font-weight:800;margin-inline-start:4px;vertical-align:1px}
+.t-b{background:var(--grn);color:var(--grnk)}.t-u{background:var(--ac);color:light-dark(#7a5300,#ffd27a)}.t-p{background:var(--blu);color:var(--bluk)}
+.n{color:var(--mut);font-weight:700;margin-inline-end:4px}
+/* wireframe parts */
+.srch{border:1px solid var(--ln);border-radius:9px;padding:6px 8px;color:var(--mut)}
+.chips{display:flex;gap:4px;flex-wrap:wrap}.chips span{background:var(--blk);border-radius:999px;padding:2px 8px;font-size:11px}.chips span:first-child{background:var(--pc);color:var(--pri);font-weight:700}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:5px}.stats div{background:var(--blk);border-radius:9px;padding:6px 8px}.stats b{display:block;font-size:16px}.stats span{color:var(--mut);font-size:10.5px}
+.row{display:flex;gap:7px;align-items:center;border-bottom:1px solid var(--ln);padding:4px 0}
+.row i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--pc);color:var(--pri);font-style:normal;font-weight:800;font-size:11px;display:grid;place-items:center}
+.row div{flex:1;overflow:hidden}.row div b,.row div span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row div span{color:var(--mut);font-size:10.5px}
+.row em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--pri);white-space:nowrap}
+.card{background:var(--blk);border-radius:10px;padding:7px 9px}.card b{display:block}.card span{color:var(--mut);font-size:11px}
+.card.hi{background:var(--pc)}.card.warn{background:var(--ac)}
+.btn{background:var(--pri);color:#fff;border-radius:9px;text-align:center;padding:7px;font-weight:700}
+.btn2{border:1.5px solid var(--pri);color:var(--pri);border-radius:9px;text-align:center;padding:6px;font-weight:700}
+.fld span{color:var(--mut);font-size:10.5px}.fld div{border:1px solid var(--ln);border-radius:8px;padding:5px 8px}
+.bub{max-width:82%;border-radius:12px;padding:6px 9px;font-size:11.5px}.bub.in{background:var(--blk);align-self:flex-start}.bub.out{background:var(--pc);align-self:flex-end}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;flex:1}.board div{background:var(--blk);border-radius:8px;padding:4px;display:flex;flex-direction:column;gap:3px}.board b{font-size:10.5px}.board span{background:var(--ph);border-radius:6px;padding:3px 4px;font-size:10px}
+.gridw{display:grid;gap:2px;font-size:9.5px}.gridw span{background:var(--blk);border-radius:3px;padding:3px 2px;text-align:center;overflow:hidden;white-space:nowrap}.gridw span.f{background:var(--pri);color:#fff}.gridw span.h{background:none;color:var(--mut);text-align:start}
+.tg{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--ln);padding:4px 0}.tg u{width:26px;height:15px;border-radius:9px;background:var(--ln);position:relative}.tg u.on{background:var(--pri)}.tg u::after{content:"";position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:#fff}.tg u.on::after{left:13px}
+.ph{border:1.5px dashed var(--ln);border-radius:10px;display:grid;place-items:center;color:var(--mut);min-height:64px;padding:6px;text-align:center}
+.note{color:var(--mut);font-size:11px}
+.seg{display:flex;border:1px solid var(--ln);border-radius:8px;overflow:hidden}.seg span{flex:1;text-align:center;padding:3px;font-size:10.5px}.seg span:first-child{background:var(--pri);color:#fff;font-weight:700}
+.fab{position:absolute;right:12px;bottom:46px;width:36px;height:36px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:700}
+.logo{font-size:22px;font-weight:800;color:var(--pri);text-align:center;margin:28px 0 14px}
+.lockbox{position:absolute;inset:40% 10px auto;background:var(--ph);border:1.5px solid var(--amb);border-radius:12px;padding:10px;text-align:center;font-size:12px}
+.lockbox b{display:block;font-size:13px;margin-bottom:6px}
+.app+.app{border-top:3px solid var(--pri);margin-top:30px;padding-top:24px}
+@media print{@page{size:A4;margin:10mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ header{padding:18px 16px}header p{display:none}nav{display:none}.band{padding:12px 0}main.band{padding:0}
+ .app{break-before:page;border:0;margin:0;padding:0}.app:first-child{break-before:auto}
+ .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}figure{break-inside:avoid}section h3{break-after:avoid}
+ .phone{box-shadow:none;height:340px}footer{padding:12px 0}}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin:10px 0}.g4 span{font-size:13px}.g4 b{font-size:20px;color:var(--pri)}
+.guide table{border-collapse:collapse;width:100%;max-width:640px;font-size:14px}.guide td,.guide th{border-bottom:1px solid var(--ln);padding:5px 8px;text-align:start}
+@media print{.guide{break-after:page}}
+footer{color:var(--mut);font-size:14px;max-width:1240px;margin:0 auto}
+</style>
+</head>
+<body>
+<header class="band">
+ <h1>AgentCraftr app screens, business by business</h1>
+ <p>Every screen a business sees in the AgentCraftr app when it pays for one Easy app. Simple wireframes for the general idea; sample names and numbers.</p>
+ <nav id="nav" aria-label="Choose a business"></nav>
+</header>
+<div class="band" id="sb" style="padding-bottom:4px"></div>
+<main class="band" id="main" style="padding-top:0"></main>
+<footer class="band">Proposal, 22 Dec 2026. Built from the Easy apps plan (updated 2026-12-21) and the screens in the co-agent app today. Built = in the app today. Unlocks = built, shown only to a business that pays. To build = new screen from that Easy app. The More menu is drawn but not counted, as in the PDF.</footer>
+
+<script>
+{
+const B='b',U='u',P='p';
+// part helpers
+const srch=t=>['srch',t], chips=a=>['chips',a], stats=a=>['stats',a], row=(t,s,r)=>['row',t,s,r], card=(t,s,c)=>['card',t,s,c],
+ btn=t=>['btn',t], btn2=t=>['btn2',t], fld=(l,v)=>['fld',l,v], bin=t=>['bub',t,'in'], bout=t=>['bub',t,'out'],
+ board=c=>['board',c], tg=(l,o)=>['tg',l,o], ph=t=>['ph',t], note=t=>['note',t], seg=a=>['seg',a], fab=['fab'];
+const gridw=(rows,cols,head,fill)=>['grid',rows,cols,head,fill];
+
+const APPS=[
+{k:'easyshop',n:'EasyShop',eng:'Orders',wave:1,tr:41,work:'Orders',people:'Customers',biz:'Raza Store',
+ stats:[['38','Orders'],['Rs 84k','Sales'],['5','Waiting delivery'],['Rs 41k','Khata owed']],
+ msg:'Send 2 kg flour and 1 oil tin',rep:'Order #1042: Rs 1,350. Same address?',items:['Flour 10 kg · Rs 1,180','Cooking oil 5 L · Rs 2,450','Sugar 1 kg · Rs 160'],
+ staff:[['Imran','Rider'],['Sadia','Cashier']],q:'Which items sold most this week?',ans:'Flour (64), sugar (41), oil (29).',
+ flow:['Today','Orders','Order detail','Assign rider','Delivered + proof','Put on khata'],
+ own:[
+  {t:'Orders',g:'w',s:B,from:'Orders tab',p:[chips(['New 4','Confirmed','Out','Delivered']),row('#1042 Ayesha Khan','2 items · Rs 1,350','New'),row('#1041 Bilal Ahmed','5 items · Rs 3,900','Out'),row('#1040 Sana Malik','1 item · Rs 450','Delivered'),fab]},
+  {t:'Order #1042',g:'w',s:B,from:'Orders',p:[card('Ayesha Khan','Street 4, Gulberg · cash'),row('Flour 10 kg','× 1','Rs 1,180'),row('Sugar 1 kg','× 1','Rs 160'),card('Total Rs 1,350','',''),btn('Confirm'),btn2('Assign rider · Put on khata')]},
+  {t:'Khata',g:'o',s:U,from:'More',p:[card('Rs 41,000 owed','12 customers','warn'),row('Bilal Ahmed','Limit Rs 10,000','Rs 12,400'),row('Usman Tariq','Since 3 Dec','Rs 6,200'),row('Sana Malik','Since 10 Dec','Rs 2,100'),btn2('Write udhaar / payment')]},
+  {t:'Categories',g:'s',s:B,from:'Setup → Data',p:[row('Grocery','42 products',''),row('  Flour & rice','12 products',''),row('Drinks','18 products',''),fab]},
+  {t:'Products',g:'s',s:B,from:'Setup → Data',p:[srch('Search or scan barcode'),chips(['All','Out of stock','Low']),row('Flour 10 kg','Stock 24','Rs 1,180'),row('Cooking oil 5 L','Stock 3','Rs 2,450'),fab]},
+  {t:'Edit product',g:'s',s:B,from:'Products',p:[ph('Photos'),fld('Name','Flour 10 kg'),fld('Variations','5 kg · 10 kg · 20 kg'),tg('Track stock',1),tg('Low-stock alert at 5',1)]},
+  {t:'Deals',g:'s',s:B,from:'Setup → Data',p:[row('Ramzan pack','6 items · save Rs 300','Rs 4,200'),row('Tea + sugar','2 items','Rs 950'),fab]},
+  {t:'Delivery areas',g:'s',s:B,from:'Setup → Data',p:[row('Gulberg','Free over Rs 1,500 · 30–45 min','Rs 100'),row('Model Town','Tue, Fri','Rs 150'),tg('Delivering now',1),fab]},
+  {t:'Rider: Tasks',g:'r',s:B,from:'Rider login',tabs:['Tasks','Orders','More'],tab:'Tasks',p:[row('Deliver #1041','Model Town · 2.1 km','Go'),row('Collect cash #1038','Rs 2,300',''),btn('Start route')]},
+  {t:'Rider: Orders',g:'r',s:B,from:'Rider login',tabs:['Tasks','Orders','More'],tab:'Orders',p:[row('#1041 Bilal Ahmed','Out for delivery',''),ph('Delivery photo / proof'),btn('Mark delivered')]},
+  {t:'Printer',g:'o',s:B,from:'More',p:[card('Receipt printer','Bluetooth · connected','hi'),tg('Print each new order',1),btn2('Test print')]},
+ ]},
+{k:'easykhana',n:'EasyKhana',eng:'Orders',wave:1,tr:9,work:'Orders',people:'Customers',biz:"Ali's Kitchen",
+ stats:[['56','Orders'],['9','Preparing'],['6','Tables booked'],['Rs 1.1 lakh','Sales']],
+ msg:'2 zinger burgers, extra cheese, delivery',rep:'Rs 1,580 incl. delivery, ready in 30 min. Confirm?',items:['Zinger burger · Rs 650','Chicken karahi · Rs 1,800','Mint margarita · Rs 350'],
+ staff:[['Kashif','Chef'],['Hamza','Rider']],q:'What sold most at lunch today?',ans:'Zinger burger (31), karahi (12).',
+ flow:['Today','Orders','Kitchen board','Ready','Out / served'],
+ own:[
+  {t:'Orders',g:'w',s:B,from:'Orders tab',p:[chips(['New 3','Preparing','Ready','Done']),row('#218 Hina Shah','2 zinger · delivery','New'),row('#217 Table 4','Karahi, naan','Preparing'),row('#216 Omar','Takeaway','Ready'),fab]},
+  {t:'Order #218',g:'w',s:B,from:'Orders',p:[card('Hina Shah','Delivery · DHA Phase 5'),row('Zinger burger × 2','Extra cheese','Rs 1,400'),card('Total Rs 1,580','',''),btn('Accept · 30 min')]},
+  {t:'Menu sections',g:'s',s:B,from:'Setup → Data',p:[row('Burgers','8 items · all day',''),row('  Beef','3 items',''),row('Breakfast','6 items · 8–11',''),fab]},
+  {t:'Menu items',g:'s',s:B,from:'Setup → Data',p:[srch('Search menu'),row('Zinger burger','Regular · Large','Rs 650'),row('Chicken karahi','Half · Full','Rs 1,800'),tg('Available now',1),fab]},
+  {t:'Edit menu item',g:'s',s:B,from:'Menu items',p:[ph('Photos'),fld('Sizes','Regular Rs 650 · Large Rs 850'),fld('Add-on groups','Extras, Drinks'),chips(['Spicy','Bestseller']),fld('Prep time','15 min')]},
+  {t:'Add-ons',g:'s',s:B,from:'Setup → Data',p:[row('Spice level','Required · pick 1','12 items'),row('Extras','Optional · up to 3','8 items'),row('Drinks','Optional','20 items'),fab]},
+  {t:'Combos & deals',g:'s',s:B,from:'Setup → Data',p:[row('Lunch deal','Any 1 burger + drink · 12–4','Rs 799'),row('Family deal','4 burgers, 1.5 L','Rs 2,999'),fab]},
+  {t:'Delivery areas',g:'s',s:B,from:'Setup → Data',p:[row('DHA','30–45 min incl. prep','Rs 150'),row('Gulberg','40–55 min','Rs 200'),fab]},
+  {t:'Table bookings',g:'o',s:B,from:'More',p:[seg(['Today','Tomorrow']),row('8:00 pm · 6 people','Hina Shah · Rooftop','Booked'),row('9:00 pm · 2 people','Omar · Hall','Confirmed')]},
+  {t:'Tables',g:'s',s:B,from:'Setup → Data',p:[row('Table 1','4 seats · Hall','Free'),row('Table 4','6 seats · Rooftop','Booked'),row('Table 7','2 seats · Hall','Free'),fab]},
+  {t:'Kitchen board',g:'o',s:P,from:'Orders',p:[board([['Preparing',['#217 · 8 min','#219 · 2 min']],['Ready',['#216']],['Out',['#214','#213']]])]},
+  {t:'Tables board',g:'o',s:P,from:'More',p:[gridw(['Hall','Roof'],4,['1','2','3','4'],[1,6]),card('Table 4','#217 · Rs 2,450 · 35 min',''),btn2('Move order')]},
+ ]},
+{k:'easyclinic',n:'EasyClinic',eng:'Appointments',wave:2,tr:11,work:'Appointments',people:'Patients',biz:'Shifa Clinic',
+ stats:[['32','Appointments'],['3',"Didn't come"],['7','Tokens waiting'],['5','Follow-ups due']],
+ msg:'Can I see Dr Amna tomorrow evening?',rep:'Dr Amna is free at 6:30 pm, fee Rs 2,000. Book it?',items:['Consultation · Rs 2,000','Follow-up visit · Rs 1,000','ECG · Rs 1,500'],
+ staff:[['Dr Amna','Doctor'],['Rehan','Receptionist']],q:'How many new patients this month?',ans:'84 new patients, 31% more than November.',
+ flow:['Today','Appointments (day)','Patient token','Visit notes','Prescription','Follow-up'],
+ own:[
+  {t:'Appointments',g:'w',s:B,from:'Appointments tab',p:[seg(['Today','Tomorrow','Week']),row('5:00 pm Nadia Butt','Dr Amna · consult','Confirmed'),row('5:30 pm Waqas','Dr Amna · follow-up','Booked'),row('6:00 pm Zara',"Dr Faisal","Didn't come"),fab]},
+  {t:'Book a slot',g:'w',s:B,from:'Appointments',p:[fld('Doctor','Dr Amna'),fld('Service','Consultation'),chips(['5:30','6:00','6:30','7:00']),btn('Book')]},
+  {t:'Appointment setup',g:'s',s:B,from:'Setup → Items',p:[tg('Take bookings',1),fld('Slot length','15 min'),fld('Patients per slot','1'),fld('Reminder','2 hours before')]},
+  {t:'Doctors',g:'s',s:B,from:'Appointment setup',p:[row('Dr Amna','GP · on today 5–9 pm',''),row('Dr Faisal','Dentist · off today',''),fab]},
+  {t:'Appointment questions',g:'s',s:B,from:'Setup → Data',p:[row('Patient name','Text · required',''),row('Age','Number',''),row('Problem','Text',''),row('First visit?','Yes / no','')]},
+  {t:'Follow-ups due',g:'o',s:B,from:'Patients',p:[row('Waqas','BP check · due today','Call'),row('Nadia Butt','Lab result · due Fri','Remind')]},
+  {t:'Patient tokens',g:'w',s:P,from:'Appointments',p:[card('Now: token 14','Nadia Butt · room 2','hi'),row('15 Waqas','Waiting 12 min',''),row('16 Zara','Waiting 4 min',''),btn('Call next')]},
+  {t:'Patient history',g:'o',s:P,from:'Patient profile',p:[card('Nadia Butt, 34','Blood group B+'),row('12 Dec','Fever · Dr Amna',''),row('3 Nov','Check-up',''),btn2('Add visit notes')]},
+  {t:'Prescription',g:'o',s:P,from:'Patient history',p:[row('Panadol 500 mg','1 + 1 + 1 · 3 days',''),row('ORS','After each loose motion',''),btn('Send on WhatsApp')]},
+  {t:'Follow-up reminders',g:'o',s:P,from:'More',p:[tg('Remind 7 days after visit',1),tg('Remind for lab results',1),note('Message sent on WhatsApp')]},
+ ]},
+{k:'easysalon',n:'EasySalon',eng:'Appointments',wave:2,tr:6,work:'Bookings',people:'Clients',biz:'Glow Salon',
+ stats:[['21','Bookings'],['6','Free slots'],['3','Stylists on'],['2','Packages sold']],
+ msg:'Haircut and blow dry Saturday 4 pm?',rep:'Saba is free at 4 pm, Rs 2,500, 1 hr 15 min. Book?',items:['Haircut · Rs 1,500','Keratin · Rs 12,000','Bridal makeup · Rs 45,000'],
+ staff:[['Saba','Senior stylist'],['Mehak','Junior stylist']],q:'Which service earned most this month?',ans:'Keratin: Rs 1.9 lakh from 16 clients.',
+ flow:['Today','Bookings','Day by stylist','Service done','Payment'],
+ own:[
+  {t:'Bookings',g:'w',s:B,from:'Bookings tab',p:[seg(['Today','Week']),row('4:00 pm Hira','Haircut · Saba','Confirmed'),row('5:30 pm Maira','Keratin · Mehak','Booked'),fab]},
+  {t:'Book',g:'w',s:B,from:'Bookings ＋',p:[fld('Service','Haircut + blow dry'),fld('Stylist','Saba'),chips(['3:00','4:00','5:15']),btn('Book')]},
+  {t:'Stylists',g:'s',s:B,from:'Booking setup',p:[row('Saba','Senior · on 11–8',''),row('Mehak','Junior · on 2–9',''),fab]},
+  {t:'Services',g:'s',s:B,from:'Setup → Items',p:[row('Haircut','45 min · from','Rs 1,500'),row('Keratin','3 hrs','Rs 12,000'),row('Facial','1 hr','Rs 3,500'),fab]},
+  {t:'Edit service',g:'s',s:B,from:'Services',p:[fld('Variations','Short hair · Long hair'),fld('Time','45 min · 1 hr'),fld('Senior stylist extra','Rs 500'),tg('At home',0)]},
+  {t:'Extras',g:'s',s:B,from:'Setup → Data',p:[row('Hair wash','+10 min','Rs 300'),row('Keratin upgrade','+30 min','Rs 2,000'),fab]},
+  {t:'Packages',g:'s',s:B,from:'Setup → Data',p:[row('Party package','Hair, makeup, nails','Rs 9,000'),row('Monthly facial','4 visits','Rs 11,000'),fab]},
+  {t:'Day by stylist',g:'w',s:P,from:'Bookings',p:[gridw(['2 pm','3 pm','4 pm','5 pm','6 pm'],2,['Saba','Mehak'],[2,5,6,8])]},
+  {t:'Bridal packages',g:'o',s:P,from:'More',p:[row('Barat package','2 days · trial included','Rs 65,000'),card('Advance Rs 20,000','Balance on the day','warn'),fab]},
+ ]},
+{k:'easyfix',n:'EasyFix',eng:'Requests',wave:2,tr:19,work:'Jobs',people:'Customers',biz:'CoolFix AC Services',
+ stats:[['14','Open jobs'],['5','Quotes sent'],['9','Done today'],['2','Overdue']],
+ msg:'AC not cooling, can someone come today?',rep:'Visit fee Rs 1,000. Technician at 3–5 pm. Book?',items:['AC service · Rs 2,500','Gas refill · after inspection','Visit fee · Rs 1,000'],
+ staff:[['Asif','Technician'],['Naveed','Technician']],q:'Which technician closed most jobs?',ans:'Asif: 23 jobs this month.',
+ flow:['Today','Jobs','Job detail','Dispatch technician','On-site quote','Done + photos'],
+ own:[
+  {t:'Jobs',g:'w',s:B,from:'Jobs tab',p:[chips(['Open 14','Quoted','In progress','Done']),row('J-311 Faraz','AC not cooling · Johar Town','Open'),row('J-310 Rubina','Gas refill','In progress'),fab]},
+  {t:'Job J-311',g:'w',s:B,from:'Jobs',p:[card('Faraz · Johar Town','Today 3–5 pm'),row('Stage','Assigned → On the way',''),ph('Photos from customer'),btn('Next stage')]},
+  {t:'New job',g:'w',s:B,from:'Jobs ＋',p:[fld('Customer','Faraz'),fld('What is wrong','AC not cooling'),fld('Address','Johar Town'),btn('Open job')]},
+  {t:'Quotes',g:'o',s:B,from:'More',p:[row('Q-88 Rubina','Gas + service','Rs 7,500'),row('Q-87 Hassan','Wiring','Waiting')]},
+  {t:'Field reports',g:'o',s:B,from:'More',p:[row('Asif · J-309','Done, 2 photos',''),row('Naveed · J-305','Part needed','')]},
+  {t:'Technician: Tasks',g:'r',s:B,from:'Technician login',tabs:['Tasks','Jobs','More'],tab:'Tasks',p:[row('J-311 Johar Town','3–5 pm','Go'),btn('Write field report')]},
+  {t:'Service areas',g:'s',s:B,from:'Setup → Data',p:[row('Johar Town','Travel 30 min','+Rs 0'),row('Bahria','Travel 60 min','+Rs 500'),fab]},
+  {t:'Rates',g:'s',s:B,from:'Setup → Data',p:[row('AC service','Fixed','Rs 2,500'),row('Gas refill','After inspection',''),row('Labour','Per hour','Rs 800')]},
+  {t:'Technician dispatch',g:'o',s:P,from:'Job detail',p:[ph('Map: technicians nearby'),row('Asif','AC · 2.4 km · free','Assign'),row('Naveed','AC · 6 km · busy','')]},
+  {t:'On-site quote',g:'o',s:P,from:'Technician',p:[row('Gas refill','','Rs 6,000'),row('Capacitor','','Rs 1,500'),btn('Send to customer to approve')]},
+  {t:'Before / after photos',g:'o',s:P,from:'Job detail',p:[ph('Before'),ph('After'),btn2('Send with bill')]},
+  {t:'Warranty',g:'o',s:P,from:'Job detail',p:[srch('Find job by phone'),row('J-280 Faraz','Gas refill · 90 days','52 days left')]},
+ ]},
+{k:'easygym',n:'EasyGym',eng:'Memberships (new) + Appointments',wave:3,tr:4,work:'Bookings',people:'Members',biz:'Iron Fitness',
+ stats:[['118','Check-ins'],['9','Expiring this week'],['4','Classes today'],['Rs 62k','Fees due']],
+ msg:'What is the monthly fee and timing for ladies?',rep:'Rs 6,000 a month, ladies 10 am–2 pm. Join today?',items:['Monthly membership · Rs 6,000','Personal trainer · Rs 15,000','Zumba class · Rs 800'],
+ staff:[['Adeel','Trainer'],['Rida','Front desk']],q:'Who has not come in 2 weeks?',ans:'14 members; 6 expire this month.',
+ flow:['Today','Members','Check-in','Renew fee','Class seats'],
+ own:[
+  {t:'Bookings',g:'w',s:B,from:'Bookings tab',p:[seg(['Today','Week']),row('7:00 am Yoga','Rida · room 1','8 seats left'),row('6:00 pm Zumba','Adeel · room 2','Full')]},
+  {t:'Members',g:'o',s:P,from:'Members tab',p:[srch('Search members'),chips(['Active','Expiring','Expired']),row('Kamran','Monthly · till 4 Jan',''),row('Sara','Quarterly · till 28 Dec','Expiring')]},
+  {t:'Check-in',g:'o',s:P,from:'Today',p:[ph('Scan member card / QR'),row('Kamran checked in','7:42 am','')]},
+  {t:'Renew membership',g:'o',s:P,from:'Members',p:[card('Sara','Expires 28 Dec','warn'),fld('Plan','Monthly · Rs 6,000'),btn('Send fee reminder')]},
+  {t:'Classes with seats',g:'o',s:P,from:'Bookings',p:[row('Zumba 6 pm','20 seats','20 / 20'),row('Yoga 7 am','15 seats','7 / 15'),fab]},
+ ]},
+{k:'easystay',n:'EasyStay',eng:'Stays',wave:3,tr:3,work:'Stays',people:'Guests',biz:'Hill View Guest House',
+ stats:[['4','Arrivals'],['3','Departures'],['78%','Occupancy'],['2','Deposits due']],
+ msg:'Room for 2 nights from Friday, 3 people?',rep:'Family room free, Rs 9,000 a night. 30% advance to book.',items:['Family room · Rs 9,000/night','Deluxe double · Rs 6,500/night','Extra bed · Rs 1,500'],
+ staff:[['Junaid','Front desk'],['Gul','Housekeeping']],q:'How full are we next weekend?',ans:'11 of 14 rooms booked (79%).',
+ flow:['Today','Stays','Rooms × dates grid','Check-in (CNIC)','Check-out','Deposit'],
+ own:[
+  {t:'Stays',g:'w',s:B,from:'Stays tab',p:[chips(['Arriving','In house','Leaving']),row('Room 3 · Tariq family','26–28 Dec','Arriving'),row('Room 7 · Mr Haider','24–26 Dec','In house')]},
+  {t:'Rooms',g:'s',s:B,from:'Setup → Data',p:[row('Family room','4 rooms · 4 guests','Rs 9,000'),row('Deluxe double','10 rooms · 2 guests','Rs 6,500'),fab]},
+  {t:'Rooms × dates',g:'w',s:P,from:'Stays',p:[gridw(['R1','R2','R3','R4','R5'],5,['Fri','Sat','Sun','Mon','Tue'],[0,1,6,7,8,12,13,20])]},
+  {t:'Check-in / out',g:'o',s:P,from:'Stays',p:[card('Tariq family · Room 3','3 guests · 2 nights'),ph('Guest CNIC photo'),btn('Check in')]},
+  {t:'Deposits',g:'o',s:P,from:'More',p:[row('Tariq family','Advance Rs 5,400','Paid'),row('Mr Haider','Balance Rs 13,000','Due'),btn2('Refund')]},
+ ]},
+{k:'easycase',n:'EasyCase',eng:'Requests',wave:3,tr:12,work:'Enquiries',people:'Clients',biz:'Raza Law Chambers',
+ stats:[['6','Consultations'],['41','Open files'],['2','Hearings tomorrow'],['Rs 3.2 lakh','Fees due']],
+ msg:'I need advice on a property dispute',rep:'Consultation Rs 5,000. Tomorrow 11 am free. Book?',items:['Consultation · Rs 5,000','Civil suit retainer · Rs 80,000','Tax filing · Rs 15,000'],
+ staff:[['Adv. Huma','Lawyer'],['Saad','Clerk']],q:'Which hearings are this week?',ans:'5 hearings: Mon 2, Wed 1, Thu 2.',
+ flow:['Today','Enquiries','Open case file','Hearing calendar','Documents','Retainer'],
+ own:[
+  {t:'Enquiries',g:'w',s:B,from:'Enquiries tab',p:[chips(['New','Talking','Closed']),row('E-201 Tahir','Property dispute','New'),row('E-200 Nida','Divorce papers','Talking'),fab]},
+  {t:'Quotes',g:'o',s:B,from:'More',p:[row('Q-41 Tahir','Civil suit retainer','Rs 80,000'),row('Q-40 Alvi & Co','Tax filing','Accepted')]},
+  {t:'Consultations',g:'o',s:B,from:'More',p:[seg(['Today','Week']),row('11:00 Tahir','Adv. Huma','Booked'),row('3:00 Nida','Adv. Huma','Confirmed')]},
+  {t:'Intake questions',g:'s',s:B,from:'Setup → Data',p:[row('Matter type','Choice',''),row('Other party','Text',''),row('Documents','Photo','')]},
+  {t:'Case files',g:'o',s:P,from:'Enquiries',p:[srch('File no. or client'),row('C-118 Tahir v. Ahmed','Civil · evidence','Next 8 Jan'),row('C-112 Nida','Family court','Next 30 Dec')]},
+  {t:'Hearing calendar',g:'o',s:P,from:'Case files',p:[gridw(['Mon','Tue','Wed','Thu','Fri'],1,['Hearings'],[0,2,3]),row('Thu 30 Dec','C-112 · Family court','Remind client')]},
+  {t:'Documents',g:'o',s:P,from:'Case file',p:[row('Sale deed.pdf','From client on WhatsApp',''),row('CNIC copy.jpg','',''),btn2('Ask client for document')]},
+  {t:'Retainers',g:'o',s:P,from:'Case file',p:[row('C-118 Tahir','Rs 80,000 · 2 of 4 paid','Rs 40,000 due')]},
+ ]},
+{k:'easyeducation',n:'EasyEducation',eng:'Memberships (new)',wave:4,tr:8,work:'Enquiries',people:'Students',biz:'Bright Future Academy',
+ stats:[['12','Enquiries'],['4','Admissions'],['Rs 2.4 lakh','Fees in'],['93%','Attendance']],
+ msg:'Matric maths tuition fee and timing?',rep:'Rs 5,000 a month, 4–6 pm Mon–Fri. Demo class tomorrow?',items:['Matric maths · Rs 5,000/month','O Level physics · Rs 9,000/month','Admission fee · Rs 2,000'],
+ staff:[['Sir Kamal','Teacher'],['Ms Rabia','Teacher']],q:'Whose fees are overdue?',ans:'17 students, Rs 96,000 in all.',
+ flow:['Today','Enquiries','Admission','Batch','Attendance','Monthly fee'],
+ own:[
+  {t:'Enquiries',g:'w',s:B,from:'Enquiries tab',p:[chips(['New','Demo booked','Admitted']),row('Ahmed (class 9)','Maths tuition','Demo booked'),row('Fatima','O Level physics','New'),fab]},
+  {t:'Timetable',g:'s',s:B,from:'Setup → Data',p:[row('Mon–Fri 4 pm','Matric maths · Sir Kamal',''),row('Sat 10 am','O Level physics','')]},
+  {t:'Broadcast to parents',g:'o',s:B,from:'Marketing',p:[fld('To','All parents · class 9'),fld('Message','Test on Monday'),btn('Send')]},
+  {t:'Batches',g:'o',s:P,from:'More',p:[row('Matric maths A','Sir Kamal · 4 pm','22 / 25'),row('O Level physics','Ms Rabia · Sat','9 / 15'),fab]},
+  {t:'Attendance',g:'o',s:P,from:'Batches',p:[row('Ahmed','','Present'),row('Bilal','','Absent'),row('Hira','','Present'),btn('Save · tell parents of absent')]},
+  {t:'Monthly fees',g:'o',s:P,from:'More',p:[chips(['Due','Paid','Overdue']),row('Ahmed','December','Rs 5,000 due'),btn2('Send reminders')]},
+  {t:'Parents',g:'o',s:P,from:'Student profile',p:[row('Mr Saleem','Father of Ahmed, Hira','0300 555 0101')]},
+ ]},
+{k:'easymedstore',n:'EasyMedStore',eng:'Orders (on EasyShop)',wave:3,tr:2,work:'Orders',people:'Customers',biz:'Care Pharmacy',
+ stats:[['44','Orders'],['6','Prescriptions waiting'],['11','Near expiry'],['Rs 18k','Khata owed']],
+ msg:'[photo of prescription] please send these',rep:'3 medicines found, Rs 1,240. One is a substitute. Confirm?',items:['Panadol 500 mg · Rs 35','Augmentin 625 · Rs 520','ORS sachet · Rs 25'],
+ staff:[['Waseem','Pharmacist'],['Ali','Rider']],q:'Which stock expires in 60 days?',ans:'11 batches, worth Rs 23,400.',
+ flow:['Today','Orders','Prescription photo','Make order','Delivered','Khata'],
+ shopAs:U,
+ own:[
+  {t:'Prescription → order',g:'w',s:P,from:'Chat / Orders',p:[ph('Prescription photo'),row('Augmentin 625','Read by agent','In stock'),row('Panadol 500 mg','','In stock'),btn('Make order')]},
+  {t:'Search by salt',g:'o',s:P,from:'Products',p:[srch('Paracetamol'),row('Panadol 500 mg','GSK','Rs 35'),row('Calpol 500 mg','','Rs 32')]},
+  {t:'Batch & expiry',g:'o',s:P,from:'Products',p:[chips(['Near expiry','All']),row('Augmentin · B2231','Exp Feb 2027','40 left')]},
+  {t:'Substitutes',g:'o',s:P,from:'Order detail',p:[card('Brufen 400 out of stock','','warn'),row('Nurofen 400','Same salt','Use')]},
+ ]},
+{k:'easywholesale',n:'EasyWholeSale',eng:'Orders (on EasyShop)',wave:4,tr:13,work:'Quotes',people:'Buyers',biz:'Haji Traders',
+ stats:[['Rates sent','8:10 am'],['27','Bulk orders'],['Rs 6.8 lakh','Credit owed'],['3','Routes today']],
+ msg:'Rate for 50 bags of cement?',rep:'Rs 1,420 a bag for 50+, delivery Thursday. Quote sent.',items:['Cement bag · Rs 1,450 (50+ Rs 1,420)','Sugar 50 kg · Rs 7,450','Ghee carton · Rs 6,900'],
+ staff:[['Shakeel','Salesman'],['Rafiq','Driver']],q:'Which buyers crossed their credit limit?',ans:'4 buyers, Rs 1.2 lakh over limit.',
+ flow:['Today','Rates','Broadcast rates','Quote','Order','Khata'],
+ own:[
+  {t:"Today's rates",g:'o',s:B,from:'More',p:[row('Cement bag','10+ Rs 1,430','Rs 1,450'),row('Sugar 50 kg','','Rs 7,450'),btn('Update all')]},
+  {t:'Buyer groups',g:'s',s:B,from:'Setup → Data',p:[row('Retailers','42 buyers · list price',''),row('Big buyers','9 buyers · −2%','')]},
+  {t:'Quotes',g:'w',s:B,from:'Quotes tab',p:[chips(['Sent','Accepted','Expired']),row('Q-501 Malik Store','50 cement','Rs 71,000'),fab]},
+  {t:'Quote Q-501',g:'w',s:B,from:'Quotes',p:[row('Cement × 50','Rs 1,420','Rs 71,000'),btn('Make order')]},
+  {t:'Orders',g:'o',s:B,from:'More',p:[row('#7720 Malik Store','On credit','Rs 71,000'),row('#7719 City Mart','Paid','Rs 38,500')]},
+  {t:'Khata (buyer credit)',g:'o',s:U,from:'More',p:[card('Rs 6.8 lakh owed','38 buyers','warn'),row('Malik Store','Limit Rs 1 lakh','Rs 1.2 lakh')]},
+  {t:'Daily rate board',g:'o',s:P,from:"Today's rates",p:[ph("Rate card image"),fld('Send to','Retailers, Big buyers'),btn('Broadcast rates')]},
+  {t:'Delivery by route day',g:'o',s:P,from:'More',p:[seg(['Mon','Tue','Wed','Thu']),row('Route A · Saddar','6 orders',''),row('Route B · Township','4 orders','')]},
+ ]},
+{k:'easylab',n:'EasyLab',eng:'Appointments (on EasyClinic)',wave:4,tr:1,work:'Appointments',people:'Patients',biz:'City Diagnostic Lab',
+ stats:[['48','Tests booked'],['9','Home samples'],['14','Reports to send'],['Rs 96k','Sales']],
+ msg:'CBC and sugar test at home tomorrow?',rep:'Rs 1,800 + Rs 300 home sample, 8–10 am. 10 hours fasting.',items:['CBC · Rs 900','HbA1c · Rs 1,800','Full body package · Rs 6,500'],
+ staff:[['Nasir','Phlebotomist'],['Dr Saima','Pathologist']],q:'How many home samples this week?',ans:'52, up from 38 last week.',
+ flow:['Today','Appointments','Home sample','Report upload','Share on WhatsApp'],
+ own:[
+  {t:'Appointments',g:'w',s:B,from:'Appointments tab',p:[seg(['Today','Tomorrow']),row('8:00 am Javed','CBC · at lab','Booked'),row('9:00 am Amina','HbA1c · home','Confirmed')]},
+  {t:'Book a test',g:'w',s:B,from:'Appointments',p:[fld('Tests','CBC, sugar'),tg('Home sample',1),chips(['8:00','8:30','9:00']),btn('Book')]},
+  {t:'Test packages',g:'s',s:P,from:'Setup → Data',p:[row('Full body','32 tests · 10 hr fasting','Rs 6,500'),row('Diabetes','4 tests','Rs 2,900'),fab]},
+  {t:'Home samples',g:'o',s:P,from:'More',p:[row('Amina · Gulshan','9:00 am · Nasir','On the way'),row('Raheel · PECHS','10:00 am','Assign')]},
+  {t:'Reports',g:'o',s:P,from:'More',p:[row('Javed · CBC','Ready','Send'),ph('Upload report PDF'),btn('Share on WhatsApp')]},
+ ]},
+{k:'easycars',n:'EasyCars',eng:'Stays (on EasyStay)',wave:4,tr:2,work:'Stays',people:'Customers',biz:'Sky Rent a Car',
+ stats:[['11','Cars out'],['4','Returns today'],['2','Deposits due'],['Rs 74k','Sales']],
+ msg:'Corolla with driver for 3 days, Murree',rep:'Rs 9,000 a day with driver, fuel extra. CNIC and licence needed.',items:['Corolla · Rs 7,000/day','Corolla + driver · Rs 9,000/day','Hiace · Rs 14,000/day'],
+ staff:[['Akram','Driver'],['Faisal','Desk']],q:'Which car earned most this month?',ans:'Corolla LEB-221: Rs 1.6 lakh.',
+ flow:['Today','Stays','Handover photos','Return (km / fuel)','Settle'],
+ own:[
+  {t:'Stays',g:'w',s:B,from:'Stays tab',p:[chips(['Out','Returning','Booked']),row('Corolla LEB-221','Tariq · 24–27 Dec','Out'),row('Civic LEA-90','Hamid · today','Returning')]},
+  {t:'Vehicles',g:'s',s:B,from:'Setup → Data',p:[row('Corolla','3 cars · 5 seats','Rs 7,000'),row('Hiace','1 van · 12 seats','Rs 14,000'),fab]},
+  {t:'Handover & return',g:'o',s:P,from:'Stays',p:[ph('4 photos of the car'),fld('Km / fuel','48,210 km · full'),tg('With driver',1),ph('Licence + CNIC'),btn('Hand over')]},
+ ]},
+{k:'easyevents',n:'EasyEvents',eng:'Stays (on EasyStay)',wave:4,tr:8,work:'Stays',people:'Clients',biz:'Royal Marquee',
+ stats:[['5','Events this week'],['2','Halls booked today'],['Rs 4.5 lakh','Advance in'],['Rs 9 lakh','Balance due']],
+ msg:'Hall for 400 guests on 15 January?',rep:'Hall A free. Rs 2,200 per head with menu 2. Advance 30%.',items:['Hall A · up to 600','Menu 2 · Rs 2,200/head','Stage decor · Rs 80,000'],
+ staff:[['Moin','Manager'],['Tahir','Decor']],q:'How many bookings in January?',ans:'18 events, 11 of them weddings.',
+ flow:['Today','Stays','Hall × date / hour','Package & per-head menu','Advance','Balance'],
+ own:[
+  {t:'Stays',g:'w',s:B,from:'Stays tab',p:[chips(['This week','Next week']),row('Hall A · 28 Dec','Mehndi · 350 guests','Booked'),row('Hall B · 29 Dec','Walima · 500','Confirmed')]},
+  {t:'Halls & studios',g:'s',s:B,from:'Setup → Data',p:[row('Hall A','600 guests',''),row('Hall B','400 guests',''),fab]},
+  {t:'Bookings by hour',g:'w',s:P,from:'Stays',p:[gridw(['Hall A','Hall B','Studio'],4,['12','3','6','9'],[2,3,6,9])]},
+  {t:'Event packages',g:'o',s:P,from:'More',p:[row('Wedding gold','Hall, menu 2, decor','Rs 2,200/head'),fld('Guests','400 → Rs 8.8 lakh')]},
+  {t:'Advance & balance',g:'o',s:P,from:'Booking',p:[row('Advance 30%','Paid 2 Dec','Rs 2.6 lakh'),row('Balance','Due 14 Jan','Rs 6.2 lakh'),btn2('Send reminder')]},
+ ]},
+{k:'easyrealestate',n:'EasyRealEstate',eng:'Requests (on EasyCase)',wave:4,tr:2,work:'Enquiries',people:'Clients',biz:'Prime Estate',
+ stats:[['15','New leads'],['4','Visits today'],['7','Matches found'],['2','Deals this month']],
+ msg:'Looking for 10 marla house in DHA, under 4 crore',rep:'3 houses match. Visit Saturday 11 am?',items:['10 marla, DHA Ph 6 · 3.8 crore','1 kanal plot, Bahria · 2.2 crore','5 marla flat · 85 lakh'],
+ staff:[['Shahid','Agent'],['Noman','Agent']],q:'Which area has most enquiries?',ans:'DHA: 38% of enquiries this month.',
+ flow:['Today','Enquiries','Match listing','Site visit','Deal won'],
+ own:[
+  {t:'Enquiries',g:'w',s:B,from:'Enquiries tab',p:[chips(['New','Visit','Offer']),row('Kashif','10 marla DHA · 4 crore','New'),row('Mrs Iqbal','Rent, Gulberg','Visit'),fab]},
+  {t:'Enquiry detail',g:'w',s:B,from:'Enquiries',p:[card('Kashif','Buy · 10 marla · DHA · < 4 crore'),row('Stage','New → Visit',''),btn('Book a visit')]},
+  {t:'Listings',g:'o',s:P,from:'More',p:[ph('Photos'),row('10 marla, DHA Ph 6','House · 5 beds','3.8 crore'),row('1 kanal plot, Bahria','Plot','2.2 crore'),fab]},
+  {t:'Visits',g:'o',s:P,from:'Enquiry',p:[row('Sat 11 am Kashif','DHA Ph 6 house · Shahid','Booked')]},
+  {t:'Matching',g:'o',s:P,from:'Enquiry',p:[card('Kashif wants','10 marla · DHA · < 4 crore'),row('DHA Ph 6 house','3.8 crore','Send'),row('DHA Ph 5 house','3.95 crore','Send')]},
+ ]},
+];
+// MedStore gets EasyShop's 11 screens, unlocked by its subscription
+APPS.forEach(a=>a.own.forEach(x=>{if(['Orders','Bookings','Appointments'].includes(x.t))x.p=x.p.filter(q=>q[0]!=='fab');if(x.from==='Bookings ＋')x.from='Bookings'}));
+const shop=APPS[0];
+APPS.find(a=>a.k==='easymedstore').own.unshift(...shop.own.map(s=>({...s,s:U,from:s.from})));
+
+// Today shows the new and active work (orders, bookings, jobs…), taken from the app's main work list.
+const todayWork=a=>{const w=a.work.toLowerCase(),r=(a.own.find(x=>x.g==='w')?.p||[]).filter(x=>x[0]==='row');
+ const nw=r.filter(x=>/new|booked|open|sent/i.test(x[3]||'')),act=r.filter(x=>!nw.includes(x)&&!/delivered|done|didn't|expired|closed/i.test(x[3]||''));
+ return[['h','New '+w+' ('+nw.length+')'],...nw.slice(0,2),['h','Active '+w+' ('+act.length+')'],...act.slice(0,2)]};
+const hub=a=>{const p=a.people,n=a.staff,i=a.items;return[
+ {t:'Login',g:'start',s:B,from:'App opens',tabs:[],p:[['logo'],fld('Phone','0300 555 0123'),btn('Send code'),note('One login for all your businesses')]},
+ {t:'Business switcher',g:'start',s:P,from:'Login (several businesses)',tabs:[],p:[note('Choose a business'),row(a.biz,a.n+' · 0300 555 0123','Open'),row('Ali Mart','EasyShop · 0301 555 0456','Open'),btn2('＋ Add another business')]},
+ {t:'Today',g:'start',s:B,from:'Today tab',tab:'Today',p:[card(a.biz+' ▾','Today · '+a.n,'hi'),stats(a.stats.slice(0,2)),...todayWork(a)]},
+ {t:'Notifications',g:'start',s:B,from:'Today (bell)',tab:'Today',p:[row('New message',a.msg,'2m'),row('Payment proof','Rs 3,900 · check it','9m'),row('Agent needs you','Question it could not answer','1h')]},
+ {t:'Ask your business',g:'start',s:B,from:'Today',tab:'Today',p:[bout(a.q),bin(a.ans),fld('','Ask about your business…')]},
+ {t:'Chats',g:'chat',s:B,from:'Chats tab',tab:'Chats',p:[chips(['All','Needs you','AI answering']),row('Ayesha',a.msg,'AI'),row('Bilal','Thank you!','2m'),row('Sana','Is it available?','Needs you')]},
+ {t:'Chat with Ayesha',g:'chat',s:B,from:'Chats',tab:'Chats',p:[bin(a.msg),bout(a.rep),bin('Yes please'),card('AI answering','Tap to step in','hi'),fld('','Type a reply')]},
+ {t:p,g:'ppl',s:B,from:p+' tab',tab:p,p:[srch('Search '+p.toLowerCase()),chips(['All','New','Repeat']),row('Ayesha Khan','Last: today','3 visits'),row('Bilal Ahmed','Last: 2 days ago',''),row('Sana Malik','New','')]},
+ {t:'Ayesha Khan',g:'ppl',s:B,from:p,tab:p,p:[card('Ayesha Khan','0300 555 0188 · repeat'),chips(['Lead',''+p.slice(0,-1),'VIP']),row('Today',a.msg,''),row('12 Dec','Paid Rs 2,300','')]},
+ {t:'Follow-ups',g:'ppl',s:B,from:p,tab:p,p:[row('Bilal Ahmed','Call back · today','Done'),row('Sana Malik','Send price list · Fri','')]},
+ {t:'More',g:'more',s:'',from:'More tab',tab:'More',nc:1,p:[row('Leads','',''),row('Marketing','',''),row('Payments','','2'),row('Tasks','',''),row('Teach the agent','',''),note('Admins: Data, Items, AI rules, Agent knowledge and personality, Team, Number')]},
+ {t:'Leads',g:'more',s:B,from:'More',tab:'More',p:[board([['New',['Kashif','Omar']],['Talking',['Hina']],['Won',['Sana']]])]},
+ {t:'Marketing',g:'more',s:B,from:'More',tab:'More',p:[btn('New broadcast'),row('Eid offer','Sent to 420 '+p.toLowerCase(),'Read 61%'),row('New stock','Sent to 180','')]},
+ {t:'Links',g:'more',s:B,from:'Marketing',tab:'More',p:[row('WhatsApp chat link','wa.me/92300…','Copy'),row('Catalogue link','','Copy')]},
+ {t:'Shop QR',g:'more',s:B,from:'Marketing',tab:'More',p:[ph('QR code: chat with '+a.biz),btn2('Share / print')]},
+ {t:'Payments',g:'more',s:B,from:'More',tab:'More',p:[row('Ayesha · Easypaisa','Rs 1,350 · read by agent','Confirm'),row('Bilal · bank','Rs 3,900','Confirm')]},
+ {t:'Tasks',g:'more',s:B,from:'More',tab:'More',p:[row('Call Sana back',n[1][0]+' · today',''),row('Check stock / setup',n[0][0],'Done')]},
+ {t:'Teach the agent',g:'more',s:B,from:'More',tab:'More',p:[chips(['Photo','Speak','Type','Forward']),card("Couldn't answer (3)",'Do you deliver on Sunday?','warn'),stats([['46','Notes'],['12','Photos']])]},
+ {t:'Add knowledge',g:'more',s:B,from:'Teach the agent',tab:'More',p:[fld('Text','We are closed on Friday 1–3 pm'),ph('Photo, voice, video or PDF'),tg('Send to customers',0)]},
+ {t:'Data',g:'setup',s:B,from:'More (admin)',tab:'More',p:[row('Opening hours','',''),row(a.items.length+' sets for '+a.n,'',''),row('Import from a list','','')]},
+ {t:'Items',g:'setup',s:B,from:'More (admin)',tab:'More',p:[srch('Search'),...i.map(x=>row(x.split(' · ')[0],'',x.split(' · ')[1]||'')),fab]},
+ {t:'AI rules',g:'setup',s:B,from:'More (admin)',tab:'More',p:[tg('Reply in Urdu or English as the customer writes',1),tg('Hand over on complaints',1),tg('Never give discounts',1)]},
+ {t:'Agent knowledge and personality',g:'setup',s:B,from:'More (admin)',tab:'More',p:[fld('Personality','Friendly, short replies, Urdu or English'),fld('Name the agent uses',a.biz+' assistant'),tg('Answer from knowledge',1),tg('Take '+a.work.toLowerCase(),1),tg('Read payment proofs',1)]},
+ {t:'Team',g:'setup',s:B,from:'More (admin)',tab:'More',p:[...n.map(x=>row(x[0],x[1],'')),btn2('＋ Add a person')]},
+ {t:'WhatsApp number',g:'setup',s:B,from:'More (admin)',tab:'More',p:[card('0300 555 0123','Connected · agent on','hi'),btn2('Change wait before agent steps in')]},
+];};
+
+const GROUPS=[['start','Start and Today'],['chat','Chats'],['w',null],['ppl',null],['more','More'],['setup','Setup (admins)'],['o',null],['s',null],['r','Field staff app view']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const part=x=>{const[k,a,b,c,d]=x;switch(k){
+ case'srch':return`<div class="srch">${esc(a)}</div>`;
+ case'chips':return`<div class="chips">${a.filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join('')}</div>`;
+ case'stats':return`<div class="stats">${a.map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div>`;
+ case'row':return`<div class="row"><i>${esc((a.trim()[0]||'·').toUpperCase())}</i><div><b>${esc(a)}</b>${b?`<span>${esc(b)}</span>`:''}</div>${c?`<em>${esc(c)}</em>`:''}</div>`;
+ case'card':return`<div class="card ${c||''}"><b>${esc(a)}</b>${b?`<span>${esc(b)}</span>`:''}</div>`;
+ case'btn':return`<div class="btn">${esc(a)}</div>`;case'btn2':return`<div class="btn2">${esc(a)}</div>`;
+ case'fld':return`<div class="fld">${a?`<span>${esc(a)}</span>`:''}<div>${esc(b)}</div></div>`;
+ case'bub':return`<div class="bub ${b}">${esc(a)}</div>`;
+ case'board':return`<div class="board">${a.map(([h,it])=>`<div><b>${esc(h)}</b>${it.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`).join('')}</div>`;
+ case'grid':{const cols=c.length;let h=`<div class="gridw" style="grid-template-columns:38px repeat(${cols},minmax(0,1fr))"><span class="h"></span>${c.map(t=>`<span class="h">${esc(t)}</span>`).join('')}`;a.forEach((r,ri)=>{h+=`<span class="h">${esc(r)}</span>`;for(let j=0;j<cols;j++)h+=`<span class="${d.includes(ri*cols+j)?'f':''}">${d.includes(ri*cols+j)?'booked':''}</span>`});return h+'</div>'}
+ case'tg':return`<div class="tg"><span>${esc(a)}</span><u class="${b?'on':''}"></u></div>`;
+ case'ph':return`<div class="ph">${esc(a)}</div>`;case'note':return`<div class="note">${esc(a)}</div>`;
+ case'seg':return`<div class="seg">${a.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`;
+ case'h':return`<div class="note" style="font-weight:800;color:var(--ink);margin-top:2px">${esc(a)}</div>`;
+ case'fab':return`<div class="fab">+</div>`;case'logo':return`<div class="logo">AgentCraftr</div>`;
+}return''};
+const TAGS={b:['Built','t-b'],u:['Unlocks','t-u'],p:['To build','t-p']};
+const phone=(a,s,num,locked)=>{const tabs=s.tabs||['Today','Chats',a.work,a.people,'More'];const on=s.tab||(s.g==='w'?a.work:s.g==='ppl'?a.people:s.g==='start'||s.g==='chat'?null:'More');
+ const tg=s.s?`<span class="tag ${TAGS[s.s][1]}">${TAGS[s.s][0]}</span>`:'<span class="tag t-b">Not counted</span>';
+ return`<figure><div class="phone${locked?' lockd':''}"><div class="top"><div class="sb"><span>9:41</span><span>${esc(a.biz)}</span></div><b>${esc(s.t)}</b></div><div class="body">${s.p.map(part).join('')}</div>${tabs.length?`<div class="tabs">${tabs.map(t=>`<span class="${t===on?'on':''}">${esc(t)}</span>`).join('')}</div>`:''}${locked?`<div class="lockbox"><b>${esc(s.t)}</b>Unlock with ${esc(a.n)}<div class="btn" style="margin-top:8px">See plans</div></div>`:''}</div>
+ <figcaption>${num?`<span class="n">${num}.</span>`:''}<b>${esc(s.t)}</b>${tg}<div>Opens from: ${esc(s.from)}</div></figcaption></figure>`};
+
+const screens=a=>[...hub(a),...a.own];
+const counts=a=>{const c={b:0,u:0,p:0};a.own.forEach(s=>c[s.s]++);return c};
+const HUBN=hub(APPS[0]).filter(s=>!s.nc).length;
+
+const nav=document.getElementById('nav');
+nav.innerHTML=APPS.map(a=>`<a href="#${a.k}" id="nav-${a.k}">${a.n}</a>`).join('')+'<a href="#all" id="nav-all">All 15</a>';
+
+const GUIDE=`<section class="guide"><h3>How to read this</h3>
+<p>Each business pays for one Easy app. Its section shows every screen that business sees in the AgentCraftr app, in the order a user moves through it.</p>
+<div class="stats g4"><div><b>24</b><span>Hub screens every business gets: login, Today, chats, customers, marketing, payments, team, setup</span></div><div><b>+ own</b><span>Screens the paid Easy app adds, such as the kitchen board or patient tokens</span></div><div><b>Tabs</b><span>Bottom bar in the trade's words: the middle tab is the main work, the fourth is what it calls people</span></div><div><b>Opens from</b><span>Under each phone: the tab or screen you tap to reach it</span></div></div>
+<p><span class="tag t-b">Built</span> in the app today &nbsp; <span class="tag t-u">Unlocks</span> built, shown only to a business that pays &nbsp; <span class="tag t-p">To build</span> new screen, not built yet.</p>
+<table><thead><tr><th>Business app</th><th>Work tab</th><th>People tab</th><th>Screens</th></tr></thead><tbody>${APPS.map(a=>`<tr><td>${esc(a.n)}</td><td>${esc(a.work)}</td><td>${esc(a.people)}</td><td><b>${HUBN+a.own.length}</b> = ${HUBN} + ${a.own.length}</td></tr>`).join('')}</tbody></table></section>`;
+function head(a){
+ const c=counts(a),own=a.own.length,tot=HUBN+own,hb=HUBN-1; // the switcher is to build
+ const seg=[[hb,'var(--pri)'],[1,'#7c8cff'],[c.b,'#2bb3a5'],[c.u,'var(--amb)'],[c.p,'#2d3f99']];
+ return`<div class="sum"><div><h2>${esc(a.n)}</h2><div class="meta">${esc(a.eng)} engine · wave ${a.wave} · ${a.tr} trades · sample business: ${esc(a.biz)}</div></div><div class="big">${tot}<small>screens in AgentCraftr</small></div></div>
+ <div class="bars">${seg.filter(x=>x[0]).map(x=>`<i style="width:${x[0]/tot*100}%;background:${x[1]}"></i>`).join('')}</div>
+ <div class="key"><span><b>${HUBN}</b> hub screens (${hb} built · 1 to build)</span><span><b>${own}</b> ${esc(a.n)} screens: <b>${c.b}</b> built · <b>${c.u}</b> unlock · <b>${c.p}</b> to build</span></div>
+ <div class="flow"><span style="background:none;padding-left:0">Main flow:</span>${a.flow.map(t=>`<span>${esc(t)}</span>`).join('<em>→</em>')}</div>`}
+function body(a){
+ const all=screens(a);let num=0;
+ const html=GROUPS.map(([g,name])=>{const list=all.filter(s=>s.g===g);if(!list.length)return'';
+  const title=name||(g==='w'?`${a.work} tab (main work)`:g==='ppl'?`${a.people} tab`:g==='o'?`${a.n} screens in More`:`${a.n} setup data`);
+  const sub=g==='w'||g==='o'||g==='s'||g==='r'?`Unlocked because the business pays for ${a.n}.`:g==='start'?'Every business, every app.':'';
+  return`<section><h3>${esc(title)}</h3>${sub?`<p>${esc(sub)}</p>`:''}<div class="grid">${list.map(s=>phone(a,s,s.nc?0:++num)).join('')}</div></section>`}).join('');
+ return html;
+}
+function show(){
+ const k=location.hash.slice(1),every=k==='all',a=APPS.find(x=>x.k===k)||APPS[0];
+ APPS.forEach(x=>{const el=document.getElementById('nav-'+x.k);!every&&x===a?el.setAttribute('aria-current','page'):el.removeAttribute('aria-current')});
+ const na=document.getElementById('nav-all');every?na.setAttribute('aria-current','page'):na.removeAttribute('aria-current');
+ const sb=document.getElementById('sb');sb.hidden=every;
+ if(every){document.getElementById('main').innerHTML=GUIDE+APPS.map(x=>`<div class="app">${head(x)}${body(x)}</div>`).join('');return}
+ sb.innerHTML=head(a);document.getElementById('main').innerHTML=body(a);
+}
+addEventListener('hashchange',()=>{show();scrollTo({top:0})});
+show();
+addEventListener('claude:export',e=>e.detail.setRows('#main',APPS.flatMap(a=>screens(a).filter(s=>!s.nc).map(s=>({App:a.n,Screen:s.t,Status:TAGS[s.s][0],'Opens from':s.from})))));
+}
+</script>
+</body>
+</html>
