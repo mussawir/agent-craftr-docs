@@ -9,6 +9,8 @@ High-fidelity HTML mockups for the CoAgent Flutter app (`G:\co-agent`), in the s
 
 - `data-entry-screens-by-app.md`: every screen per app, with what each list shows and what each form asks.
 - `data-entry-screens.html` (proposal, 11 Dec 2026): same theme and palettes as `index.html`. Part 1: the 27 shared data entry screens. Part 2: "Your business data" for each of the 14 apps. Part 3: pick a trade (or `?trade=KP`) to see all its screens in its own words. Built by `scripts/make_coagent_data_entry_page.py` from `scripts/coagent_trade_screens.py`; edit those, not the HTML.
+- `Affan-and-Awaab-research-screens-by-business.html` (Affan & Awaab's research, 22 Dec 2026): simple wireframes of every AgentCraftr app screen a business sees when it pays for one of the 15 Easy apps (Easy apps plan, 2026-12-21). Pick a business at the top (or `#easyclinic`, `#all`); each screen is tagged Built, Unlocks or To build, with the screen that opens it. 24 hub screens + each app's own. Self-contained; edit the `APPS` and `hub` data in its script. PDF: `exports/Affan-and-Awaab-research-screens-by-business.pdf`.
+- `exports/Affan-and-Awaab-research-screen-counts-by-Easy-app.pdf` (Affan & Awaab's research): screen counts per Easy app (hub + own screens, built / unlocks / to build). Built by `scripts/make_easy_app_screen_counts.py out.html`, then printed to PDF from a browser.
 
 ## Frames (44)
 
